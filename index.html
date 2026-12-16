@@ -40,15 +40,20 @@ input,select,textarea{font:inherit;width:100%;min-height:50px;padding:10px 12px;
 .types strong{font-size:20px;font-weight:800}.types big{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.types big small{font-size:17px;font-weight:400}
 .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ink)}
 .strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.strip div{flex:0 0 74px;border-radius:6px;padding:8px 4px;text-align:center;font-size:14px;line-height:1.3;background:var(--soft)}
-.strip b{display:block;font-size:22px;font-weight:800}.strip .p{background:var(--y);color:#111}.strip .u{border:2px solid var(--ink);padding:6px 2px;background:none}.strip .x{color:var(--dim)}
+.strip b{display:block;font-size:22px;font-weight:800}.strip .p{background:var(--y);color:#111}.strip .u{border:2px solid var(--ink);padding:6px 2px;background:none}.strip .x{color:var(--dim)}.strip .w{border:2px dashed var(--ink);padding:6px 2px;background:none}
 .sum{display:grid;gap:14px 30px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sum b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .flag{padding:16px 18px;border-radius:6px;display:grid;gap:4px}.flag.good{background:var(--y);color:#111}.flag.bad{background:var(--badbg);color:var(--bad)}
 ul.fb{list-style:none;margin:0;padding:0;display:grid;gap:16px}.fb li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}.fb svg{width:30px;height:30px;margin-top:-2px}.fb .warn{color:var(--bad)}.fb .ok svg{color:var(--ok)}.fb .warn p{color:var(--ink)}
 .rec{display:grid;gap:6px 16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.rec.off{color:var(--dim)}.rec.off h3{text-decoration:line-through}
+.big{display:grid;gap:14px}.big button{min-height:120px;text-align:left;padding:20px;font-weight:400;display:grid;gap:4px;align-content:center;background:var(--act);color:var(--actink)}.big button+button{background:var(--y);color:#111}.big strong{font-size:27px;font-weight:800;line-height:1.15}
+.pre{white-space:pre-wrap}.plain{list-style:none;margin:0;padding:0;display:grid;gap:12px}.done{background:var(--y);color:#111;padding:12px 14px;border-radius:6px;font-weight:700}.more{justify-items:start;border-top:1px solid var(--line);padding-top:18px}
+fieldset{border:0;border-top:2px solid var(--ink);margin:0;padding:12px 0 16px}legend{font-weight:800;font-size:18px;padding:0 10px 0 0}.days,.pol{display:grid;gap:14px}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pol .two{align-items:end}
+.month{display:flex;align-items:center;justify-content:space-between;gap:10px}.month button{font-size:26px;line-height:1;min-width:52px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal b{text-align:center;font-size:13px}.cal button{padding:2px;min-height:54px;font-size:17px;line-height:1.1;border-color:var(--line)}.cal button small{display:block;font-size:10px;font-weight:400}.cal .w{background:var(--bg)}.cal .o{background:var(--soft);color:var(--dim)}.cal .h{background:var(--y);color:#111}.cal .sel{border:3px solid var(--ink)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.week label{display:flex;align-items:center;gap:8px;min-height:44px}.week input{width:24px;min-height:24px;height:24px}.mail{border-top:2px solid var(--ink);padding-top:18px}.panel{background:var(--soft);padding:16px;border-radius:6px}
 .tag{color:var(--bad);font-weight:700}details summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}details ul{margin:0 0 14px;padding-left:22px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-nav[hidden]{display:none}nav button{background:none;font-size:15px;padding:6px;min-height:56px;display:grid;justify-items:center;gap:2px}nav button[aria-current=page]{background:var(--y);color:#111}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;gap:4px}
+nav[hidden]{display:none}nav button{background:none;font-size:13px;white-space:nowrap;padding:6px 1px;min-height:56px;display:grid;justify-items:center;gap:2px}nav button[aria-current=page]{background:var(--y);color:#111}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
 #busy{position:fixed;z-index:3;inset:0 0 auto;height:5px;background:repeating-linear-gradient(45deg,#111 0 12px,var(--y) 12px 24px);display:none}#busy.on{display:block}
 section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 #out{flex:none;white-space:nowrap}
@@ -61,10 +66,7 @@ section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 <header><div><b><span id="co">Leave Manager</span><small id="who"></small></b><button id="out" hidden>Sign out</button></div></header>
 <div id="draft" hidden>Draft policy. The company has not accepted these rules yet.</div>
 <main id="app" aria-live="polite"><p>Please wait.</p></main>
-<nav id="nav" aria-label="Main" hidden>
-<button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5M12 12.5v5M9.5 15h5"/></svg>Report</button>
-<button data-tab="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/></svg>Records</button>
-<button data-tab="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Rules</button></nav>
+<nav id="nav" aria-label="Main" hidden></nav>
 <script>
 {
 /* All text from the server goes through esc() before it becomes HTML. */
@@ -77,7 +79,7 @@ const ICON = {
   warn: '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3L28 26H2z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 11v7M15 20.5v3" stroke="currentColor" stroke-width="3"/></svg>'
 };
 const IDLE_MS = 900000;
-let S = { token: '', role: '', home: null, team: null, emp: '', form: {}, check: null, tab: 'report' }, idle = 0, busy = false;
+let S = { token: '', role: '', home: null, adm: null, emp: '', form: {}, check: null, tab: 'report' }, idle = 0, busy = false;
 
 /* In the Google page the data goes through google.script.run. In the phone app it goes to API_URL (config.js). */
 const server = req => window.google && google.script
@@ -110,36 +112,31 @@ const ERR = '<p class="err" id="err" hidden></p>';
 
 /* ---------- Sign in ---------- */
 function signIn(msg) {
-  S = { token: '', role: '', home: null, team: null, emp: '', form: {}, check: null, tab: 'report' };
+  S = { token: '', role: '', home: null, adm: null, emp: '', form: {}, check: null, tab: 'report' };
   $('#who').textContent = ''; $('#out').hidden = true;
   show(`<section><h1>Report your leave</h1><p>Sign in with the same PIN that you use at the time clock.</p></section>
   <form class="form" id="f" autocomplete="off">${ERR}
   <label>Last name<input id="last" autocapitalize="words" autocomplete="off" spellcheck="false" required value="${esc(keep())}"></label>
   <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label>
-  <button class="go">Sign in</button></form>
-  <details><summary>Supervisor sign in</summary><form class="form" id="g" autocomplete="off">
-  <label>Your name<input id="sn" autocomplete="off" required></label>
-  <label>Supervisor PIN<input id="sp" type="password" inputmode="numeric" autocomplete="off" required></label>
-  <button class="go">Sign in as supervisor</button></form></details>`);
+  <button class="go">Sign in</button></form>`);
   if (msg) fail(msg);
-  on('#f', 'submit', async e => { e.preventDefault(); const r = await call('signIn', { lastName: $('#last').value, pin: $('#pin').value }); if (r) { keep($('#last').value.trim()); S.token = r.token; S.role = r.role; home(); } else if ($('#pin')) $('#pin').value = ''; });
-  on('#g', 'submit', async e => { e.preventDefault(); const r = await call('adminSignIn', { name: $('#sn').value, pin: $('#sp').value }); if (r) { S.token = r.token; S.role = r.role; team(); } else if ($('#sp')) $('#sp').value = ''; });
+  on('#f', 'submit', async e => { e.preventDefault(); const r = await call('signIn', { lastName: $('#last').value, pin: $('#pin').value }); if (r) { keep($('#last').value.trim()); S.token = r.token; S.role = r.role; if (r.role === 'ADMIN') S.tab = 'records'; start(); } else if ($('#pin')) $('#pin').value = ''; });
 }
 
 /* ---------- Employee start page ---------- */
 function setHead(c) { $('#co').textContent = c.company + ' Leave Manager'; $('#draft').hidden = !c.draft; $('#out').hidden = false; }
 function balCard(b) {
-  const total = b.grant + b.carry + b.adj, day = S.home.config.dayHours;
+  const day = S.home.config.dayHours;
   let t;
   if (!b.paid) t = '<p class="dim">Not paid by the company. Report each absence.</p>';
-  else if (!b.year) t = '<p class="tag">Hire date is missing. Tell your supervisor.</p>';
-  else t = `<big>${num(b.left)} <small>hours left (${num(b.left / day)} days)</small></big><div class="bar"><i style="width:${total > 0 ? Math.max(0, Math.min(100, b.left / total * 100)) : 0}%"></i></div>
-    <p class="dim">${num(b.used)} of ${num(total)} hours used or planned${b.carry ? `. ${num(b.carry)} hours came from last year` : ''}</p>` + (b.waiting ? `<p class="tag">Paid hours start on ${esc(b.waiting)}</p>` : '');
+  else if (!b.set) t = `<p>Paid days for ${esc(b.year)} are not set yet.</p><p class="dim">You can report leave now.${b.planned ? ` ${num(b.planned)} hours are recorded.` : ''}</p>`;
+  else t = `<big>${num(b.left)} <small>hours left (${num(b.left / day)} days)</small></big><div class="bar"><i style="width:${b.total > 0 ? Math.max(0, Math.min(100, b.left / b.total * 100)) : 0}%"></i></div>
+    <p class="dim">${num(b.used)} of ${num(b.total)} hours used or planned in ${esc(b.year)}</p>`;
   return `<button data-type="${b.type}"><strong>${esc(b.label)}</strong>${t}</button>`;
 }
 function recHtml(r, withName) {
   return `<div class="rec ${r.status === 'CANCELLED' ? 'off' : ''}"><div><h3>${withName ? esc(r.name) + ': ' : ''}${esc(r.label)}${r.reason ? ', ' + esc(r.reason) : ''}</h3>
-  <p>${esc(r.when)}</p><p class="dim">${esc(r.id)}. ${num(r.hours)} hours: ${num(r.paid)} paid, ${num(r.unpaid)} without pay. ${r.status === 'CANCELLED' ? 'Cancelled.' : r.result === 'EXCEPTION' ? '<span class="tag">Does not fully agree with the policy.</span>' : 'Agrees with the policy.'}</p>
+  <p>${esc(r.when)}</p><p class="dim">${esc(r.id)}. ${num(r.hours)} hours: ${num(r.paid)} paid, ${num(r.unpaid)} without pay${r.pending ? `, ${num(r.pending)} not decided` : ''}. ${r.status === 'CANCELLED' ? 'Cancelled.' : r.result === 'EXCEPTION' ? '<span class="tag">Does not fully agree with the policy.</span>' : 'Agrees with the policy.'}</p>
   ${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent. <button class="line" data-mail="${esc(r.id)}">Send it again</button></p>` : ''}</div>${r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}">Cancel</button>` : ''}</div>`;
 }
 function wireCancel(after) {
@@ -148,27 +145,44 @@ function wireCancel(after) {
     if (await call('cancel', { id: b.dataset.cancel })) after();
   });
 }
+const NAV = {
+  report: ['Report', 'M4 5h16v15H4zM4 10h16M8 2v5M16 2v5M12 12.5v5M9.5 15h5'], records: ['Records', 'M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2'],
+  rules: ['Rules', 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'], people: ['People', 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M19 8v6M16 11h6'],
+  days: ['Paid days', 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3.5 2'], policy: ['Policy', 'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'], calendar: ['Calendar', 'M4 5h16v15H4zM4 10h16M8 2v5M16 2v5']
+};
+function nav(tabs) {
+  const n = $('#nav'); n.style.gridTemplateColumns = `repeat(${tabs.length},minmax(0,1fr))`;
+  n.innerHTML = tabs.map(t => `<button data-tab="${t}" ${t === S.tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV[t][1]}"/></svg>${NAV[t][0]}</button>`).join('');
+}
+/* Each type of person has its own screen. */
+const start = () => S.role === 'ADMIN' ? admin() : home();
 async function home() {
   const r = await call('home', { employeeId: S.emp }); if (!r) return;
   S.home = r; draw();
 }
 function draw() {
-  const r = S.home; setHead(r.config);
-  document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  $('#who').textContent = S.role === 'ADMIN' ? 'Supervisor, for ' + r.name : r.name;
-  show(`${S.role === 'ADMIN' ? '<div class="row"><button class="line" id="back">Back to the team</button></div>' : ''}${ERR}
-  ${S.tab === 'report' ? `<section><h1>${S.role === 'ADMIN' ? 'Report leave for ' + esc(r.name) : 'Select the type of leave'}</h1>
-  <p class="dim">${r.group === 'INTERNAL' ? (r.hire ? 'Hire date: ' + esc(r.hire) + '. Hours start again on each anniversary of this date.' : 'Hire date is missing.') : 'You work for ' + esc(r.agency || 'an agency') + '.'}</p>
-  <div class="types">${r.balances.map(balCard).join('')}</div></section>` : S.tab === 'records' ? `<section><h1>Leave records</h1><div>${r.requests.map(x => recHtml(x)).join('') || '<p class="dim">There are no records.</p>'}</div></section>` : `<section><h1>Leave rules</h1><div>${r.policy.map(p => `<details open><summary>${esc(p.label)}</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>`}`, true);
+  const r = S.home, boss = S.role === 'ADMIN', simple = r.role === 'HOURLY'; setHead(r.config); nav(['report', 'records', 'rules']);
+  $('#who').textContent = boss ? 'Administrator, for ' + r.name : r.name;
+  const next = r.requests.filter(x => x.status !== 'CANCELLED' && x.end >= r.config.today).pop();
+  const report = simple ? `<section><h1>${boss ? 'Report leave for ' + esc(r.name) : 'What do you want to report?'}</h1>
+  <div class="big"><button data-type="SICK"><strong>I am sick</strong>Report before your shift starts</button><button data-type="PERSONAL"><strong>I need time off</strong>Personal matter, family, jury duty or other reason</button></div>
+  <p class="dim">${r.agency ? `You work for ${esc(r.agency)}. Report each absence to ${esc(r.agency)} also.` : 'This leave is not paid.'}</p></section>
+  ${next ? `<section><h2>Your next leave</h2>${recHtml(next)}</section>` : ''}`
+  : `<section><h1>${boss ? 'Report leave for ' + esc(r.name) : 'Select the type of leave'}</h1><p class="dim">Paid hours are for calendar year ${esc(r.year)}.</p><div class="types">${r.balances.map(balCard).join('')}</div></section>`;
+  const rules = `<section><h1>Leave rules</h1><div>${r.policy.map(p => `<details open><summary>${esc(p.label)}</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
+  ${r.notes ? `<section><h2>Other company rules</h2><p class="pre">${esc(r.notes)}</p></section>` : ''}
+  ${r.holidays.length ? `<section><h2>Company holidays</h2><ul class="plain">${r.holidays.map(h => `<li><strong>${esc(h.name)}</strong><br>${esc(h.when)}</li>`).join('')}</ul></section>` : ''}`;
+  show(`${boss ? '<div class="row"><button class="line" id="back">Back to People</button></div>' : ''}${ERR}${S.tab === 'report' ? report : S.tab === 'records'
+    ? `<section><h1>Leave records</h1><div>${r.requests.map(x => recHtml(x)).join('') || '<p class="dim">There are no records.</p>'}</div></section>` : rules}`, true);
   on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; form(); });
-  on('#back', 'click', team); wireCancel(home);
+  on('#back', 'click', () => { S.emp = ''; S.tab = 'people'; admin(); }); wireCancel(home);
 }
 
 /* ---------- Form ---------- */
 function form() {
-  const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type);
+  const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type), simple = S.home.role === 'HOURLY';
   const opts = []; for (let h = 0.5; h < c.dayHours; h += 0.5) opts.push(h);
-  show(`<section><h1>${esc(p.label)}</h1><p>This is a report. You do not need approval. The program tells you how the leave agrees with the rules.</p></section>
+  show(`<section><h1>${simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p>This is a report. You do not need approval. The program tells you how the leave agrees with the rules.</p></section>
   <form class="form" id="f">${ERR}
   ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required><option value="">Select a reason</option>${c.reasons.map(r => `<option ${r === f.reason ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>` : ''}
   <div class="two"><label>First day<input type="date" id="start" required value="${esc(f.start || '')}"></label>
@@ -190,10 +204,10 @@ function form() {
 
 /* ---------- Result ---------- */
 const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function dayBox([d, h, p, hol]) {
+function dayBox([d, h, p, hol, w]) {
   const t = new Date(d + 'T12:00:00Z');
-  const k = !h ? 'x' : p >= h ? 'p' : 'u';
-  const txt = !h ? (hol ? 'Holiday' : 'Off') : p >= h ? num(h) + ' h paid' : p > 0 ? `${num(p)} paid ${num(h - p)} not` : num(h) + ' h no pay';
+  const k = !h ? 'x' : w ? 'w' : p >= h ? 'p' : 'u';
+  const txt = !h ? (hol ? 'Holiday' : 'Off') : w ? num(h) + ' h' : p >= h ? num(h) + ' h paid' : p > 0 ? `${num(p)} paid ${num(h - p)} not` : num(h) + ' h no pay';
   return `<div class="${k}" ${hol ? `title="${esc(hol)}"` : ''}>${DN[t.getUTCDay()]}<b>${t.getUTCDate()}</b>${MN[t.getUTCMonth()]}<br>${txt}</div>`;
 }
 function resultHtml(c, done) {
@@ -201,7 +215,7 @@ function resultHtml(c, done) {
   return `<div class="flag ${bad ? 'bad' : 'good'}"><h2>${bad ? 'This leave does not fully agree with the policy' : 'This leave agrees with the policy'}</h2>
   <p>${done ? 'Your report is saved. Approval is not necessary.' : bad ? 'You can still send the report. Read the messages below first.' : 'Read the messages below, then send the report.'}</p></div>
   <div class="strip" tabindex="0" aria-label="Days">${c.strip.map(dayBox).join('')}</div>
-  <div class="sum"><div><b>${num(c.hours)}</b>hours in total</div><div><b>${num(c.paid)}</b>hours paid</div><div><b>${num(c.unpaid)}</b>hours without pay</div>
+  <div class="sum"><div><b>${num(c.hours)}</b>hours in total</div><div><b>${num(c.paid)}</b>hours paid</div><div><b>${num(c.unpaid)}</b>hours without pay</div>${c.pending ? `<div><b>${num(c.pending)}</b>hours, pay is not decided</div>` : ''}
   ${c.balance ? `<div><b>${num(c.balance.after)}</b>paid hours left after this leave</div>` : ''}</div>
   <ul class="fb">${c.items.map(i => `<li class="${i.level}">${ICON[i.level]}<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join('')}</ul>
   <p><strong>${c.part ? 'Part of a day on' : 'Back at work on'} ${esc(c.back)}.</strong></p>`;
@@ -223,34 +237,165 @@ function review(c, changed) {
 }
 function done(r) {
   show(`<section><h1>Report sent</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}<br>Record number ${esc(r.id)}, ${esc(r.at)}</p></section>
-  ${r.mail === 'SENT' ? `<p>An email was sent to ${esc(r.supervisor)}.</p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
-  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the team' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>`);
-  on('#fin', 'click', () => S.role === 'ADMIN' ? team() : leave()); on('#more', 'click', () => { S.tab = 'records'; home(); });
+  ${r.mail === 'SENT' ? `<p>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}</p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
+  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>`);
+  on('#fin', 'click', () => { if (S.role !== 'ADMIN') return leave(); S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
 }
 
-/* ---------- Supervisor page ---------- */
-async function team() {
-  S.emp = '';
-  const r = await call('team'); if (!r) return;
-  S.team = r; setHead(r.config); $('#who').textContent = 'Supervisor';
-  const cell = b => !b.paid ? 'no pay' : !b.year ? '<span class="tag">no hire date</span>' : num(b.left) + (b.waiting ? '*' : '');
-  const today = r.upcoming.filter(x => x.start <= r.config.today);
-  const later = r.upcoming.filter(x => x.start > r.config.today);
-  show(`${ERR}<section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p>${esc(r.todayText)}</p>${today.map(x => recHtml(x, true)).join('')}</section>
-  <section><h2>Next 30 days</h2><div>${later.map(x => recHtml(x, true)).join('') || '<p class="dim">No leave is planned.</p>'}</div></section>
-  <section><h2>Paid hours left</h2><div class="scroll"><table class="team"><thead><tr><th>Name</th><th>Position</th><th class="n">Annual</th><th class="n">Sick</th><th class="n">Personal</th><th></th></tr></thead><tbody>
-  ${r.people.map(p => `<tr><td><strong>${esc(p.name)}</strong><br><span class="dim">${esc(p.group === 'INTERNAL' ? 'Company employee' : p.agency)}</span></td><td>${esc(p.position)}</td>${p.balances.map(b => `<td class="n">${cell(b)}</td>`).join('')}<td><button class="line" data-emp="${esc(p.id)}">Open</button></td></tr>`).join('')}
-  </tbody></table></div><p class="dim">* The waiting period is not complete. Select Open to report leave for a person.</p></section>
-  <section><details><summary>Last 60 records</summary><div>${r.recent.map(x => recHtml(x, true)).join('') || '<p class="dim">There are no records.</p>'}</div></details></section>`);
-  on('[data-emp]', 'click', (e, b) => { S.emp = b.dataset.emp; S.tab = 'report'; home(); });
-  on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) team(); });
-  wireCancel(team);
+/* ---------- Administrator ---------- */
+const GN = { PAID: 'Employee with paid leave', HOURLY: 'Operator or forklift driver', ADMIN: 'Administrator' };
+const TN = { ANNUAL: 'Annual', SICK: 'Sick', PERSONAL: 'Personal' };
+async function admin(note) {
+  S.emp = ''; S.home = null;
+  const r = await call('admin'); if (!r) return;
+  S.adm = r; S.dirty = false; if (!['records', 'people', 'days', 'policy', 'calendar'].includes(S.tab)) S.tab = 'records';
+  drawAdmin(note);
 }
+function drawAdmin(note) {
+  const r = S.adm; setHead(r.config); $('#who').textContent = 'Administrator'; nav(['records', 'people', 'days', 'policy', 'calendar']); S.dirty = false;
+  show(`${ERR}${note ? `<p class="done" role="status">${esc(note)}</p>` : ''}${{ records: aRecords, people: aPeople, days: aDays, policy: aPolicy, calendar: aCalendar }[S.tab](r)}`, true);
+  ({ records: wRecords, people: wPeople, days: wDays, policy: wPolicy, calendar: wCalendar })[S.tab](r);
+  on('#app input, #app select, #app textarea', 'input', () => { S.dirty = true; });
+}
+async function save(action, data, note) { if (await call(action, data)) await admin(note); }
+
+function aRecords(r) {
+  const today = r.upcoming.filter(x => x.start <= r.config.today), later = r.upcoming.filter(x => x.start > r.config.today);
+  return `<section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p>${esc(r.todayText)}</p>${today.map(x => recHtml(x, true)).join('')}</section>
+  <section><h2>Next 30 days</h2><div>${later.map(x => recHtml(x, true)).join('') || '<p class="dim">No leave is planned.</p>'}</div></section>
+  <section><details><summary>Last 60 records</summary><div>${r.recent.map(x => recHtml(x, true)).join('') || '<p class="dim">There are no records.</p>'}</div></details></section>`;
+}
+function wRecords() { on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) admin('The email was sent.'); }); wireCancel(() => admin('The record is cancelled.')); }
+
+const personRow = p => `<div class="rec"><div><h3>${esc(p.name)}</h3><p class="dim">${esc([p.position, p.agency].filter(Boolean).join(', ') || GN[p.group] || p.group)}${p.hasPin ? '' : '. <span class="tag">PIN is missing</span>'}</p></div><button class="line" data-edit="${esc(p.id)}">Edit</button></div>`;
+function aPeople(r) {
+  const on = r.people.filter(p => p.active), off = r.people.filter(p => !p.active);
+  return `<section><h1>${on.length} people</h1><div class="row"><button class="go" id="add">Add a person</button></div></section>
+  ${['PAID', 'HOURLY', 'ADMIN'].map(g => { const l = on.filter(p => p.group === g); return l.length ? `<section><h2>${GN[g]} (${l.length})</h2><div>${l.map(personRow).join('')}</div></section>` : ''; }).join('')}
+  ${off.length ? `<section><details><summary>Removed people (${off.length})</summary><div>${off.map(personRow).join('')}</div></details></section>` : ''}`;
+}
+function wPeople(r) { on('#add', 'click', () => person({ active: true, group: 'HOURLY' })); on('[data-edit]', 'click', (e, b) => person(r.people.find(p => p.id === b.dataset.edit))); }
+function person(p) {
+  const r = S.adm, f = (id, label, v, extra = '', help = '') => `<label>${label}<input id="${id}" value="${esc(v || '')}" autocomplete="off" ${extra}>${help ? `<span>${help}</span>` : ''}</label>`;
+  const bosses = [...new Map(r.people.filter(x => x.supervisorEmail).map(x => [x.supervisorEmail, x.supervisorName])).entries()];
+  const known = !p.supervisorEmail || bosses.some(b => b[0] === p.supervisorEmail);
+  show(`${ERR}<section><h1>${p.id ? esc(p.name) : 'Add a person'}</h1>${p.id && !p.active ? '<p class="tag">This person cannot sign in.</p>' : ''}</section>
+  <form class="form" id="f">${f('pn', 'Full name', p.name, 'required maxlength="60"')}${f('pl', 'Last name for sign-in', p.lastName, 'maxlength="40"', 'Leave empty to use the last word of the full name.')}
+  ${f('pp', p.id ? 'New PIN' : 'PIN', '', `inputmode="numeric" maxlength="8" ${p.id ? '' : 'required'}`, p.id ? 'Leave empty to keep the PIN. Use the same PIN as the time clock.' : '4 to 8 digits. Use the same PIN as the time clock.')}
+  <label>Type of person<select id="pg">${['HOURLY', 'PAID', 'ADMIN'].map(g => `<option value="${g}" ${g === p.group ? 'selected' : ''}>${GN[g]}</option>`).join('')}</select></label>
+  ${f('pm', 'Email', p.email, 'type="email" maxlength="80"', 'Not necessary. The program uses it to show the name in the copy list.')}
+  ${f('po', 'Position', p.position, 'maxlength="40" list="pos"')}<datalist id="pos"><option>operator<option>forklift driver</datalist>
+  ${f('pa', 'Staffing agency', p.agency, 'maxlength="40" list="ag"', 'Leave empty for a company employee.')}<datalist id="ag"><option>Malone<option>PeopleReady</datalist>
+  <label>Supervisor who gets the email<select id="pb"><option value="" id="def"></option>${bosses.map(b => `<option value="${esc(b[0])}" ${b[0] === p.supervisorEmail ? 'selected' : ''}>${esc(b[1])} (${esc(b[0])})</option>`).join('')}<option value="+" ${known ? '' : 'selected'}>Other person</option></select></label>
+  <div class="two" id="other" hidden>${f('bn', 'Supervisor name', known ? '' : p.supervisorName)}${f('be', 'Supervisor email', known ? '' : p.supervisorEmail, 'type="email"')}</div>
+  <div class="row"><button class="go">${p.id && !p.active ? 'Save and let this person sign in' : 'Save'}</button><button type="button" class="line" id="back">Back</button></div></form>
+  ${p.id && p.active ? `<section class="more">${p.group !== 'ADMIN' ? '<button class="line" id="rep">Report leave for this person</button>' : ''}<button class="line tag" id="rem">Remove this person</button><p class="dim">A removed person cannot sign in. The leave records stay in the database.</p></section>` : ''}`);
+  const df = () => { const m = r.emails.find(x => x.group === $('#pg').value); $('#def').textContent = m ? `Default: ${m.name} (${m.email})` : 'None'; }; df(); on('#pg', 'change', df);
+  const ot = () => { $('#other').hidden = $('#pb').value !== '+'; $('#other').style.display = $('#pb').value === '+' ? '' : 'none'; }; ot(); on('#pb', 'change', ot);
+  const data = active => { const b = $('#pb').value; return { person: { id: p.id, name: $('#pn').value, lastName: $('#pl').value, pin: $('#pp').value, group: $('#pg').value, position: $('#po').value, email: $('#pm').value, agency: $('#pa').value, active,
+    supervisorEmail: b === '+' ? $('#be').value : b, supervisorName: b === '+' ? $('#bn').value : b ? (bosses.find(x => x[0] === b) || [])[1] : '' } }; };
+  on('#back', 'click', () => drawAdmin());
+  on('#f', 'submit', e => { e.preventDefault(); if ($('#pb').value === '+' && (!$('#be').value || !$('#bn').value)) return fail('Enter the name and the email address of the supervisor.'); save('savePerson', data(true), $('#pn').value.trim() + ' is saved.'); });
+  on('#rep', 'click', () => { S.emp = p.id; S.tab = 'report'; home(); });
+  on('#rem', 'click', (e, b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Press again to remove'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Remove this person'; } }, 4000); return; } save('savePerson', { person: { ...p, pin: '', active: false } }, p.name + ' is removed.'); });
+}
+
+function aDays(r) {
+  const y = S.year || (S.year = r.years[0]);
+  return `<section><h1>Paid days in ${esc(y)}</h1><p>Enter days, not hours. Half days are possible, for example 7.5. An empty field means that the days are not decided. 0 means no paid days.</p>
+  <div class="row">${r.years.map(k => `<button class="${k === y ? 'go' : 'line'}" data-year="${esc(k)}" aria-pressed="${k === y}">${esc(k)}</button>`).join('')}</div></section>
+  <form id="f" class="days">${r.days.map(p => `<fieldset data-id="${esc(p.id)}"><legend>${esc(p.name)}</legend>${p.years[y].map(c => `<label>${TN[c.type]}<input data-k="${c.type}" inputmode="decimal" maxlength="5" value="${esc(c.value)}" aria-label="${esc(p.name)}, ${TN[c.type]} days"><span>${num(c.used / r.config.dayHours)} used</span></label>`).join('')}</fieldset>`).join('') || '<p class="dim">There are no employees with paid leave.</p>'}
+  <div class="row"><button class="go">Save the paid days</button></div></form>`;
+}
+function wDays() {
+  on('[data-year]', 'click', (e, b) => leaveTab(() => { S.year = b.dataset.year; drawAdmin(); }));
+  on('#f', 'submit', e => { e.preventDefault(); save('saveDays', { year: S.year, rows: [...document.querySelectorAll('[data-id]')].map(f => { const o = { id: f.dataset.id }; f.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value); return o; }) }, 'The paid days are saved.'); });
+}
+
+const polTabs = () => `<div class="row">${[['rules', 'Rules'], ['emails', 'Emails']].map(([k, t]) => `<button type="button" class="${(S.pol || 'rules') === k ? 'go' : 'line'}" data-pol="${k}" aria-pressed="${(S.pol || 'rules') === k}">${t}</button>`).join('')}</div>`;
+function aEmails(r) {
+  return `<section><h1>Emails</h1>${polTabs()}<p>The program sends an email for each leave report and each cancellation.</p></section>
+  ${r.emails.map(m => `<form class="form mail" data-mg="${m.group}"><h2>${GN[m.group]}</h2><div class="two"><label>Supervisor<input data-m="name" maxlength="60" required value="${esc(m.name)}"></label><label>Supervisor email<input data-m="email" type="email" maxlength="80" required value="${esc(m.email)}"></label></div>
+  <div><h3>People who get a copy</h3><div data-list></div></div>
+  <label>Add a person to the copy list<input data-m="add" type="email" maxlength="80" list="addr" placeholder="name@company.com"></label>
+  <div class="row"><button type="button" class="line" data-addcc>Add</button><button class="go">Save</button></div>
+  ${m.own.length ? `<p class="dim">These people have a different supervisor in People: ${m.own.map(o => `${esc(o.name)} (${esc(o.boss)})`).join(', ')}.</p>` : ''}</form>`).join('')}
+  <datalist id="addr">${r.people.filter(p => p.email).map(p => `<option value="${esc(p.email)}">${esc(p.name)}</option>`).join('')}</datalist>`;
+}
+function wEmails(r) {
+  document.querySelectorAll('[data-mg]').forEach(f => {
+    const m = r.emails.find(x => x.group === f.dataset.mg), cc = m.copies.slice(), $f = q => f.querySelector(q);
+    const name = a => (r.people.find(p => p.email && p.email.toLowerCase() === a.toLowerCase()) || {}).name;
+    const list = () => {
+      $f('[data-list]').innerHTML = cc.map((c, i) => `<div class="rec"><div><strong>${esc(name(c.email) || c.email)}</strong>${name(c.email) ? `<p class="dim">${esc(c.email)}</p>` : ''}</div><button type="button" class="line" data-x="${i}" aria-label="Remove ${esc(c.email)}">Remove</button></div>`).join('') || '<p class="dim">No one gets a copy.</p>';
+      f.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => { cc.splice(+b.dataset.x, 1); S.dirty = true; list(); }));
+    };
+    const add = () => {
+      const i = $f('[data-m=add]'), v = i.value.trim();
+      if (!v) return true;
+      if (!i.checkValidity() || !/@.+\../.test(v)) { fail('Enter a correct email address.'); return false; }
+      if (!cc.some(c => c.email.toLowerCase() === v.toLowerCase())) cc.push({ email: v });
+      i.value = ''; S.dirty = true; list(); return true;
+    };
+    list();
+    $f('[data-addcc]').addEventListener('click', add);
+    f.addEventListener('submit', e => { e.preventDefault(); if (add()) save('saveEmails', { group: m.group, name: $f('[data-m=name]').value, email: $f('[data-m=email]').value, copies: cc.map(c => c.email) }, 'The email list is saved.'); });
+  });
+}
+function aPolicy(r) {
+  if (S.pol === 'emails') return aEmails(r);
+  const s = r.settings, n = (k, label, v) => `<label>${label}<input data-n="${k}" inputmode="numeric" maxlength="3" required value="${esc(v)}"></label>`;
+  return `<section><h1>Company policy</h1>${polTabs()}${r.config.draft ? '<p>The rules are a draft. Read them, then accept them.</p><div class="row"><button class="go" id="final">Accept the policy</button></div>' : '<p>The company accepted this policy.</p>'}<p class="dim">0 means that there is no limit.</p></section>
+  <form id="f" class="pol">${['PAID', 'HOURLY'].map(g => `<section><h2>${GN[g]}</h2>${r.policy.filter(p => p.group === g).map(p => `<fieldset data-g="${g}" data-t="${p.type}"><legend>${esc(p.label)}</legend><div class="two">
+  ${p.type === 'SICK' ? n('proof', "Doctor's note after this number of work days", p.proof) : n('notice', 'Days of notice', p.notice) + n('longLeave', 'Long leave starts at this number of work days', p.longLeave) + n('longNotice', 'Days of notice for long leave', p.longNotice) + n('max', 'Limit of work days in a row', p.max)}</div></fieldset>`).join('')}</section>`).join('')}
+  <section><h2>All people</h2><div class="two"><label>Start of the shift<input id="ss" type="time" required value="${esc(s.ShiftStart)}"></label>${`<label>Report sick leave this number of minutes before the shift<input id="cm" inputmode="numeric" maxlength="3" required value="${esc(s.CallInMinutes)}"></label>
+  <label>Give a message when this number of persons with the same position are off<input id="mo" inputmode="numeric" maxlength="3" required value="${esc(s.MaxOffPerPosition)}"></label>`}</div>
+  <label>Other company rules<textarea id="no" rows="5" maxlength="3000">${esc(s.PolicyNotes)}</textarea><span>All people can read this text on the Rules page.</span></label></section>
+  <div class="row"><button class="go">Save the policy</button></div></form>`;
+}
+function wPolicy(r) {
+  on('[data-pol]', 'click', (e, b) => leaveTab(() => { S.pol = b.dataset.pol; drawAdmin(); }));
+  if (S.pol === 'emails') return wEmails(r);
+  on('#final', 'click', () => leaveTab(() => save('savePolicy', { settings: { status: 'FINAL' } }, 'The policy is accepted.')));
+  on('#f', 'submit', e => { e.preventDefault(); save('savePolicy', { policy: [...document.querySelectorAll('[data-g]')].map(f => { const p = r.policy.find(x => x.group === f.dataset.g && x.type === f.dataset.t), o = { group: p.group, type: p.type, notice: p.notice, longLeave: p.longLeave, longNotice: p.longNotice, max: p.max, proof: p.proof }; f.querySelectorAll('[data-n]').forEach(i => o[i.dataset.n] = i.value); return o; }),
+    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, MaxOffPerPosition: $('#mo').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
+}
+
+const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
+const kind = (r, i) => r.holidays[i] ? 'HOLIDAY' : r.extra[i] ? 'WORKDAY' : '';
+const longDay = i => { const t = new Date(i + 'T12:00:00Z'); return `${DN[t.getUTCDay()]}, ${MN[t.getUTCMonth()]} ${t.getUTCDate()}, ${t.getUTCFullYear()}`; };
+function aCalendar(r) {
+  if (!S.month) S.month = (r.years[0] + '-01' > r.config.today ? r.years[0] + '-01' : r.config.today).slice(0, 7);
+  const y = +S.month.slice(0, 4), m = +S.month.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  let cells = '<i></i>'.repeat(first);
+  for (let d = 1; d <= n; d++) {
+    const i = iso(y, m, d), k = kind(r, i), work = k === 'WORKDAY' || (!k && r.workDays.includes((first + d - 1) % 7));
+    cells += `<button type="button" data-d="${i}" class="${k === 'HOLIDAY' ? 'h' : work ? 'w' : 'o'}${i === S.day ? ' sel' : ''}" ${i < r.config.today ? 'disabled' : ''} aria-label="${longDay(i)}, ${k === 'HOLIDAY' ? esc(r.holidays[i]) : work ? 'work day' : 'day off'}">${d}${k === 'HOLIDAY' ? '<small>Holiday</small>' : k ? '<small>Extra</small>' : ''}</button>`;
+  }
+  const D = S.day, dk = D ? kind(r, D) : '', list = Object.keys(r.holidays).filter(i => i.slice(0, 4) === String(y)).sort();
+  return `<section><h1>Work calendar</h1><p>Select a day to change it.</p>
+  <div class="month"><button type="button" class="line" id="prev" aria-label="Previous month">&#8249;</button><h2>${MN[m]} ${y}</h2><button type="button" class="line" id="next" aria-label="Next month">&#8250;</button></div>
+  <div class="cal">${DN.map(x => `<b>${x}</b>`).join('')}${cells}</div><p class="dim">White: work day. Gray: day off. Yellow: holiday.</p></section>
+  ${D ? `<form id="f" class="form panel"><h2>${longDay(D)}</h2><label>Type of day<select id="dt"><option value="">Normal day</option><option value="HOLIDAY" ${dk === 'HOLIDAY' ? 'selected' : ''}>Company holiday</option><option value="WORKDAY" ${dk === 'WORKDAY' ? 'selected' : ''}>Extra work day</option></select></label>
+  <label id="nl">Name of the holiday<input id="dn" maxlength="60" value="${esc(r.holidays[D] || '')}"></label><div class="row"><button class="go">Save this day</button></div></form>` : ''}
+  <section><h2>Holidays in ${y}</h2>${list.length ? `<ul class="plain">${list.map(i => `<li><strong>${esc(r.holidays[i])}</strong><br>${longDay(i)}</li>`).join('')}</ul>` : '<p class="dim">There are no holidays in this year.</p>'}</section>
+  <form id="g" class="form"><h2>Work days in each week</h2><div class="week">${DN.map((x, i) => `<label><input type="checkbox" value="${i}" ${r.workDays.includes(i) ? 'checked' : ''}>${x}</label>`).join('')}</div><div class="row"><button class="line">Save the work days</button></div></form>`;
+}
+function wCalendar(r) {
+  const go = n => leaveTab(() => { const t = new Date(Date.UTC(+S.month.slice(0, 4), +S.month.slice(5) - 1 + n, 1)); S.month = t.toISOString().slice(0, 7); S.day = ''; drawAdmin(); });
+  on('#prev', 'click', () => go(-1)); on('#next', 'click', () => go(1));
+  on('[data-d]', 'click', (e, b) => leaveTab(() => { S.day = b.dataset.d; const y = scrollY; drawAdmin(); scrollTo(0, y); $('#f').scrollIntoView({ block: 'nearest' }); }));
+  const nm = () => { if ($('#dt')) $('#nl').style.display = $('#dt').value === 'HOLIDAY' ? '' : 'none'; }; nm(); on('#dt', 'change', nm);
+  on('#f', 'submit', e => { e.preventDefault(); const d = S.day; save('saveDay', { date: d, type: $('#dt').value, name: $('#dn').value }, longDay(d) + ' is saved.'); });
+  on('#g', 'submit', e => { e.preventDefault(); save('saveWeek', { workDays: [...document.querySelectorAll('#g input:checked')].map(i => i.value) }, 'The work days are saved.'); });
+}
+/* Unsaved changes: the first press gives a message, the second press continues. */
+function leaveTab(fn) { if (S.dirty) { S.dirty = false; fail('You have changes that are not saved. Save them, or press again to continue without them.'); return; } fn(); }
 
 /* ---------- Session ---------- */
 function leave(msg) { const t = S.token; signIn(msg); if (t) server({ action: 'signOut', token: t }).catch(() => {}); }
 $('#out').addEventListener('click', () => leave());
-$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && S.home) { S.tab = b.dataset.tab; draw(); } });
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (S.home) { S.tab = b.dataset.tab; draw(); } else if (S.adm) leaveTab(() => { S.tab = b.dataset.tab; S.day = ''; admin(); }); });
 /* Sign out after 15 minutes, because another person can pick up the phone. */
 const tick = () => { idle = Date.now(); };
 ['pointerdown', 'keydown', 'input'].forEach(e => addEventListener(e, tick, true)); tick();
