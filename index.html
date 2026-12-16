@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd23f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leave">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script src="config.js"></script>
+<title>Leave Manager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+/* Floor-marking yellow on black and white. Large targets for a shared iPad. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f2);--soft:light-dark(#f1f1ee,#1e1e1d);--line:light-dark(#cfcfca,#444);--dim:light-dark(#5a5a55,#b3b3ad);
+--y:#ffd23f;--bad:light-dark(#b3261e,#ff9d94);--badbg:light-dark(#fdeceb,#3a1a18);--ok:light-dark(#17693a,#7fd6a2);--act:light-dark(#111,#ffd23f);--actink:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;font-stretch:112%}h1{font-size:34px}h2{font-size:23px}h3{font-size:17px;line-height:1.3}p{margin:0}
+header{background:var(--y);color:#111;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:2}header>div,main{max-width:960px;margin:auto}
+header>div{display:flex;gap:12px;align-items:center;justify-content:space-between}header b{font-size:20px;font-weight:800;font-stretch:112%}
+header small{display:block;font-size:14px}header button{background:#111;color:#fff}
+main{padding:22px 16px calc(96px + env(safe-area-inset-bottom));display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+#draft{background:#111;color:#fff;padding:8px 16px;text-align:center;font-size:15px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border:2px solid transparent;border-radius:6px;cursor:pointer;background:var(--soft);color:var(--ink)}
+button.go{background:var(--act);color:var(--actink)}button.line{background:none;border-color:var(--line)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+label{display:grid;gap:6px;font-weight:700}label span{font-weight:400;color:var(--dim);font-size:15px}
+input,select,textarea{font:inherit;width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.form{display:grid;gap:18px;max-width:560px}.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dim{color:var(--dim);font-size:15px}.err{background:var(--badbg);color:var(--bad);padding:12px 14px;border-radius:6px;font-weight:700}
+.types{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.types button{text-align:left;padding:18px;display:grid;gap:4px;align-content:start;font-weight:400}@media(hover:hover){.types button:hover,.types button:hover *{color:#111}.types button:hover{background:var(--y)}.types button:hover .bar{background:#0003}.types button:hover .bar i{background:#111}}
+.types strong{font-size:20px;font-weight:800}.types big{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.types big small{font-size:17px;font-weight:400}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ink)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.strip div{flex:0 0 74px;border-radius:6px;padding:8px 4px;text-align:center;font-size:14px;line-height:1.3;background:var(--soft)}
+.strip b{display:block;font-size:22px;font-weight:800}.strip .p{background:var(--y);color:#111}.strip .u{border:2px solid var(--ink);padding:6px 2px;background:none}.strip .x{color:var(--dim)}
+.sum{display:grid;gap:14px 30px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.sum b{display:block;font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.flag{padding:16px 18px;border-radius:6px;display:grid;gap:4px}.flag.good{background:var(--y);color:#111}.flag.bad{background:var(--badbg);color:var(--bad)}
+ul.fb{list-style:none;margin:0;padding:0;display:grid;gap:16px}.fb li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}.fb svg{width:30px;height:30px;margin-top:-2px}.fb .warn{color:var(--bad)}.fb .ok svg{color:var(--ok)}.fb .warn p{color:var(--ink)}
+.rec{display:grid;gap:6px 16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.rec.off{color:var(--dim)}.rec.off h3{text-decoration:line-through}
+.tag{color:var(--bad);font-weight:700}details summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}details ul{margin:0 0 14px;padding-left:22px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav[hidden]{display:none}nav button{background:none;font-size:15px;padding:6px;min-height:56px;display:grid;justify-items:center;gap:2px}nav button[aria-current=page]{background:var(--y);color:#111}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+#busy{position:fixed;z-index:3;inset:0 0 auto;height:5px;background:repeating-linear-gradient(45deg,#111 0 12px,var(--y) 12px 24px);display:none}#busy.on{display:block}
+section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#out{flex:none;white-space:nowrap}
+@media(max-width:520px){h1{font-size:28px}.team th:nth-child(2),.team td:nth-child(2){display:none}.team button{padding:8px 12px}.row button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="busy" role="status" aria-label="Please wait"></div>
+<header><div><b><span id="co">Leave Manager</span><small id="who"></small></b><button id="out" hidden>Sign out</button></div></header>
+<div id="draft" hidden>Draft policy. The company has not accepted these rules yet.</div>
+<main id="app" aria-live="polite"><p>Please wait.</p></main>
+<nav id="nav" aria-label="Main" hidden>
+<button data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 2v5M16 2v5M12 12.5v5M9.5 15h5"/></svg>Report</button>
+<button data-tab="records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/></svg>Records</button>
+<button data-tab="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Rules</button></nav>
+<script>
+{
+/* All text from the server goes through esc() before it becomes HTML. */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => String(Math.round(v * 100) / 100);
+const ICON = {
+  ok: '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M9 15l4.5 4.5L21 11" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+  info: '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 13v9M15 7.5v3" stroke="currentColor" stroke-width="3"/></svg>',
+  warn: '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3L28 26H2z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 11v7M15 20.5v3" stroke="currentColor" stroke-width="3"/></svg>'
+};
+const IDLE_MS = 900000;
+let S = { token: '', role: '', home: null, team: null, emp: '', form: {}, check: null, tab: 'report' }, idle = 0, busy = false;
+
+/* In the Google page the data goes through google.script.run. In the phone app it goes to API_URL (config.js). */
+const server = req => window.google && google.script
+  ? new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).api(req))
+  : !window.API_URL ? Promise.resolve({ ok: false, msg: 'The address of the database is missing. Write it in config.js.' })
+  : fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req) }).then(r => r.json());
+/* The phone keeps the last name only. It never keeps the PIN. */
+const keep = v => { try { if (v === undefined) return localStorage.getItem('leave_last') || ''; localStorage.setItem('leave_last', v); } catch (e) { } return ''; };
+async function call(action, data) {
+  if (busy) return null;
+  busy = true; $('#busy').classList.add('on');
+  try {
+    const r = await server({ ...data, action, token: S.token });
+    if (r && r.ok) return r;
+    if (r && r.expired) { signIn(r.msg); return null; }
+    fail(r ? r.msg : 'No answer from the server. Try again.');
+  } catch (e) {
+    fail(action === 'submit' || action === 'cancel' ? 'The connection failed. Go to the start page and look at your records before you try again.' : 'The connection failed. Try again.');
+  } finally { busy = false; $('#busy').classList.remove('on'); }
+  return null;
+}
+function fail(msg) {
+  let e = $('#err');
+  if (!e) { e = document.createElement('p'); e.id = 'err'; e.className = 'err'; $('#app').prepend(e); }
+  e.hidden = false; e.textContent = msg; e.scrollIntoView({ block: 'center' });
+}
+function show(html, nav) { $('#app').innerHTML = html; $('#nav').hidden = !nav; scrollTo(0, 0); }
+function on(sel, ev, fn) { document.querySelectorAll(sel).forEach(x => x.addEventListener(ev, e => fn(e, x))); }
+const ERR = '<p class="err" id="err" hidden></p>';
+
+/* ---------- Sign in ---------- */
+function signIn(msg) {
+  S = { token: '', role: '', home: null, team: null, emp: '', form: {}, check: null, tab: 'report' };
+  $('#who').textContent = ''; $('#out').hidden = true;
+  show(`<section><h1>Report your leave</h1><p>Sign in with the same PIN that you use at the time clock.</p></section>
+  <form class="form" id="f" autocomplete="off">${ERR}
+  <label>Last name<input id="last" autocapitalize="words" autocomplete="off" spellcheck="false" required value="${esc(keep())}"></label>
+  <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label>
+  <button class="go">Sign in</button></form>
+  <details><summary>Supervisor sign in</summary><form class="form" id="g" autocomplete="off">
+  <label>Your name<input id="sn" autocomplete="off" required></label>
+  <label>Supervisor PIN<input id="sp" type="password" inputmode="numeric" autocomplete="off" required></label>
+  <button class="go">Sign in as supervisor</button></form></details>`);
+  if (msg) fail(msg);
+  on('#f', 'submit', async e => { e.preventDefault(); const r = await call('signIn', { lastName: $('#last').value, pin: $('#pin').value }); if (r) { keep($('#last').value.trim()); S.token = r.token; S.role = r.role; home(); } else if ($('#pin')) $('#pin').value = ''; });
+  on('#g', 'submit', async e => { e.preventDefault(); const r = await call('adminSignIn', { name: $('#sn').value, pin: $('#sp').value }); if (r) { S.token = r.token; S.role = r.role; team(); } else if ($('#sp')) $('#sp').value = ''; });
+}
+
+/* ---------- Employee start page ---------- */
+function setHead(c) { $('#co').textContent = c.company + ' Leave Manager'; $('#draft').hidden = !c.draft; $('#out').hidden = false; }
+function balCard(b) {
+  const total = b.grant + b.carry + b.adj, day = S.home.config.dayHours;
+  let t;
+  if (!b.paid) t = '<p class="dim">Not paid by the company. Report each absence.</p>';
+  else if (!b.year) t = '<p class="tag">Hire date is missing. Tell your supervisor.</p>';
+  else t = `<big>${num(b.left)} <small>hours left (${num(b.left / day)} days)</small></big><div class="bar"><i style="width:${total > 0 ? Math.max(0, Math.min(100, b.left / total * 100)) : 0}%"></i></div>
+    <p class="dim">${num(b.used)} of ${num(total)} hours used or planned${b.carry ? `. ${num(b.carry)} hours came from last year` : ''}</p>` + (b.waiting ? `<p class="tag">Paid hours start on ${esc(b.waiting)}</p>` : '');
+  return `<button data-type="${b.type}"><strong>${esc(b.label)}</strong>${t}</button>`;
+}
+function recHtml(r, withName) {
+  return `<div class="rec ${r.status === 'CANCELLED' ? 'off' : ''}"><div><h3>${withName ? esc(r.name) + ': ' : ''}${esc(r.label)}${r.reason ? ', ' + esc(r.reason) : ''}</h3>
+  <p>${esc(r.when)}</p><p class="dim">${esc(r.id)}. ${num(r.hours)} hours: ${num(r.paid)} paid, ${num(r.unpaid)} without pay. ${r.status === 'CANCELLED' ? 'Cancelled.' : r.result === 'EXCEPTION' ? '<span class="tag">Does not fully agree with the policy.</span>' : 'Agrees with the policy.'}</p>
+  ${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent. <button class="line" data-mail="${esc(r.id)}">Send it again</button></p>` : ''}</div>${r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}">Cancel</button>` : ''}</div>`;
+}
+function wireCancel(after) {
+  on('[data-cancel]', 'click', async (e, b) => {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Press again to cancel'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Cancel'; } }, 4000); return; }
+    if (await call('cancel', { id: b.dataset.cancel })) after();
+  });
+}
+async function home() {
+  const r = await call('home', { employeeId: S.emp }); if (!r) return;
+  S.home = r; draw();
+}
+function draw() {
+  const r = S.home; setHead(r.config);
+  document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('#who').textContent = S.role === 'ADMIN' ? 'Supervisor, for ' + r.name : r.name;
+  show(`${S.role === 'ADMIN' ? '<div class="row"><button class="line" id="back">Back to the team</button></div>' : ''}${ERR}
+  ${S.tab === 'report' ? `<section><h1>${S.role === 'ADMIN' ? 'Report leave for ' + esc(r.name) : 'Select the type of leave'}</h1>
+  <p class="dim">${r.group === 'INTERNAL' ? (r.hire ? 'Hire date: ' + esc(r.hire) + '. Hours start again on each anniversary of this date.' : 'Hire date is missing.') : 'You work for ' + esc(r.agency || 'an agency') + '.'}</p>
+  <div class="types">${r.balances.map(balCard).join('')}</div></section>` : S.tab === 'records' ? `<section><h1>Leave records</h1><div>${r.requests.map(x => recHtml(x)).join('') || '<p class="dim">There are no records.</p>'}</div></section>` : `<section><h1>Leave rules</h1><div>${r.policy.map(p => `<details open><summary>${esc(p.label)}</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>`}`, true);
+  on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; form(); });
+  on('#back', 'click', team); wireCancel(home);
+}
+
+/* ---------- Form ---------- */
+function form() {
+  const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type);
+  const opts = []; for (let h = 0.5; h < c.dayHours; h += 0.5) opts.push(h);
+  show(`<section><h1>${esc(p.label)}</h1><p>This is a report. You do not need approval. The program tells you how the leave agrees with the rules.</p></section>
+  <form class="form" id="f">${ERR}
+  ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required><option value="">Select a reason</option>${c.reasons.map(r => `<option ${r === f.reason ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>` : ''}
+  <div class="two"><label>First day<input type="date" id="start" required value="${esc(f.start || '')}"></label>
+  <label>Last day<input type="date" id="end" required value="${esc(f.end || '')}"></label></div>
+  <label id="hl">Time<select id="hours"><option value="">Full day (${num(c.dayHours)} hours)</option>${opts.map(h => `<option value="${h}" ${+f.hours === h ? 'selected' : ''}>${h} hour${h === 1 ? '' : 's'}</option>`).join('')}</select></label>
+  <label>Note (not necessary)<textarea id="note" rows="2" maxlength="300">${esc(f.note || '')}</textarea><span>${f.type === 'SICK' ? 'Do not write your illness or other medical data.' : 'The supervisor can read this note.'}</span></label>
+  <div class="row"><button class="go">Check the rules</button><button type="button" class="line" id="back">Back</button></div></form>
+  <details open><summary>Rules for this leave</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`);
+  const one = () => { const same = $('#start').value && $('#start').value === $('#end').value; $('#hl').hidden = !same; $('#hl').style.display = same ? '' : 'none'; if (!same) $('#hours').value = ''; };
+  on('#start', 'change', () => { if (!$('#end').value || $('#end').value < $('#start').value) $('#end').value = $('#start').value; one(); });
+  on('#end', 'change', one); one();
+  on('#back', 'click', home);
+  on('#f', 'submit', async e => {
+    e.preventDefault();
+    S.form = { type: f.type, reason: $('#reason') ? $('#reason').value : '', start: $('#start').value, end: $('#end').value, hours: $('#hours').value, note: $('#note').value };
+    const r = await call('check', { ...S.form, employeeId: S.emp }); if (r) review(r.check);
+  });
+}
+
+/* ---------- Result ---------- */
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dayBox([d, h, p, hol]) {
+  const t = new Date(d + 'T12:00:00Z');
+  const k = !h ? 'x' : p >= h ? 'p' : 'u';
+  const txt = !h ? (hol ? 'Holiday' : 'Off') : p >= h ? num(h) + ' h paid' : p > 0 ? `${num(p)} paid ${num(h - p)} not` : num(h) + ' h no pay';
+  return `<div class="${k}" ${hol ? `title="${esc(hol)}"` : ''}>${DN[t.getUTCDay()]}<b>${t.getUTCDate()}</b>${MN[t.getUTCMonth()]}<br>${txt}</div>`;
+}
+function resultHtml(c, done) {
+  const bad = c.result === 'EXCEPTION';
+  return `<div class="flag ${bad ? 'bad' : 'good'}"><h2>${bad ? 'This leave does not fully agree with the policy' : 'This leave agrees with the policy'}</h2>
+  <p>${done ? 'Your report is saved. Approval is not necessary.' : bad ? 'You can still send the report. Read the messages below first.' : 'Read the messages below, then send the report.'}</p></div>
+  <div class="strip" tabindex="0" aria-label="Days">${c.strip.map(dayBox).join('')}</div>
+  <div class="sum"><div><b>${num(c.hours)}</b>hours in total</div><div><b>${num(c.paid)}</b>hours paid</div><div><b>${num(c.unpaid)}</b>hours without pay</div>
+  ${c.balance ? `<div><b>${num(c.balance.after)}</b>paid hours left after this leave</div>` : ''}</div>
+  <ul class="fb">${c.items.map(i => `<li class="${i.level}">${ICON[i.level]}<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join('')}</ul>
+  <p><strong>${c.part ? 'Part of a day on' : 'Back at work on'} ${esc(c.back)}.</strong></p>`;
+}
+const headText = c => esc(c.label) + (c.reason ? ', ' + esc(c.reason) : '');
+const dateText = c => esc(c.startText) + (c.start === c.end ? '' : ' to ' + esc(c.endText));
+function review(c, changed) {
+  S.check = c;
+  show(`<section><h1>${headText(c)}</h1><p>${dateText(c)}. This report is not sent yet.</p></section>${ERR}${resultHtml(c)}
+  <div class="row"><button class="go" id="send">Send the report</button><button class="line" id="edit">Change the dates</button></div>`);
+  if (changed) fail('The result changed after your last check. Read it again, then send the report.');
+  on('#edit', 'click', form);
+  on('#send', 'click', async (e, b) => {
+    b.disabled = true;
+    const r = await call('submit', { ...S.form, employeeId: S.emp, sig: c.sig });
+    if (!r) { if (b.isConnected) b.disabled = false; return; }
+    if (r.changed) review(r.check, true); else done(r);
+  });
+}
+function done(r) {
+  show(`<section><h1>Report sent</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}<br>Record number ${esc(r.id)}, ${esc(r.at)}</p></section>
+  ${r.mail === 'SENT' ? `<p>An email was sent to ${esc(r.supervisor)}.</p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
+  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the team' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>`);
+  on('#fin', 'click', () => S.role === 'ADMIN' ? team() : leave()); on('#more', 'click', () => { S.tab = 'records'; home(); });
+}
+
+/* ---------- Supervisor page ---------- */
+async function team() {
+  S.emp = '';
+  const r = await call('team'); if (!r) return;
+  S.team = r; setHead(r.config); $('#who').textContent = 'Supervisor';
+  const cell = b => !b.paid ? 'no pay' : !b.year ? '<span class="tag">no hire date</span>' : num(b.left) + (b.waiting ? '*' : '');
+  const today = r.upcoming.filter(x => x.start <= r.config.today);
+  const later = r.upcoming.filter(x => x.start > r.config.today);
+  show(`${ERR}<section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p>${esc(r.todayText)}</p>${today.map(x => recHtml(x, true)).join('')}</section>
+  <section><h2>Next 30 days</h2><div>${later.map(x => recHtml(x, true)).join('') || '<p class="dim">No leave is planned.</p>'}</div></section>
+  <section><h2>Paid hours left</h2><div class="scroll"><table class="team"><thead><tr><th>Name</th><th>Position</th><th class="n">Annual</th><th class="n">Sick</th><th class="n">Personal</th><th></th></tr></thead><tbody>
+  ${r.people.map(p => `<tr><td><strong>${esc(p.name)}</strong><br><span class="dim">${esc(p.group === 'INTERNAL' ? 'Company employee' : p.agency)}</span></td><td>${esc(p.position)}</td>${p.balances.map(b => `<td class="n">${cell(b)}</td>`).join('')}<td><button class="line" data-emp="${esc(p.id)}">Open</button></td></tr>`).join('')}
+  </tbody></table></div><p class="dim">* The waiting period is not complete. Select Open to report leave for a person.</p></section>
+  <section><details><summary>Last 60 records</summary><div>${r.recent.map(x => recHtml(x, true)).join('') || '<p class="dim">There are no records.</p>'}</div></details></section>`);
+  on('[data-emp]', 'click', (e, b) => { S.emp = b.dataset.emp; S.tab = 'report'; home(); });
+  on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) team(); });
+  wireCancel(team);
+}
+
+/* ---------- Session ---------- */
+function leave(msg) { const t = S.token; signIn(msg); if (t) server({ action: 'signOut', token: t }).catch(() => {}); }
+$('#out').addEventListener('click', () => leave());
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b && S.home) { S.tab = b.dataset.tab; draw(); } });
+/* Sign out after 15 minutes, because another person can pick up the phone. */
+const tick = () => { idle = Date.now(); };
+['pointerdown', 'keydown', 'input'].forEach(e => addEventListener(e, tick, true)); tick();
+setInterval(() => { if (S.token && !busy && Date.now() - idle > IDLE_MS) leave('You were signed out because the page was not used.'); }, 5000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+signIn();
+server({ action: 'hello' }).then(r => { if (r.ok) { $('#co').textContent = r.company + ' Leave Manager'; $('#draft').hidden = !r.draft; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
+}
+</script>
+</body>
+</html>
