@@ -260,28 +260,36 @@ const BELL = svg('M6 17V11a6 6 0 0112 0v6l1.500 2h-15zM10 21h4');
 const noticeHtml = n => `<div class="notice ${n.state === 'CANCELLED' ? 'off' : n.kind === 'INFO' ? 'inf' : ''}">${BELL}<div><h2>${esc(n.title)}</h2><p class="pre">${esc(n.text)}</p>${n.read ? '<p class="dim">You confirmed this notice.</p>' : `<button type="button" class="go" data-read="${esc(n.id)}">I read this</button>`}</div></div>`;
 const home1 = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const canPush = () => !!window.API_URL && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+/* The card always gives the reason when notifications are not on. */
 function pushCard() {
   if (!window.API_URL || (S.role === 'ADMIN' && S.home)) return '';
-  if (!canPush()) return /iP(hone|ad|od)/.test(navigator.userAgent) && !home1() ? `<div class="pushc">${BELL}<div><h3>Get notices on this phone</h3><p class="dim">In Safari, select Share, then Add to Home Screen. Open the app from the Home Screen and turn on notifications.</p></div></div>` : '';
-  if (Notification.permission === 'granted') return '';
-  if (Notification.permission === 'denied') return `<div class="pushc">${BELL}<div><h3>Notifications are off</h3><p class="dim">Turn them on in the settings of this phone to get notices, for example when the company closes because of bad weather.</p></div></div>`;
-  return `<div class="pushc">${BELL}<div><h3>Get notices on this phone</h3><p class="dim">${S.role === 'ADMIN' ? 'For example, when an employee reports leave.' : 'For example, when the company closes because of bad weather.'}</p><button type="button" class="go" id="push">Turn on notifications</button></div></div>`;
+  const card = (h, t, b) => `<div class="pushc">${BELL}<div><h3>${h}</h3><p class="dim">${t}</p>${b ? `<button type="button" class="go" id="push">${b}</button>` : ''}</div></div>`, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!canPush()) {
+    if (ios && !home1()) return card('Get notices on this phone', 'Notifications work only from the Home Screen. Open this page in Safari, select Share, then Add to Home Screen. Open the app from the new icon.');
+    if (ios) return card('This iPhone cannot get notifications yet', 'iOS 16.4 or later is necessary. Open Settings, General, Software Update. Then open the app again.');
+    return card('This browser cannot get notifications', 'Open the app in Chrome, or install it on the Home Screen.');
+  }
+  if (Notification.permission === 'denied') return card('Notifications are off', ios ? 'Open the iPhone Settings, Notifications, find the Leave app, and allow notifications. Then open the app again.' : 'Open the settings of this phone, Apps, Chrome or the Leave app, Notifications, and allow them. Then open the app again.');
+  if (Notification.permission === 'granted') return S.pushErr ? card('Notifications did not start', esc(S.pushErr), 'Try again') : '';
+  return card('Get notices on this phone', S.role === 'ADMIN' ? 'For example, when an employee reports leave.' : 'For example, when the company closes because of bad weather.', 'Turn on notifications');
 }
 /* Connects this phone with the person. After the permission it runs at each sign-in and changes only what is different. */
 async function connectPush(say) {
+  const redraw = t => (S.role === 'ADMIN' ? admin : home)(t);
   try {
-    const reg = await navigator.serviceWorker.ready, pk = (S.home || S.adm).pushKey, b = atob((pk + '===').slice(0, pk.length + (4 - pk.length % 4) % 4).replace(/-/g, '+').replace(/_/g, '/')), key = Uint8Array.from(b, c => c.charCodeAt(0));
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((ok, no) => setTimeout(() => no(new Error('The app is not ready. Close it fully and open it again.')), 15000))]), pk = (S.home || S.adm).pushKey, b = atob((pk + '===').slice(0, pk.length + (4 - pk.length % 4) % 4).replace(/-/g, '+').replace(/_/g, '/')), key = Uint8Array.from(b, c => c.charCodeAt(0));
     let sub = await reg.pushManager.getSubscription(); const old = sub && sub.options && sub.options.applicationServerKey;
     if (old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
     const r = await server({ action: 'device', token: S.token, endpoint: sub.endpoint });
     if (!r.ok) throw new Error(r.msg);
-    if (say) (S.role === 'ADMIN' ? admin : home)('Notifications are on for this phone.');
-  } catch (e) { if (say) fail('The notifications did not start. ' + (e.message || '')); }
+    const was = S.pushErr; S.pushErr = '';
+    if (say || was) redraw('Notifications are on for this phone.');
+  } catch (e) { S.pushErr = (e.message || 'Unknown problem') + ' (' + (e.name || 'Error') + ')'; if (S.token && (say || document.querySelector('.hero') || document.querySelector('[data-rec]'))) { S.role === 'ADMIN' ? drawAdmin() : draw(); } }
 }
 function wireNotices() {
   on('[data-read]', 'click', async (e, b) => { if (await call('readNotice', { id: b.dataset.read })) home(); });
-  on('#push', 'click', async () => { const p = await Notification.requestPermission(); if (p === 'granted') connectPush(true); else S.role === 'ADMIN' ? drawAdmin() : draw(); });
+  on('#push', 'click', async (e, b) => { S.pushErr = ''; b.disabled = true; b.textContent = 'Please wait'; let p; try { p = await Notification.requestPermission(); } catch (x) { p = Notification.permission; } if (p === 'granted') connectPush(true); else S.role === 'ADMIN' ? drawAdmin() : draw(); });
   if (!(S.role === 'ADMIN' && S.home) && canPush() && Notification.permission === 'granted' && !S.pushed) { S.pushed = true; connectPush(false); }
 }
 /* ---------- Work calendar of the employee (read only) ---------- */
