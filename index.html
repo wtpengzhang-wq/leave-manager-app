@@ -111,8 +111,7 @@ const CHEV = svg('M9 6l6 6-6 6', 'chev'), BACK = svg('M15 6l-6 6 6 6'), TICK = s
 const backBtn = t => `<button type="button" class="back" id="back">${BACK}${t}</button>`;
 const initials = n => { const p = String(n).replace(/\(.*?\)/g, '').trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); };
 const empty = t => `<p class="empty">${t}</p>`;
-const IDLE_MS = 900000;
-let S = { token: '', role: '', home: null, adm: null, emp: '', form: {}, check: null, tab: 'report' }, idle = 0, busy = false;
+let S = { token: '', role: '', home: null, adm: null, emp: '', form: {}, check: null, tab: 'report' }, seen = 0, busy = false;
 
 /* In the Google page the data goes through google.script.run. In the phone app it goes to API_URL (config.js). */
 const server = req => window.google && google.script
@@ -121,16 +120,18 @@ const server = req => window.google && google.script
   : fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req) }).then(r => r.json());
 /* The phone keeps the last name only. It never keeps the PIN. */
 const keep = v => { try { if (v === undefined) return localStorage.getItem('leave_last') || ''; localStorage.setItem('leave_last', v); } catch (e) { } return ''; };
+/* The session stays in this open app: also in the background and after a restart of the page by the phone. It ends when the app is fully closed. */
+const hold = v => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem('leave_session') || 'null'); v ? sessionStorage.setItem('leave_session', JSON.stringify(v)) : sessionStorage.removeItem('leave_session'); } catch (e) { } return null; };
 async function call(action, data) {
   if (busy) return null;
   busy = true; $('#busy').classList.add('on');
   try {
     const r = await server({ ...data, action, token: S.token });
     if (r && r.ok) return r;
-    if (r && r.expired) { signIn(r.msg); return null; }
-    fail(r ? r.msg : 'No answer from the server. Try again.');
+    if (r && r.expired) { signIn(S.quiet ? '' : r.msg); return null; }
+    if (!S.quiet) fail(r ? r.msg : 'No answer from the server. Try again.');
   } catch (e) {
-    fail(action === 'submit' || action === 'cancel' ? 'The connection failed. Go to the start page and look at your records before you try again.' : 'The connection failed. Try again.');
+    if (!S.quiet) fail(action === 'submit' || action === 'cancel' ? 'The connection failed. Go to the start page and look at your records before you try again.' : 'The connection failed. Try again.');
   } finally { busy = false; $('#busy').classList.remove('on'); }
   return null;
 }
@@ -145,6 +146,7 @@ const ERR = '<p class="err" id="err" hidden></p>';
 
 /* ---------- Sign in ---------- */
 function signIn(msg) {
+  hold(null);
   S = { token: '', role: '', home: null, adm: null, emp: '', form: {}, check: null, tab: 'report' };
   $('#who').textContent = 'Leave Manager'; $('#out').hidden = true;
   show(`<form class="form" id="f" autocomplete="off">${ERR}
@@ -152,7 +154,7 @@ function signIn(msg) {
   <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required><span>Use the same PIN as the time clock.</span></label>
   <button class="go">Sign in</button></form>`, false, true);
   if (msg) fail(msg);
-  on('#f', 'submit', async e => { e.preventDefault(); const r = await call('signIn', { lastName: $('#last').value, pin: $('#pin').value }); if (r) { keep($('#last').value.trim()); S.token = r.token; S.role = r.role; if (r.role === 'ADMIN') S.tab = 'records'; start(); } else if ($('#pin')) $('#pin').value = ''; });
+  on('#f', 'submit', async e => { e.preventDefault(); const r = await call('signIn', { lastName: $('#last').value, pin: $('#pin').value }); if (r) { keep($('#last').value.trim()); S.token = r.token; S.role = r.role; hold({ token: r.token, role: r.role }); if (r.role === 'ADMIN') S.tab = 'records'; start(); } else if ($('#pin')) $('#pin').value = ''; });
 }
 
 /* ---------- Employee start page ---------- */
@@ -227,11 +229,13 @@ function nav(tabs) {
   const n = $('#nav'); n.style.gridTemplateColumns = `repeat(${tabs.length},minmax(0,1fr))`;
   n.innerHTML = tabs.map(t => `<button data-tab="${t}" ${t === S.tab ? 'aria-current="page"' : ''}><i>${svg(NAV[t][1])}</i>${NAV[t][0]}</button>`).join('');
 }
+/* New data must not remove a form that the person opened while the data came. */
+const formOpen = () => S.quiet && !S.force && !!($('#app form') || $('#send'));
 /* Each type of person has its own screen. */
 const start = () => S.role === 'ADMIN' ? admin() : home();
 async function home(note) {
-  const t = S.token, r = await call('home', { employeeId: S.emp }); if (!r || S.token !== t) return;
-  S.home = r; draw(typeof note === 'string' ? note : '');
+  const t = S.token, r = await call('home', { employeeId: S.emp }); if (!r || S.token !== t || formOpen()) return;
+  seen = Date.now(); S.home = r; draw(typeof note === 'string' ? note : '');
 }
 function draw(note) {
   const r = S.home, boss = S.role === 'ADMIN', simple = r.role === 'HOURLY'; setHead(r.config); nav(['report', 'records', 'rules']);
@@ -460,8 +464,8 @@ function review(c, changed) {
 function done(r) {
   show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>
   ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${r.check.type === 'LATE' ? `<p class="${r.check.result === 'EXCEPTION' ? 'warnbox' : 'dim'}">${r.check.items.map(x => esc(x.text)).join(' ')}</p><p class="dim">If the time changes, open Records and change it.</p>` : resultHtml(r.check, true)}
-  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
-  on('#fin', 'click', () => { if (S.role !== 'ADMIN') return leave(); S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
+  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Back to the start page'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
+  on('#fin', 'click', () => { if (S.role !== 'ADMIN') { S.tab = 'report'; return home(); } S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
 }
 
 /* ---------- Administrator ---------- */
@@ -469,8 +473,8 @@ const GN = { PAID: 'Employee with paid leave', HOURLY: 'Operator or forklift dri
 const TN = { ANNUAL: 'Annual', SICK: 'Sick', PERSONAL: 'Personal' };
 async function admin(note) {
   S.emp = ''; S.home = null;
-  const t = S.token, r = await call('admin'); if (!r || S.token !== t) return;
-  S.adm = r; S.dirty = false; if (!['records', 'people', 'days', 'policy', 'calendar'].includes(S.tab)) S.tab = 'records';
+  const t = S.token, r = await call('admin'); if (!r || S.token !== t || formOpen()) return;
+  seen = Date.now(); S.adm = r; S.dirty = false; if (!['records', 'people', 'days', 'policy', 'calendar'].includes(S.tab)) S.tab = 'records';
   drawAdmin(note);
 }
 function drawAdmin(note) {
@@ -718,12 +722,26 @@ function leaveTab(fn) { if (S.dirty) { S.dirty = false; fail('You have changes t
 function leave(msg) { const t = S.token; signIn(msg); if (t) server({ action: 'signOut', token: t }).catch(() => {}); }
 $('#out').addEventListener('click', () => leave());
 $('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (S.home) { S.tab = b.dataset.tab; draw(); } else if (S.adm) leaveTab(() => { S.tab = b.dataset.tab; S.day = ''; admin(); }); });
-/* Sign out after 15 minutes, because another person can pick up the phone. */
-const tick = () => { idle = Date.now(); };
-['pointerdown', 'keydown', 'input'].forEach(e => addEventListener(e, tick, true)); tick();
-setInterval(() => { if (S.token && !busy && Date.now() - idle > IDLE_MS) leave('You were signed out because the page was not used.'); }, 5000);
+/* The app stays signed in. When it opens again, it gets new data: after 5 minutes on a page without a form, and always on a new day. */
+const dayOf = t => new Date(t).toDateString();
+async function refresh() {
+  if (document.hidden || !S.token || !seen || busy || S.dirty) return;
+  const newDay = dayOf(seen) !== dayOf(Date.now());
+  if (!newDay && (Date.now() - seen < 300000 || $('#app form') || $('#send') || $('#fin') || $('#app textarea'))) return;
+  if (S.adm && !S.home && S.tab === 'calendar' && S.day && !newDay) return;
+  const y = scrollY; S.quiet = true; S.force = newDay;
+  try { await (S.home ? home() : admin()); } finally { S.quiet = S.force = false; }
+  if (!newDay) scrollTo(0, y);
+}
+document.addEventListener('visibilitychange', refresh); setInterval(refresh, 60000);
+async function resume(h) {
+  S.token = h.token; S.role = h.role; if (h.role === 'ADMIN') S.tab = 'records';
+  show('<p class="empty">Please wait</p>'); S.quiet = true;
+  try { await start(); } finally { S.quiet = false; }
+  if (S.token && !S.home && !S.adm) { show(`${ERR}<button class="go" id="again">Try again</button>`); fail('The connection failed. Try again.'); on('#again', 'click', () => resume(h)); }
+}
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-signIn();
+const old = hold(); old ? resume(old) : signIn();
 server({ action: 'hello' }).then(r => { if (r.ok) { $('#co').textContent = r.company; $('#draft').hidden = !r.draft; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
 }
 </script>
