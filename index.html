@@ -28,7 +28,6 @@ header>div,main{max-width:680px;margin:auto}header>div{display:flex;gap:12px;ali
 .mark{width:40px;height:40px;border-radius:11px;background:var(--y);color:#14203a;display:grid;place-items:center;flex:none}.mark svg{width:26px;height:26px;stroke-width:2}
 #out{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
 main{padding:12px 16px calc(104px + env(safe-area-inset-bottom));display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
-#draft{background:var(--waitbg);color:var(--wait);padding:7px 16px;text-align:center;font-size:13px;font-weight:500}
 button{font:inherit;font-weight:600;min-height:48px;padding:11px 18px;border:0;border-radius:12px;cursor:pointer;background:var(--fill);color:var(--ink);transition:transform .12s,background-color .15s}button:active{transform:scale(.98)}
 button.go{background:var(--act);color:var(--actink)}button.line,#out{background:var(--btn)}.rec button.line{background:var(--fill)}button:disabled{opacity:.45;cursor:default;transform:none}button.red{color:var(--bad);background:var(--badbg)}
 .back{justify-self:start;background:none;padding:4px 8px 4px 0;min-height:44px;display:inline-flex;align-items:center;gap:2px;color:var(--act);margin:-6px 0 -14px -6px}
@@ -73,7 +72,7 @@ details{background:var(--card);border-radius:16px;padding:0 16px}details+details
 .att summary{gap:12px;min-height:68px;padding:10px 0}.att .an{flex:1;display:grid}.att .an small{font-size:13.5px;font-weight:400;color:var(--dim)}.att em{font-style:normal;color:var(--bad);font-weight:600}.att .amt{text-align:center;min-width:44px}.att .amt b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.att .amt small{font-size:12px;font-weight:400;color:var(--dim)}.att .an small{display:flex;flex-wrap:wrap;gap:2px 12px}.att>.dim{padding-bottom:16px}.att>.badges{margin:10px 0 2px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sun{background:#e0a100}.sick{background:#d2523f}.pers{background:#4a7fd6}.nor{background:#7b2d8b}.bey{background:#6b7688}.lat{background:#d97a1c}.prot{background:#2b9a66}
 .nat th,.nat td{padding:9px 0;font-weight:400}.nat td{text-align:right;width:56px;font-variant-numeric:tabular-nums}.nat thead th{font-size:13px;color:var(--dim)}.nat thead th+th{text-align:right}.nat .n th,.nat .n td,.nat .t th,.nat .t td{font-weight:600}.nat .r th{padding-left:17px;color:var(--dim);font-size:14px}.nat .r td{color:var(--dim);font-size:14px}.nat .t th,.nat .t td{border-bottom:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--track);border-radius:12px;padding:3px}.seg button{white-space:nowrap;background:none;min-height:42px;padding:6px;border-radius:10px;font-size:15px;color:var(--dim)}.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--y);color:#14203a;font-size:13px;line-height:20px}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 3px #0b162b26}
-fieldset{border:0;margin:0;padding:16px}legend{float:left;width:100%;font-weight:600;font-size:17px;padding:0 0 12px}legend+*{clear:both}.days,.pol{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.days legend{grid-column:1/-1;float:none;display:contents}.days label{font-size:14px;font-weight:500}.days .nm{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}.days input{text-align:center;font-size:18px;font-weight:600;padding-inline:4px}.days label span{font-size:13px;text-align:center}.pol .two{gap:0;grid-template-columns:minmax(0,1fr)}.pol .two label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:400;padding:9px 0}.pol .two label+label{border-top:1px solid var(--line)}.pol .two input{width:76px;min-height:44px;text-align:center;font-weight:600}.pol .two input[type=time]{width:156px}.pol legend{padding-bottom:6px}.pol fieldset{padding-bottom:8px}.pol>section{margin-top:8px}
+fieldset{border:0;margin:0;padding:16px}legend{float:left;width:100%;font-weight:600;font-size:17px;padding:0 0 12px}legend+*{clear:both}.days,.pol{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.days legend{grid-column:1/-1;float:none;display:contents}.days label{font-size:14px;font-weight:500}.days .nm{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}.days input{text-align:center;font-size:18px;font-weight:600;padding-inline:4px}.days label span{font-size:13px;text-align:center}.pol>section{margin-top:8px}.rules{padding:16px 16px 2px}.rule{display:grid;grid-template-columns:minmax(0,1fr) 84px 76px;gap:10px;align-items:center;padding:14px 0}.rule+.rule{border-top:1px solid var(--line)}.rule>label,.rule .ok2{grid-column:1/-1}.rule>label{gap:2px;font-weight:500}.now small{display:block;font-size:12.5px;color:var(--dim)}.now b{font-size:17px;line-height:1.25;overflow-wrap:anywhere;white-space:pre-line}.rule input{min-height:46px;padding-inline:8px;text-align:center;font-weight:600}.rule button{min-height:46px;padding:0;font-size:15px}.rule[data-u=time]{grid-template-columns:minmax(0,1fr) 142px 68px}.rule input::placeholder{font-weight:400;color:var(--dim)}.rule.wide{grid-template-columns:minmax(0,1fr) 76px}.rule.wide .now,.rule.wide textarea{grid-column:1/-1}.rule.wide .now b{font-size:15px;font-weight:500}.rule.wide input{text-align:left;font-weight:400;padding-inline:14px}.rule.wide textarea+button{grid-column:2}.ok2{color:var(--ok);font-size:14px;font-weight:600}.ok2:empty{display:none}
 .save{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1}.save button{width:100%;box-shadow:0 6px 18px #0b162b33}
 .month{display:flex;align-items:center;justify-content:space-between}.month button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal b{font-size:12px;font-weight:600;color:var(--dim);padding:6px 0}.cal button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;font-weight:500;font-size:16px;background:none;max-width:54px;width:100%;justify-self:center}.cal .o{background:var(--off);color:var(--offink);font-weight:400}.cal .h{background:var(--hol);color:var(--holink);font-weight:700}.cal .e{background:var(--y);color:#14203a;font-weight:700}.cal .sel{outline:3px solid #4c8dff;outline-offset:1px}.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.key span{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:50%;background:var(--hol)}.key .e{background:var(--y)}.key .o{background:var(--off)}
 .wc{background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px 12px}.wc .month h2{font-size:16px}.wc .month button{background:none;color:var(--act);min-height:44px}.wc .cal{gap:2px}.wc .cal b{padding:2px 0 4px}.wc .cal span{height:32px;width:32px;justify-self:center;display:grid;place-items:center;border-radius:50%;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}.cal .m{background:var(--bluebg);color:var(--blue);font-weight:700}.cal .now{outline:2px solid var(--act);outline-offset:-2px}.key .m{background:var(--bluebg);box-shadow:inset 0 0 0 1px var(--blue)}.wc .key{color:var(--dim);margin-top:8px;padding:0 6px}.wc .hn{color:var(--ink);font-size:14px;margin-top:8px;padding:8px 6px 0;border-top:1px solid var(--line);display:grid;gap:2px}.wc .hn b{color:var(--ok)}
@@ -95,7 +94,6 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 <body>
 <div id="busy" role="status" aria-label="Please wait"></div>
 <header><div><span class="mark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v13H4zM4 10.5h16M8 4v4M16 4v4M9 15l2 2 4-4"/></svg></span><b><span id="co">Leave Manager</span><small id="who">Leave Manager</small></b><button id="out" hidden>Sign out</button></div></header>
-<div id="draft" hidden>Draft policy. The company has not accepted it yet.</div>
 <main id="app" aria-live="polite"><p>Please wait.</p></main>
 <nav id="nav" aria-label="Main" hidden></nav>
 <script>
@@ -158,7 +156,7 @@ function signIn(msg) {
 }
 
 /* ---------- Employee start page ---------- */
-function setHead(c) { $('#co').textContent = c.company; $('#draft').hidden = !c.draft; $('#out').hidden = false; }
+function setHead(c) { $('#co').textContent = c.company; $('#out').hidden = false; }
 function balCard(b) {
   const day = S.home.config.dayHours;
   const sub = !b.set ? `Days for ${esc(b.year)} are not set yet${b.planned ? `. ${num(b.planned)} hours recorded` : ''}` : `${num(b.used)} of ${num(b.total)} hours used`;
@@ -648,24 +646,48 @@ function wEmails(r) {
 }
 function aPolicy(r) {
   if (S.pol === 'emails') return aEmails(r);
-  const s = r.settings, n = (k, label, v) => `<label>${label}<input data-n="${k}" inputmode="numeric" maxlength="3" required value="${esc(v)}"></label>`;
-  return `<section><h1>Company policy</h1>${polTabs()}${r.config.draft ? '<div class="card list2"><h3>The rules are a draft</h3><p class="dim">Read the rules, change them if necessary, then accept them.</p><button class="go" id="final">Accept the policy</button></div>' : '<p>The company accepted this policy.</p>'}<p class="dim">0 means that there is no limit.</p></section>
-  <form id="f" class="pol">${['PAID', 'HOURLY'].map(g => `<section><h2>${GN[g]}</h2>${r.policy.filter(p => p.group === g).map(p => `<fieldset data-g="${g}" data-t="${p.type}"><legend>${esc(p.label)}</legend><div class="two">
-  ${p.type === 'SICK' ? n('proof', "Doctor's note after this number of work days", p.proof) : n('notice', 'Days of notice', p.notice) + n('longLeave', 'Long leave starts at this number of work days', p.longLeave) + n('longNotice', 'Days of notice for long leave', p.longNotice) + n('max', 'Limit of work days in a row', p.max)}</div></fieldset>`).join('')}</section>`).join('')}
-  <section><h2>All people</h2><div class="form"><div class="two"><label>Start of the shift<input id="ss" type="time" required value="${esc(s.ShiftStart)}"></label>${`<label>Report sick leave this number of minutes before the shift<input id="cm" inputmode="numeric" maxlength="3" required value="${esc(s.CallInMinutes)}"></label>
-  <label>Operators and forklift drivers: latest arrival for a late report<input id="lu" type="time" required value="${esc(s.LateUntil)}"></label>
-  <label>Give a message when this number of persons with the same position are off<input id="mo" inputmode="numeric" maxlength="3" required value="${esc(s.MaxOffPerPosition)}"></label>`}</div>
-  <div class="two"><label>Days to send a document after the leave<input id="dd" inputmode="numeric" maxlength="3" required value="${esc(s.DocumentDays)}"></label></div>
-  <label>Person for private subjects<input id="pc" maxlength="60" value="${esc(s.PrivateContact)}"><span>Employees speak with this person about pregnancy, a disability, an injury at work or religion. Empty: the administrator.</span></label>
-  <label>Other company rules<textarea id="no" rows="5" maxlength="3000">${esc(s.PolicyNotes)}</textarea><span>All people can read this text on the Rules page.</span></label></div></section>
-  <div class="save"><button class="go">Save the policy</button></div></form>`;
+  const s = r.settings, V = k => s[k], rules = (g, p) => p.type === 'SICK' ? [['proof', "Doctor's note after this number of work days", 'days', 'no note']]
+    : [['notice', 'Days of notice', 'days', 'no notice'], ['longLeave', 'Long leave starts at this number of work days', 'days', 'no rule for long leave'], ['longNotice', 'Days of notice for long leave', 'days', 'no notice'], ['max', 'Limit of work days in a row', 'days', 'no limit']];
+  return `<section><h1>Company policy</h1>${polTabs()}<p class="dim">Enter a new value and select Save. Each rule is saved separately and is effective immediately.</p></section>
+  <div class="pol">${['PAID', 'HOURLY'].map(g => `<section><h2>${GN[g]}</h2>${r.policy.filter(p => p.group === g).map(p => `<div class="card rules"><h3>${esc(p.label)}</h3>${rules(g, p).map(([k, label, u, z]) => ruleRow(`${g}|${p.type}|${k}`, label, u, z, p[k])).join('')}</div>`).join('')}</section>`).join('')}
+  <section><h2>All people</h2><div class="card rules">
+  ${ruleRow('ShiftStart', 'Start of the shift', 'time', '', V('ShiftStart'))}
+  ${ruleRow('CallInMinutes', 'Report sick leave this number of minutes before the shift', 'minutes', 'at the start of the shift', V('CallInMinutes'))}
+  ${ruleRow('LateUntil', 'Operators and forklift drivers: latest arrival for a late report', 'time', '', V('LateUntil'))}
+  ${ruleRow('MaxOffPerPosition', 'Give a message when this number of persons with the same position are off', 'persons', 'no message', V('MaxOffPerPosition'))}
+  ${ruleRow('DocumentDays', 'Days to send a document after the leave', 'days', '', V('DocumentDays'))}
+  ${ruleRow('PrivateContact', 'Person for private subjects', 'text', 'Employees speak with this person about pregnancy, a disability, an injury at work or religion. Empty: the administrator.', V('PrivateContact'))}
+  ${ruleRow('PolicyNotes', 'Other company rules', 'long', 'All people can read this text on the Rules page.', V('PolicyNotes'))}</div></section></div>`;
 }
+/* One rule: the value now, the field for the new value and its own Save button. */
+const isText = u => u === 'text' || u === 'long';
+const ruleNow = (u, z, v) => u === 'time' ? clk(v) : isText(u) ? v || (u === 'text' ? 'Administrator' : 'No other rules') : +v === 0 && z ? z[0].toUpperCase() + z.slice(1) : `${+v} ${+v === 1 ? u.slice(0, -1) : u}`;
+const ruleRow = (key, label, u, z, v) => { const id = 'r_' + key.replace(/\W/g, '_');
+  return `<form class="rule ${isText(u) ? 'wide' : ''}" data-rule="${key}" data-u="${u}" data-z="${esc(z)}" data-v="${esc(v)}" novalidate><label for="${id}">${label}${z ? `<span>${isText(u) ? z : '0 = ' + z}</span>` : ''}</label>
+  <p class="now"><small>Current</small><b>${esc(ruleNow(u, z, v))}</b></p>${u === 'long' ? `<textarea id="${id}" rows="4" maxlength="3000">${esc(v)}</textarea>` : `<input id="${id}" ${u === 'time' ? `type="time" value="${esc(v)}"` : u === 'text' ? `maxlength="60" value="${esc(v)}"` : 'inputmode="numeric" maxlength="3" placeholder="New" autocomplete="off"'}>`}<button class="go" disabled>Save</button><p class="ok2" role="status"></p></form>`; };
 function wPolicy(r) {
   on('[data-pol]', 'click', (e, b) => leaveTab(() => { S.pol = b.dataset.pol; drawAdmin(); }));
   if (S.pol === 'emails') return wEmails(r);
-  on('#final', 'click', () => leaveTab(() => save('savePolicy', { settings: { status: 'FINAL' } }, 'The policy is accepted.')));
-  on('#f', 'submit', e => { e.preventDefault(); save('savePolicy', { policy: [...document.querySelectorAll('[data-g]')].map(f => { const p = r.policy.find(x => x.group === f.dataset.g && x.type === f.dataset.t), o = { group: p.group, type: p.type, notice: p.notice, longLeave: p.longLeave, longNotice: p.longNotice, max: p.max, proof: p.proof }; f.querySelectorAll('[data-n]').forEach(i => o[i.dataset.n] = i.value); return o; }),
-    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, LateUntil: $('#lu').value, MaxOffPerPosition: $('#mo').value, DocumentDays: $('#dd').value, PrivateContact: $('#pc').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
+  const changed = f => { const x = f.querySelector('input,textarea'), v = x.value.trim(), u = f.dataset.u; return isText(u) ? v !== f.dataset.v.trim() : v !== '' && (u === 'time' ? v !== f.dataset.v : +v !== +f.dataset.v); };
+  const look = () => { S.dirty = [...document.querySelectorAll('[data-rule]')].filter(f => { const c = changed(f); f.querySelector('button').disabled = !c; return c; }).length > 0; };
+  document.querySelectorAll('[data-rule]').forEach(f => {
+    f.addEventListener('input', () => { f.querySelector('.ok2').textContent = ''; setTimeout(look); });
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); if (!changed(f)) return;
+      const x = f.querySelector('input,textarea'), { rule, u, z, v: old } = f.dataset, [g, t, k] = rule.split('|'), num = u !== 'time' && !isText(u), v = x.value.trim();
+      if (num && !/^\d{1,3}$/.test(v)) return fail('Enter a full number from 0 to 999.');
+      $('#err').hidden = true; f.querySelector('button').disabled = true;
+      const ok = await call('savePolicy', k ? { policy: [{ group: g, type: t, [k]: v }] } : { settings: { [rule]: v } });
+      if (S.adm !== r || !f.isConnected) return;
+      if (ok) {
+        const now = num ? String(+v) : v;
+        if (k) r.policy.find(p => p.group === g && p.type === t)[k] = +now; else r.settings[rule] = now;
+        f.dataset.v = now; f.querySelector('.now b').textContent = ruleNow(u, z, now); if (num) x.value = '';
+        f.querySelector('.ok2').textContent = isText(u) ? 'Saved.' : `Saved. Before: ${ruleNow(u, z, old)}.`;
+      }
+      look();
+    });
+  });
 }
 
 const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
@@ -809,7 +831,7 @@ async function resume(h) {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const old = hold(); old ? resume(old) : signIn();
-server({ action: 'hello' }).then(r => { if (r.ok) { $('#co').textContent = r.company; $('#draft').hidden = !r.draft; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
+server({ action: 'hello' }).then(r => { if (r.ok) { $('#co').textContent = r.company; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
 }
 </script>
 </body>
