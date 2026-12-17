@@ -54,7 +54,7 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.badge{font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--fill);color:var(--dim)}.badge.g{background:var(--okbg);color:var(--ok)}.badge.r{background:var(--badbg);color:var(--bad)}.badge.a{background:var(--waitbg);color:var(--wait)}
 .badge.b{background:var(--bluebg);color:var(--blue)}.badge.y{background:var(--y);color:#14203a}.rec.top{align-items:start}.rec .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.rec .st{white-space:nowrap}
 #span{margin-top:-8px}#span.tag{font-size:14px}
-.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.chips button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}.xr{margin-top:16px}.quick.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.pick button{width:auto;margin:0;min-height:48px;padding:0 16px}.pick svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
+.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.chips button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}.xr{margin-top:16px}.quick.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.pick button{width:auto;margin:0;min-height:48px;padding:0 16px}.pick svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}.warnbox p{margin:0}.warnbox p+p{margin-top:8px}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:42px;padding:6px 14px;border-radius:21px;font-size:14px;background:var(--card);color:var(--dim)}.chips span{font-variant-numeric:tabular-nums;opacity:.75}.chips [aria-pressed=true]{background:var(--act);color:var(--actink)}
 input:disabled,select:disabled{opacity:.6}
 .empty{background:var(--card);border-radius:16px;padding:26px 18px;text-align:center;color:var(--dim);font-size:15px}
@@ -563,19 +563,27 @@ const personRow = p => `<div class="rec"><span class="ava" aria-hidden="true">${
 const GP = { PAID: 'Employees with paid leave', HOURLY: 'Operators and forklift drivers', ADMIN: 'Administrators' };
 function aPeople(r) {
   const on = r.people.filter(p => p.active), off = r.people.filter(p => !p.active);
-  return `<section><h1>${on.length} people</h1><button class="go" id="add">Add a person</button></section>
+  return `<section><h1>${on.length} people</h1>${r.clock ? '<button class="go" id="upd">Update from the time clock</button><button class="line" id="add">Add a person with paid leave</button><p class="dim">Operators and forklift drivers: add them or change the PIN in the time clock. Then update this list.</p>' : '<button class="go" id="add">Add a person</button>'}</section>
+  ${(S.notes || []).length ? `<div class="warnbox" role="status">${S.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
   ${['PAID', 'HOURLY', 'ADMIN'].map(g => { const l = on.filter(p => p.group === g); return l.length ? `<section><h2>${GP[g]} (${l.length})</h2><div class="list">${l.map(personRow).join('')}</div></section>` : ''; }).join('')}
   ${off.length ? `<section><details><summary>Removed people (${off.length})</summary><div class="list">${off.map(personRow).join('')}</div></details></section>` : ''}`;
 }
-function wPeople(r) { on('#add', 'click', () => person({ active: true, group: 'HOURLY' })); on('[data-edit]', 'click', (e, b) => person(r.people.find(p => p.id === b.dataset.edit))); }
+function wPeople(r) {
+  on('#upd', 'click', async (e, b) => {
+    b.disabled = true; b.textContent = 'Please wait'; S.notes = [];
+    const x = await call('updatePeople'); if (!x) { if (b.isConnected) { b.disabled = false; b.textContent = 'Update from the time clock'; } return; }
+    S.notes = x.notes; const t = (l, a, z) => l.length ? `${l.length} ${l.length === 1 ? a : z}: ${l.join(', ')}. ` : '';
+    admin((t(x.added, 'new person', 'new people') + t(x.pins, 'new PIN', 'new PINs')).trim() || 'The list agrees with the time clock. Nothing changed.');
+  });
+  on('#add', 'click', () => person({ active: true, group: r.clock ? 'PAID' : 'HOURLY' })); on('[data-edit]', 'click', (e, b) => person(r.people.find(p => p.id === b.dataset.edit))); }
 function person(p) {
   const r = S.adm, f = (id, label, v, extra = '', help = '') => `<label>${label}<input id="${id}" value="${esc(v || '')}" autocomplete="off" ${extra}>${help ? `<span>${help}</span>` : ''}</label>`;
   const bosses = [...new Map(r.people.filter(x => x.supervisorEmail).map(x => [x.supervisorEmail, x.supervisorName])).entries()];
   const known = !p.supervisorEmail || bosses.some(b => b[0] === p.supervisorEmail);
   show(`${backBtn('People')}${ERR}<section><h1>${p.id ? esc(p.name) : 'Add a person'}</h1>${p.id && !p.active ? '<p class="tag">This person cannot sign in.</p>' : ''}</section>
-  <form class="form" id="f">${f('pn', 'Full name', p.name, 'required maxlength="60"')}${f('pl', 'Last name for sign-in', p.lastName, 'maxlength="40"', 'Leave empty to use the last word of the full name.')}
-  ${f('pp', p.id ? 'New PIN' : 'PIN', '', `inputmode="numeric" maxlength="8" ${p.id ? '' : 'required'}`, p.id ? 'Leave empty to keep the PIN. Use the same PIN as the time clock.' : '4 to 8 digits. Use the same PIN as the time clock.')}
-  <label>Type of person<select id="pg">${['HOURLY', 'PAID', 'ADMIN'].map(g => `<option value="${g}" ${g === p.group ? 'selected' : ''}>${GN[g]}</option>`).join('')}</select></label>
+  <form class="form" id="f">${f('pn', 'Full name', p.name, `required maxlength="60" `)}${f('pl', 'Last name for sign-in', p.lastName, 'maxlength="40"', 'Leave empty to use the last word of the full name.')}
+  ${S.adm.clock && p.group === 'HOURLY' ? '<p class="dim">The PIN comes from the time clock. Change it there, then update the list of people.</p>' : f('pp', p.id ? 'New PIN' : 'PIN', '', `inputmode="numeric" maxlength="8" ${p.id ? '' : 'required'}`, p.id ? 'Leave empty to keep the PIN.' : '4 to 8 digits.')}
+  <label>Type of person<select id="pg">${['HOURLY', 'PAID', 'ADMIN'].filter(g => g !== 'HOURLY' || p.group === g || !S.adm.clock).map(g => `<option value="${g}" ${g === p.group ? 'selected' : ''}>${GN[g]}</option>`).join('')}</select></label>
   ${f('pm', 'Email', p.email, 'type="email" maxlength="80"', 'Not necessary. The program uses it to show the name in the copy list.')}
   ${f('po', 'Position', p.position, 'maxlength="40" list="pos"')}<datalist id="pos"><option>operator<option>forklift driver</datalist>
   ${f('pa', 'Staffing agency', p.agency, 'maxlength="40" list="ag"', 'Leave empty for a company employee.')}<datalist id="ag"><option>Malone<option>PeopleReady</datalist>
@@ -585,7 +593,7 @@ function person(p) {
   ${p.id && p.active ? `<section class="more">${p.group !== 'ADMIN' ? '<button class="line" id="rep">Report leave for this person</button>' : ''}<button class="red" id="rem">Remove this person</button><p class="dim">A removed person cannot sign in. The leave records stay in the database.</p></section>` : ''}`);
   const df = () => { const m = r.emails.find(x => x.group === $('#pg').value); $('#def').textContent = m ? `Default: ${m.name} (${m.email})` : 'None'; }; df(); on('#pg', 'change', df);
   const ot = () => { $('#other').hidden = $('#pb').value !== '+'; $('#other').style.display = $('#pb').value === '+' ? '' : 'none'; }; ot(); on('#pb', 'change', ot);
-  const data = active => { const b = $('#pb').value; return { person: { id: p.id, name: $('#pn').value, lastName: $('#pl').value, pin: $('#pp').value, group: $('#pg').value, position: $('#po').value, email: $('#pm').value, agency: $('#pa').value, active,
+  const data = active => { const b = $('#pb').value; return { person: { id: p.id, name: $('#pn').value, lastName: $('#pl').value, pin: $('#pp') ? $('#pp').value : '', group: $('#pg').value, position: $('#po').value, email: $('#pm').value, agency: $('#pa').value, active,
     supervisorEmail: b === '+' ? $('#be').value : b, supervisorName: b === '+' ? $('#bn').value : b ? (bosses.find(x => x[0] === b) || [])[1] : '' } }; };
   on('#back', 'click', () => drawAdmin());
   on('#f', 'submit', e => { e.preventDefault(); if ($('#pb').value === '+' && (!$('#be').value || !$('#bn').value)) return fail('Enter the name and the email address of the supervisor.'); save('savePerson', data(true), $('#pn').value.trim() + ' is saved.'); });
@@ -778,7 +786,7 @@ function leaveTab(fn) { if (S.dirty) { S.dirty = false; fail('You have changes t
 /* ---------- Session ---------- */
 function leave(msg) { const t = S.token; signIn(msg); if (t) server({ action: 'signOut', token: t }).catch(() => {}); }
 $('#out').addEventListener('click', () => leave());
-$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (S.home) { S.tab = b.dataset.tab; draw(); } else if (S.adm) leaveTab(() => { S.tab = b.dataset.tab; S.day = ''; admin(); }); });
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (S.home) { S.tab = b.dataset.tab; draw(); } else if (S.adm) leaveTab(() => { S.tab = b.dataset.tab; S.day = ''; S.notes = []; admin(); }); });
 /* The app stays signed in. When it opens again, it gets new data: after 5 minutes on a page without a form, and always on a new day. */
 const dayOf = t => new Date(t).toDateString();
 async function refresh() {
