@@ -563,7 +563,7 @@ const personRow = p => `<div class="rec"><span class="ava" aria-hidden="true">${
 const GP = { PAID: 'Employees with paid leave', HOURLY: 'Operators and forklift drivers', ADMIN: 'Administrators' };
 function aPeople(r) {
   const on = r.people.filter(p => p.active), off = r.people.filter(p => !p.active);
-  return `<section><h1>${on.length} people</h1>${r.clock ? '<button class="go" id="upd">Update from the time clock</button><button class="line" id="add">Add a person with paid leave</button><p class="dim">Operators and forklift drivers: add them or change the PIN in the time clock. Then update this list.</p>' : '<button class="go" id="add">Add a person</button>'}</section>
+  return `<section><h1>${on.length} people</h1>${r.clock ? '<button class="go" id="upd">Update from the time clock</button><button class="line" id="add">Add paid leave employee or administrator</button><p class="dim">Operators and forklift drivers: add them or change the PIN in the time clock. Then update this list.</p>' : '<button class="go" id="add">Add a person</button>'}</section>
   ${(S.notes || []).length ? `<div class="warnbox" role="status">${S.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
   ${['PAID', 'HOURLY', 'ADMIN'].map(g => { const l = on.filter(p => p.group === g); return l.length ? `<section><h2>${GP[g]} (${l.length})</h2><div class="list">${l.map(personRow).join('')}</div></section>` : ''; }).join('')}
   ${off.length ? `<section><details><summary>Removed people (${off.length})</summary><div class="list">${off.map(personRow).join('')}</div></details></section>` : ''}`;
@@ -616,6 +616,7 @@ function wDays() {
 const polTabs = () => `<div class="seg">${[['rules', 'Rules'], ['emails', 'Emails']].map(([k, t]) => `<button type="button" data-pol="${k}" aria-pressed="${(S.pol || 'rules') === k}">${t}</button>`).join('')}</div>`;
 function aEmails(r) {
   return `<section><h1>Emails and phone</h1>${polTabs()}<p class="dim">The app sends an email and a phone notification for each leave report, change and cancellation.</p></section>
+  <form class="form mail" id="pa1"><h2>All employees</h2><label>This person gets all phone notifications<select id="pall"><option value="">No one</option>${r.people.filter(p => p.active).map(p => `<option value="${esc(p.id)}" ${p.id === r.phoneAll.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><span>${!r.phoneAll.id ? 'Leave reports, late arrivals, changes and cancellations of all employees.' : r.phoneAll.on ? 'The notifications are on for this person.' : 'This person must open the app on the phone and select "Turn on notifications".'}</span></label><button class="go">Save</button></form>
   ${r.emails.map(m => `<form class="form mail" data-mg="${m.group}"><h2>${GN[m.group]}</h2><div class="two"><label>Supervisor<input data-m="name" maxlength="60" required value="${esc(m.name)}"></label><label>Supervisor email<input data-m="email" type="email" maxlength="80" required value="${esc(m.email)}"></label></div>
   <label>Phone notification to<select data-m="phone"><option value="">No one</option>${r.people.filter(p => p.active).map(p => `<option value="${esc(p.id)}" ${p.id === m.phone ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><span>${!m.phone ? 'The phone gets the name, the type of leave and the time.' : m.phoneOn ? 'The notifications are on for this person.' : 'This person must open the app on the phone and select "Turn on notifications".'}</span></label>
   <div><h3>People who get a copy</h3><div class="list" data-list></div></div>
@@ -625,6 +626,7 @@ function aEmails(r) {
   <datalist id="addr">${r.people.filter(p => p.email).map(p => `<option value="${esc(p.email)}">${esc(p.name)}</option>`).join('')}</datalist>`;
 }
 function wEmails(r) {
+  on('#pa1', 'submit', e => { e.preventDefault(); save('savePhoneAll', { phone: $('#pall').value }, 'The phone notification is saved.'); });
   document.querySelectorAll('[data-mg]').forEach(f => {
     const m = r.emails.find(x => x.group === f.dataset.mg), cc = m.copies.slice(), $f = q => f.querySelector(q);
     const name = a => (r.people.find(p => p.email && p.email.toLowerCase() === a.toLowerCase()) || {}).name;
