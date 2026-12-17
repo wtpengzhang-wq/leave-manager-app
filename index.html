@@ -54,6 +54,7 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.badge{font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--fill);color:var(--dim)}.badge.g{background:var(--okbg);color:var(--ok)}.badge.r{background:var(--badbg);color:var(--bad)}.badge.a{background:var(--waitbg);color:var(--wait)}
 .badge.b{background:var(--bluebg);color:var(--blue)}.badge.y{background:var(--y);color:#14203a}.rec.top{align-items:start}.rec .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.rec .st{white-space:nowrap}
 #span{margin-top:-8px}#span.tag{font-size:14px}
+.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:42px;padding:6px 14px;border-radius:21px;font-size:14px;background:var(--card);color:var(--dim)}.chips span{font-variant-numeric:tabular-nums;opacity:.75}.chips [aria-pressed=true]{background:var(--act);color:var(--actink)}
 input:disabled,select:disabled{opacity:.6}
 .empty{background:var(--card);border-radius:16px;padding:26px 18px;text-align:center;color:var(--dim);font-size:15px}
@@ -69,10 +70,10 @@ details{background:var(--card);border-radius:16px;padding:0 16px}details+details
 .rec>.doc{grid-column:2/-1;display:grid;gap:6px;margin-top:-4px;justify-items:start}.doc .file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button.link{background:none;color:var(--blue);min-height:40px;padding:4px 0;display:inline-flex;gap:6px;align-items:center}button.link svg{width:20px;height:20px}.doc2{background:var(--bluebg);color:var(--blue)}.doc2 p{color:var(--ink)}#why:empty{display:none}
 .need{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;gap:12px;align-items:center;text-align:left;background:var(--waitbg);color:var(--wait);border-radius:16px;font-weight:400;font-size:14.5px}.need b{display:block;font-size:16px}.need svg{width:26px;height:26px}.shot{width:100%;border-radius:12px;background:#fff}a.btn{flex:1 1 auto;text-align:center;font-weight:600;min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;background:var(--act);color:var(--actink)}
 /* Administrator */
-.att summary{gap:12px;min-height:68px;padding:10px 0}.att .an{flex:1;display:grid}.att .an small{font-size:13.5px;font-weight:400;color:var(--dim)}.att em{font-style:normal;color:var(--bad);font-weight:600}.att .amt{text-align:center;min-width:44px}.att .amt b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.att .amt small{font-size:12px;font-weight:400;color:var(--dim)}.att .an small{display:flex;flex-wrap:wrap;gap:2px 12px}.att>.dim{padding-bottom:16px}.att>.badges{margin:10px 0 2px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sun{background:#e0a100}.sick{background:#d2523f}.pers{background:#4a7fd6}.nor{background:#7b2d8b}.bey{background:#6b7688}.prot{background:#2b9a66}
+.att summary{gap:12px;min-height:68px;padding:10px 0}.att .an{flex:1;display:grid}.att .an small{font-size:13.5px;font-weight:400;color:var(--dim)}.att em{font-style:normal;color:var(--bad);font-weight:600}.att .amt{text-align:center;min-width:44px}.att .amt b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.att .amt small{font-size:12px;font-weight:400;color:var(--dim)}.att .an small{display:flex;flex-wrap:wrap;gap:2px 12px}.att>.dim{padding-bottom:16px}.att>.badges{margin:10px 0 2px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sun{background:#e0a100}.sick{background:#d2523f}.pers{background:#4a7fd6}.nor{background:#7b2d8b}.bey{background:#6b7688}.lat{background:#d97a1c}.prot{background:#2b9a66}
 .nat th,.nat td{padding:9px 0;font-weight:400}.nat td{text-align:right;width:56px;font-variant-numeric:tabular-nums}.nat thead th{font-size:13px;color:var(--dim)}.nat thead th+th{text-align:right}.nat .n th,.nat .n td,.nat .t th,.nat .t td{font-weight:600}.nat .r th{padding-left:17px;color:var(--dim);font-size:14px}.nat .r td{color:var(--dim);font-size:14px}.nat .t th,.nat .t td{border-bottom:0}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--track);border-radius:12px;padding:3px}.seg button{white-space:nowrap;background:none;min-height:42px;padding:6px;border-radius:10px;font-size:15px;color:var(--dim)}.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--y);color:#14203a;font-size:13px;line-height:20px}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 3px #0b162b26}
-fieldset{border:0;margin:0;padding:16px}legend{float:left;width:100%;font-weight:600;font-size:17px;padding:0 0 12px}legend+*{clear:both}.days,.pol{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.days legend{grid-column:1/-1;float:none;display:contents}.days label{font-size:14px;font-weight:500}.days .nm{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}.days input{text-align:center;font-size:18px;font-weight:600;padding-inline:4px}.days label span{font-size:13px;text-align:center}.pol .two{gap:0;grid-template-columns:minmax(0,1fr)}.pol .two label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:400;padding:9px 0}.pol .two label+label{border-top:1px solid var(--line)}.pol .two input{width:76px;min-height:44px;text-align:center;font-weight:600}.pol .two input[type=time]{width:132px}.pol legend{padding-bottom:6px}.pol fieldset{padding-bottom:8px}.pol>section{margin-top:8px}
+fieldset{border:0;margin:0;padding:16px}legend{float:left;width:100%;font-weight:600;font-size:17px;padding:0 0 12px}legend+*{clear:both}.days,.pol{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.days legend{grid-column:1/-1;float:none;display:contents}.days label{font-size:14px;font-weight:500}.days .nm{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}.days input{text-align:center;font-size:18px;font-weight:600;padding-inline:4px}.days label span{font-size:13px;text-align:center}.pol .two{gap:0;grid-template-columns:minmax(0,1fr)}.pol .two label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:400;padding:9px 0}.pol .two label+label{border-top:1px solid var(--line)}.pol .two input{width:76px;min-height:44px;text-align:center;font-weight:600}.pol .two input[type=time]{width:156px}.pol legend{padding-bottom:6px}.pol fieldset{padding-bottom:8px}.pol>section{margin-top:8px}
 .save{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1}.save button{width:100%;box-shadow:0 6px 18px #0b162b33}
 .month{display:flex;align-items:center;justify-content:space-between}.month button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal b{font-size:12px;font-weight:600;color:var(--dim);padding:6px 0}.cal button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;font-weight:500;font-size:16px;background:none;max-width:54px;width:100%;justify-self:center}.cal .o{background:var(--off);color:var(--offink);font-weight:400}.cal .h{background:var(--hol);color:var(--holink);font-weight:700}.cal .e{background:var(--y);color:#14203a;font-weight:700}.cal .sel{outline:3px solid #4c8dff;outline-offset:1px}.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.key span{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:50%;background:var(--hol)}.key .e{background:var(--y)}.key .o{background:var(--off)}
 .wc{background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px 12px}.wc .month h2{font-size:16px}.wc .month button{background:none;color:var(--act);min-height:44px}.wc .cal{gap:2px}.wc .cal b{padding:2px 0 4px}.wc .cal span{height:32px;width:32px;justify-self:center;display:grid;place-items:center;border-radius:50%;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}.cal .m{background:var(--bluebg);color:var(--blue);font-weight:700}.cal .now{outline:2px solid var(--act);outline-offset:-2px}.key .m{background:var(--bluebg);box-shadow:inset 0 0 0 1px var(--blue)}.wc .key{color:var(--dim);margin-top:8px;padding:0 6px}.wc .hn{color:var(--ink);font-size:14px;margin-top:8px;padding:8px 6px 0;border-top:1px solid var(--line);display:grid;gap:2px}.wc .hn b{color:var(--ok)}
@@ -105,7 +106,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0)
 const num = v => String(Math.round(v * 100) / 100);
 const svg = (d, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICON = { ok: svg('M12 3a9 9 0 100 18 9 9 0 000-18zM8 12.500l2.7 2.700L16 9.5'), info: svg('M12 3a9 9 0 100 18 9 9 0 000-18zM12 11.500v5M12 7.800v.1'), warn: svg('M12 4L2.8 20h18.400zM12 10v4.500M12 17.300v.1') };
-const LI = { ANNUAL: svg('M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4'), SICK: svg('M14 14.200V5a2.5 2.5 0 00-5 0v9.200a4.5 4.5 0 105 0zM11.5 9v8.500M17 6h3M17 10h3'), PERSONAL: svg('M12 11.500a4 4 0 100-8 4 4 0 000 8zM4.5 20.500c0-4 3.2-6 7.5-6s7.5 2 7.5 6') };
+const LI = { LATE: svg('M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3.5 2'), ANNUAL: svg('M12 8a4 4 0 100 8 4 4 0 000-8zM12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4'), SICK: svg('M14 14.200V5a2.5 2.5 0 00-5 0v9.200a4.5 4.5 0 105 0zM11.5 9v8.500M17 6h3M17 10h3'), PERSONAL: svg('M12 11.500a4 4 0 100-8 4 4 0 000 8zM4.5 20.500c0-4 3.2-6 7.5-6s7.5 2 7.5 6') };
 const CHEV = svg('M9 6l6 6-6 6', 'chev'), BACK = svg('M15 6l-6 6 6 6'), TICK = svg('M5 12.500l4.5 4.500L19 7.5');
 const backBtn = t => `<button type="button" class="back" id="back">${BACK}${t}</button>`;
 const initials = n => { const p = String(n).replace(/\(.*?\)/g, '').trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); };
@@ -165,9 +166,9 @@ function balCard(b) {
 const ST = { PLANNED: ['b', 'Planned'], NOW: ['y', 'On leave now'], COMPLETED: ['g', 'Completed'], CANCELLED: ['', 'Cancelled'] };
 /* withName = the administrator list. It shows the status. The employee changes or cancels the leave. */
 function recHtml(r, withName) {
-  const off = r.state === 'CANCELLED', bad = (c, t) => `<span class="badge ${c}">${t}</span>`, d = r.start.split('-'), what = headText(r), st = ST[r.state];
+  const off = r.state === 'CANCELLED', bad = (c, t) => `<span class="badge ${c}">${t}</span>`, d = r.start.split('-'), what = headText(r), late = r.type === 'LATE', st = late && r.state === 'NOW' ? ['y', 'Today'] : ST[r.state], no = late ? 'Cancel report' : 'Cancel leave';
   const badges = off ? '' : [r.hours ? '' : bad('g', 'Company holiday, no leave used'), r.paid ? bad('', num(r.paid) + ' h paid') : '', r.unpaid ? bad('', num(r.unpaid) + ' h without pay') : '', r.pending ? bad('a', num(r.pending) + ' h pay not decided') : '', r.result === 'EXCEPTION' ? bad('r', 'Does not fully agree with the policy') : '', r.safe ? bad('b', 'Protected by law') : withName && r.nature === 'PROTECTED' ? bad('b', 'Marked as protected') : r.nature === 'BEYOND' ? bad('', 'Beyond control') : ''].join('');
-  const act = withName ? (off ? '' : (r.doc.name && !['FILE'].includes(r.doc.state) ? `<button class="line" data-paper="${esc(r.id)}" data-v="${r.doc.state === 'PAPER' ? '' : 1}">${r.doc.state === 'PAPER' ? 'Paper not received' : 'Paper received'}</button>` : '') + (r.choice && withName === 'att' ? `<button class="line" data-count="${esc(r.id)}" data-v="${r.nature === 'PROTECTED' ? '' : 1}">${r.nature === 'PROTECTED' ? 'Remove the protected mark' : 'Mark as protected'}</button>` : '')) : (r.canChange ? `<button class="line" data-change="${esc(r.id)}" aria-label="Change ${esc(r.id)}">Change</button>` : '') + (r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" aria-label="Cancel leave ${esc(r.id)}">Cancel leave</button>` : '');
+  const act = withName ? (off ? '' : (r.doc.name && !['FILE'].includes(r.doc.state) ? `<button class="line" data-paper="${esc(r.id)}" data-v="${r.doc.state === 'PAPER' ? '' : 1}">${r.doc.state === 'PAPER' ? 'Paper not received' : 'Paper received'}</button>` : '') + (r.choice && withName === 'att' ? `<button class="line" data-count="${esc(r.id)}" data-v="${r.nature === 'PROTECTED' ? '' : 1}">${r.nature === 'PROTECTED' ? 'Remove the protected mark' : 'Mark as protected'}</button>` : '')) : (r.canChange ? `<button class="line" data-change="${esc(r.id)}" aria-label="Change ${esc(r.id)}">Change</button>` : '') + (r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" data-t="${no}" aria-label="${no} ${esc(r.id)}">${no}</button>` : '');
   return `<div class="rec top ${off ? 'off' : ''}"><span class="day">${MN[d[1] - 1]}<b>${+d[2]}</b></span><div><h3>${withName ? esc(r.name) : what}</h3>${withName ? `<p class="dim">${what}</p>` : ''}
   <p class="dim">${esc(r.when)}</p>${badges ? `<div class="badges">${badges}</div>` : ''}${off ? `<p class="dim">Cancelled by ${esc(r.cancelledBy)}${r.cancelledAt ? `, ${esc(r.cancelledAt)}` : ''}</p>` : ''}${r.changes.length ? `<p class="dim"><strong>Changed</strong>${r.changes.map(x => `<br>${esc(x)}`).join('')}</p>` : ''}${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent.</p><button class="line" data-mail="${esc(r.id)}">Send it again</button>` : ''}</div>
   <span class="badge st ${st[0]}">${st[1]}</span>${off ? '' : docHtml(r, withName)}${act ? `<div class="act">${act}</div>` : ''}</div>`;
@@ -176,7 +177,7 @@ const DS = { WAIT: ['a', 'Document necessary'], MISSING: ['r', 'Document is miss
 /* The document line of one record: what is necessary, the files, and the upload button of the employee. */
 function docHtml(r, withName) {
   const d = r.doc, b = DS[d.state];
-  if (!b && withName) return '';
+  if (!b && (withName || r.type === 'LATE')) return '';
   return `<div class="doc">${b ? `<p><span class="badge ${b[0]}">${b[1]}</span></p>` : ''}${d.name && d.state !== 'FILE' && d.state !== 'PAPER' ? `<p class="dim">${esc(d.name)}. ${d.state === 'MISSING' ? 'It was due on' : 'Send it not later than'} ${esc(d.due)}.</p>` : ''}
   ${r.docs.map(x => `<p class="file"><button type="button" class="link" data-open="${esc(x.id)}">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}Open the document</button><span class="dim">${esc(x.at)}</span></p>`).join('')}
   ${withName || r.docs.length >= 5 ? '' : `<button type="button" class="line" data-up="${esc(r.id)}">${d.state === 'WAIT' || d.state === 'MISSING' ? 'Upload the document' : r.docs.length ? 'Add a document' : 'Upload a document'}</button>`}</div>`;
@@ -213,7 +214,7 @@ function viewDoc(r, id, after) {
 const recList = (l, t, n) => l.length ? `<div class="list">${l.map(x => recHtml(x, n)).join('')}</div>` : empty(t);
 function wireCancel(after) {
   on('[data-cancel]', 'click', async (e, b) => {
-    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, cancel it'; b.classList.add('red'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Cancel leave'; b.classList.remove('red'); } }, 4000); return; }
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, cancel it'; b.classList.add('red'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = b.dataset.t; b.classList.remove('red'); } }, 4000); return; }
     if (await call('cancel', { id: b.dataset.cancel })) after();
   });
 }
@@ -238,8 +239,9 @@ function draw(note) {
   const next = r.requests.filter(x => x.status !== 'CANCELLED' && x.end >= r.config.today).pop();
   const first = esc(r.name.split(' ')[0]);
   const hero = `<section class="hero"><div><h1>${boss ? esc(r.name) : 'Hello, ' + first}</h1><p>${boss ? 'Report leave for this person' : 'What do you want to report?'}</p></div>
-  ${next ? `<div class="next">${svg(NAV.calendar[1])}<span><b>${next.state === 'NOW' ? 'On leave now' : 'Your next leave'}: ${esc(next.label.toLowerCase())}</b>${esc(next.when)}</span></div>` : ''}<div class="wc" id="wc">${workCal(r)}</div></section>`;
+  ${next ? `<div class="next">${svg(NAV.calendar[1])}<span><b>${next.type === 'LATE' ? 'You reported a late arrival' : `${next.state === 'NOW' ? 'On leave now' : 'Your next leave'}: ${esc(next.label.toLowerCase())}`}</b>${esc(next.when)}</span></div>` : ''}<div class="wc" id="wc">${workCal(r)}</div></section>`;
   const report = hero + (simple ? `<section><div class="big"><button data-type="SICK"><i class="ic SICK">${LI.SICK}</i><span><strong>I am sick</strong><span>Report before your shift starts</span></span>${CHEV}</button>
+  <button data-type="LATE"><i class="ic LATE">${LI.LATE}</i><span><strong>I will be late</strong><span>Report before ${clk(lateTimes(r)[0])}. Latest arrival: ${clk(lateTimes(r)[1])}</span></span>${CHEV}</button>
   <button data-type="PERSONAL"><i class="ic PERSONAL">${LI.PERSONAL}</i><span><strong>I need time off</strong><span>Personal matter, family, severe weather or other reason</span></span>${CHEV}</button></div>
   <p class="dim">${r.agency ? `You work for ${esc(r.agency)}. Report each absence to ${esc(r.agency)} also.` : 'This leave is not paid.'}</p></section>`
   : `<section><h2>Leave in ${esc(r.year)}</h2><div class="types">${r.balances.map(balCard).join('')}</div></section>`);
@@ -250,9 +252,9 @@ function draw(note) {
   const remind = S.tab === 'report' && need.length ? `<button type="button" class="need" id="need">${ICON.warn}<span><b>${need.length === 1 ? 'A document is necessary' : need.length + ' documents are necessary'}</b>${esc(need[0].doc.name)}, not later than ${esc(need[0].doc.due)}</span>${CHEV}</button>` : '';
   show(`${boss ? backBtn('People') : ''}${ERR}${note ? `<p class="done" role="status">${TICK}<span>${esc(note)}</span></p>` : ''}${S.tab === 'report' ? r.notices.map(noticeHtml).join('') : ''}${remind}${S.tab === 'report' ? pushCard() : ''}${S.tab === 'report' ? report : S.tab === 'records' ? `<section><h1>Leave records</h1>${recList(r.requests, 'You have no leave records. Select Report to send the first one.')}</section>` : rules}`, true);
   if ($('#wc')) $('#wc').addEventListener('click', e => { const b = e.target.closest('[data-wm]'); if (!b) return; const n = b.dataset.wm; S.wm = moveMonth(S.wm, +n); $('#wc').innerHTML = workCal(r); const x = $(`#wc [data-wm="${n}"]`); if (x) x.focus({ preventScroll: true }); });
-  on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; form(); });
+  on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; b.dataset.type === 'LATE' ? lateForm() : form(); });
   on('#back', 'click', () => { S.emp = ''; S.tab = 'people'; admin(); }); wireCancel(home); wireDocs(home); wireNotices(); on('#need', 'click', () => { S.tab = 'records'; draw(); });
-  on('[data-change]', 'click', (e, b) => { const x = r.requests.find(q => q.id === b.dataset.change); S.form = { type: x.type, reason: x.reason, start: x.start, end: x.end, from: x.from, to: x.to, note: x.note, changeId: x.id, started: x.start < r.config.today, was: x.when }; form(); });
+  on('[data-change]', 'click', (e, b) => { const x = r.requests.find(q => q.id === b.dataset.change); S.form = { type: x.type, reason: x.reason, start: x.start, end: x.end, from: x.from, to: x.to, note: x.note, changeId: x.id, started: x.start < r.config.today, was: x.when }; x.type === 'LATE' ? lateForm() : form(); });
 }
 
 /* ---------- Notices and phone notifications ---------- */
@@ -298,7 +300,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const moveMonth = (k, n) => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5) - 1 + n, 1)).toISOString().slice(0, 7);
 function workCal(r) {
   const c = r.calendar, now = r.config.today.slice(0, 7), k = S.wm || (S.wm = now), y = +k.slice(0, 4), m = +k.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  const mine = r.requests.filter(x => x.state !== 'CANCELLED'), hol = []; let cells = '<i></i>'.repeat(first), own = false, extra = false, temp = false;
+  const mine = r.requests.filter(x => x.state !== 'CANCELLED' && x.type !== 'LATE'), hol = []; let cells = '<i></i>'.repeat(first), own = false, extra = false, temp = false;
   for (let d = 1; d <= n; d++) {
     const i = iso(y, m, d), h = c.hol[i], work = !h && (!!c.extra[i] || c.workDays.includes((first + d - 1) % 7)), me = work && mine.some(x => x.start <= i && i <= x.end), shut = !!c.closed[i], hr = work && c.hours[i];
     if (h) hol.push([d, shut ? 'Closed: ' + h : h, shut]); if (hr) hol.push([d, `Work time ${clk(hr[0])} to ${clk(hr[1])}: ${hr[2]}`, 1]); if (shut || hr) temp = true; own = own || me; extra = extra || (!h && !!c.extra[i]);
@@ -315,7 +317,7 @@ const freeNote = (t, x) => `<div class="free">${svg(NAV.calendar[1])}<div><h3>${
 /* Tells the person immediately when the selected dates contain a company holiday. none = there is nothing to report. */
 function freeDays(a, b) {
   const c = S.home.calendar, hol = []; let work = 0;
-  if (!a || !b || b < a || Date.parse(b) - Date.parse(a) > 200 * 864e5) return { html: '', none: false };
+  if (!a || !b || b < a || Date.parse(b) - Date.parse(a) > 366 * 864e5) return { html: '', none: false };
   for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 864e5) {
     const i = new Date(t).toISOString().slice(0, 10);
     if (c.hol[i]) hol.push(i); else if (c.extra[i] || c.workDays.includes(new Date(t).getUTCDay())) work++;
@@ -329,16 +331,58 @@ const openText = o => o.map(x => `<li class="tbd"><strong>${x.days} possible day
 const holList = r => r.holidays.length || r.openDays.length ? `<ul class="plain">${r.holidays.map(h => `<li><strong>${esc(h.name)}</strong><br>${esc(h.when)}</li>`).join('')}${openText(r.openDays)}</ul>` : '';
 const holBox = () => holList(S.home) ? `<details><summary>Company holidays</summary><p class="dim">You do not need to send a request for these days.</p>${holList(S.home)}</details>` : '';
 
+/* ---------- Late arrival: operators and forklift drivers, only today ---------- */
+const toMin = x => +x.slice(0, 2) * 60 + +x.slice(3, 5), toTime = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+/* Start of the work and the latest arrival today. With a different start time, the limit moves also. */
+const lateTimes = r => { const c = r.config, b = (r.calendar.hours[c.today] || [c.shiftStart])[0]; return [b, toTime(toMin(b) + toMin(c.lateUntil || '10:00') - toMin(c.shiftStart))]; };
+/* Opens the leave form for today, from the start of the work to the arrival. */
+function lateToLeave(to) {
+  const c = S.home.config, b = lateTimes(S.home)[0];
+  S.form = { type: 'PERSONAL', start: c.today, end: c.today, from: b, to: to && to < c.shiftEnd ? to : '' }; form();
+}
+function lateForm() {
+  const f = S.form, c = S.home.config, [b0, max] = lateTimes(S.home), now = new Date(), at = now.getHours() * 60 + now.getMinutes();
+  if (!f.changeId && S.role !== 'ADMIN' && at > toMin(max)) {
+    show(`${backBtn('Back')}<section><h1>I will be late</h1><p>The latest arrival for a late report is ${clk(max)}. It is later now. Report time off and enter the time when you arrive.</p></section><button class="go" id="off">I need time off</button>`);
+    on('#back', 'click', home); on('#off', 'click', () => lateToLeave('')); return;
+  }
+  const list = [15, 30, 60, toMin(max) - toMin(b0)].map(x => toMin(b0) + x).filter((x, k, l) => x > at && x <= toMin(max) && l.indexOf(x) === k);
+  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change the time' : 'I will be late'}</h1><p class="dim">Today, ${longDay(c.today)}. The work starts at ${clk(b0)}. The latest arrival is ${clk(max)}. A reason is not necessary.</p></section>
+  ${!f.changeId && at >= toMin(b0) ? `<div class="warnbox" role="status"><strong>You did not report before ${clk(b0)}.</strong><br>This affects the work plan of the company. You can send the report now, but the record gets a mark. Next time, report before ${clk(b0)}.</div>` : ''}
+  <form class="form" id="f">${ERR}<label>I arrive at<input type="time" id="to" class="bigt" required value="${esc(f.to || '')}"></label><div id="over" role="status"></div>
+  ${list.length ? `<div class="quick" role="group" aria-label="Time">${list.map(x => `<button type="button" data-at="${toTime(x)}" aria-pressed="false">${clk(toTime(x))}</button>`).join('')}</div>` : ''}
+  <button class="go" id="lgo">${f.changeId ? 'Send the new time' : 'Send'}</button></form>
+  <p class="dim">If you do not come today, go back and select "I am sick" or "I need time off".${S.home.agency ? ` Tell ${esc(S.home.agency)} also.` : ''}</p>`);
+  const mark = () => document.querySelectorAll('[data-at]').forEach(b => b.setAttribute('aria-pressed', b.dataset.at === $('#to').value));
+  /* An arrival after the limit is leave, not a late arrival. */
+  const look = () => {
+    mark(); const v = $('#to').value, over = v > max; $('#lgo').style.display = over ? 'none' : ''; if ($('.quick')) $('.quick').style.display = over ? 'none' : ''; $('#over').hidden = !over;
+    $('#over').innerHTML = !over ? '' : `<p class="warnbox">The latest arrival for a late report is ${clk(max)}. ${f.changeId ? 'For a later arrival, cancel this report on the Records page. Then report time off.' : 'For a later arrival, report time off.'}</p>${f.changeId ? '' : '<button type="button" class="go" id="off">I need time off</button>'}`;
+    on('#off', 'click', () => lateToLeave($('#to').value));
+  }; look();
+  on('[data-at]', 'click', (e, b) => { $('#to').value = b.dataset.at; look(); }); on('#to', 'input', look); on('#back', 'click', home);
+  on('#f', 'submit', async e => {
+    e.preventDefault(); const q = { type: 'LATE', to: $('#to').value, changeId: f.changeId, employeeId: S.emp };
+    S.form = { ...f, to: q.to };
+    for (let i = 0; i < 2; i++) {
+      const k = await call('check', q); if (!k) return;
+      const r = await call('submit', { ...q, sig: k.check.sig }); if (!r) return;
+      if (!r.changed) { done(r); return; }
+    }
+    fail('The time changed. Send it again.');
+  });
+}
+
 /* ---------- Form ---------- */
 function form() {
   const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type), simple = S.home.role === 'HOURLY';
-  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules before you send the report.'}</p></section>
+  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules. If a rule does not agree, you get a warning, but you can send the report.'}</p></section>
   <form class="form" id="f">${ERR}
   ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required ${f.started ? 'disabled' : ''}><option value="">Select a reason</option>${c.reasons.filter(r => !r.staff || S.role === 'ADMIN').map(r => `<option ${r.reason === f.reason ? 'selected' : ''}>${esc(r.reason)}</option>`).join('')}</select></label>` : ''}
   ${f.type === 'ANNUAL' ? '' : '<div id="why" role="status"></div>'}
   <div class="dates"><label>First day<input type="date" id="start" required ${f.started ? 'disabled' : ''} value="${esc(f.start || '')}"></label>
   <label>Last day<input type="date" id="end" required value="${esc(f.end || '')}"></label>
-  <label>Start time<input type="time" id="from" step="900" value="${esc(f.from || c.shiftStart)}" ${f.started ? 'disabled' : ''}></label><label>End time<input type="time" id="to" step="900" value="${esc(f.to || c.shiftEnd)}"></label></div>
+  <label>Start time<input type="time" id="from" step="60" value="${esc(f.from || c.shiftStart)}" ${f.started ? 'disabled' : ''}></label><label>End time<input type="time" id="to" step="60" value="${esc(f.to || c.shiftEnd)}"></label></div>
   <p id="span" class="dim" role="status"></p>
   <div id="free" role="status"></div>
   <label>Note (not necessary)<textarea id="note" rows="2" maxlength="300">${esc(f.note || '')}</textarea><span>${f.type === 'SICK' ? 'Do not write your illness or other medical data.' : 'The supervisor can read this note.'}</span></label>
@@ -352,7 +396,7 @@ function form() {
     const a = $('#start').value, b = $('#end').value, t0 = min($('#from').value || c.shiftStart), t1 = min($('#to').value || c.shiftEnd), cal = S.home.calendar; let h = 0, bad = '';
     if (Math.min(t0, t1) < S0 || Math.max(t0, t1) > S1) bad = `The work time is ${clk(c.shiftStart)} to ${clk(c.shiftEnd)}.`;
     else if (a && a === b && t1 <= t0) bad = 'The end time must be after the start time.';
-    else if (a && b && b >= a && Date.parse(b) - Date.parse(a) < 200 * 864e5) for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 864e5) {
+    else if (a && b && b >= a && Date.parse(b) - Date.parse(a) <= 366 * 864e5) for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 864e5) {
       const i = new Date(t).toISOString().slice(0, 10);
       if (!cal.hol[i] && (cal.extra[i] || cal.workDays.includes(new Date(t).getUTCDay()))) { const w = cal.hours[i], w0 = w ? min(w[0]) : S0, w1 = w ? min(w[1]) : S1; h += Math.max(0, (i === b ? Math.min(t1, w1) : w1) - (i === a ? Math.max(t0, w0) : w0)) / 60; }
     }
@@ -415,7 +459,7 @@ function review(c, changed) {
 }
 function done(r) {
   show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>
-  ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
+  ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${r.check.type === 'LATE' ? `<p class="${r.check.result === 'EXCEPTION' ? 'warnbox' : 'dim'}">${r.check.items.map(x => esc(x.text)).join(' ')}</p><p class="dim">If the time changes, open Records and change it.</p>` : resultHtml(r.check, true)}
   <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
   on('#fin', 'click', () => { if (S.role !== 'ADMIN') return leave(); S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
 }
@@ -441,7 +485,7 @@ async function save(action, data, note) { if (await call(action, data)) await ad
 const dayN = n => `${num(n)} day${n === 1 ? '' : 's'}`;
 const recSeg = (r, g, n) => `<div class="seg">${[['PAID', 'Paid leave'], ['HOURLY', 'Operators, drivers']].map(([k, t]) => `<button type="button" data-rec="${k}" aria-pressed="${k === g}">${t}${n && n(k) ? ` <span class="cnt" aria-label="${n(k)} planned">${n(k)}</span>` : ''}</button>`).join('')}</div>
   <div class="chips" role="group" aria-label="Page">${[['', 'Leave records'], ['1', 'Attendance']].map(([k, t]) => `<button type="button" data-att="${k}" aria-pressed="${k === (S.att || '')}">${t}</button>`).join('')}</div>`;
-const NT = { ANNUAL: ['sun', 'Annual leave'], SICK: ['sick', 'Sick leave'], PERSONAL: ['pers', 'Personal leave'], BEYOND: ['bey', 'Beyond control'], NOREPORT: ['nor', 'Without a report'], PROTECTED: ['prot', 'Protected by law'] };
+const NT = { ANNUAL: ['sun', 'Annual leave'], SICK: ['sick', 'Sick leave'], PERSONAL: ['pers', 'Personal leave'], BEYOND: ['bey', 'Beyond control'], LATE: ['lat', 'Late arrival'], NOREPORT: ['nor', 'Without a report'], PROTECTED: ['prot', 'Protected by law'] };
 /* All absence in one year, by nature and by reason. It gives the facts. The company makes the decision. */
 function aAttendance(r, g) {
   const list = r.attendance, y = list.find(x => x.year === S.attY) || list[list.length - 1], zero = { days: 0, times: 0, late: 0, missing: 0, nature: {}, records: [] };
@@ -461,9 +505,10 @@ function aAttendance(r, g) {
 function aRecords(r) {
   if (S.att) return recSeg(r, S.rec || 'PAID') + aAttendance(r, S.rec || 'PAID');
   const g = S.rec || 'PAID', f = S.st || '', all = r.recent.filter(x => x.group === g), mine = r.upcoming.filter(x => x.group === g), n = k => r.upcoming.filter(x => x.group === k).length;
-  const today = mine.filter(x => x.start <= r.config.today), later = mine.filter(x => x.start > r.config.today);
+  const today = mine.filter(x => x.start <= r.config.today && x.type !== 'LATE'), tardy = mine.filter(x => x.type === 'LATE'), later = mine.filter(x => x.start > r.config.today);
   return `${pushCard()}${recSeg(r, g, n)}
   <section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p class="dim">${esc(r.todayText)}</p>${today.length ? recList(today, '', true) : ''}</section>
+  ${tardy.length ? `<section><h2>${tardy.length} late today</h2>${recList(tardy, '', true)}</section>` : ''}
   <section><h2>Next 30 days</h2>${recList(later, 'No leave is planned in the next 30 days.', true)}</section>
   <section><h2>All records</h2><div class="chips" role="group" aria-label="Status">${[['', 'All'], ...Object.keys(ST).map(k => [k, ST[k][1]])].map(([k, t]) => `<button type="button" data-st="${k}" aria-pressed="${k === f}">${t} <span>${k ? all.filter(x => x.state === k).length : all.length}</span></button>`).join('')}</div>${recList(all.filter(x => !f || x.state === f), f ? 'There are no records with this status.' : 'There are no records.', true)}${all.length >= 60 ? '<p class="dim">This list shows the last 60 records. The sheet has all records.</p>' : ''}</section>`;
 }
@@ -558,6 +603,7 @@ function aPolicy(r) {
   <form id="f" class="pol">${['PAID', 'HOURLY'].map(g => `<section><h2>${GN[g]}</h2>${r.policy.filter(p => p.group === g).map(p => `<fieldset data-g="${g}" data-t="${p.type}"><legend>${esc(p.label)}</legend><div class="two">
   ${p.type === 'SICK' ? n('proof', "Doctor's note after this number of work days", p.proof) : n('notice', 'Days of notice', p.notice) + n('longLeave', 'Long leave starts at this number of work days', p.longLeave) + n('longNotice', 'Days of notice for long leave', p.longNotice) + n('max', 'Limit of work days in a row', p.max)}</div></fieldset>`).join('')}</section>`).join('')}
   <section><h2>All people</h2><div class="form"><div class="two"><label>Start of the shift<input id="ss" type="time" required value="${esc(s.ShiftStart)}"></label>${`<label>Report sick leave this number of minutes before the shift<input id="cm" inputmode="numeric" maxlength="3" required value="${esc(s.CallInMinutes)}"></label>
+  <label>Operators and forklift drivers: latest arrival for a late report<input id="lu" type="time" required value="${esc(s.LateUntil)}"></label>
   <label>Give a message when this number of persons with the same position are off<input id="mo" inputmode="numeric" maxlength="3" required value="${esc(s.MaxOffPerPosition)}"></label>`}</div>
   <div class="two"><label>Days to send a document after the leave<input id="dd" inputmode="numeric" maxlength="3" required value="${esc(s.DocumentDays)}"></label></div>
   <label>Person for private subjects<input id="pc" maxlength="60" value="${esc(s.PrivateContact)}"><span>Employees speak with this person about pregnancy, a disability, an injury at work or religion. Empty: the administrator.</span></label>
@@ -569,7 +615,7 @@ function wPolicy(r) {
   if (S.pol === 'emails') return wEmails(r);
   on('#final', 'click', () => leaveTab(() => save('savePolicy', { settings: { status: 'FINAL' } }, 'The policy is accepted.')));
   on('#f', 'submit', e => { e.preventDefault(); save('savePolicy', { policy: [...document.querySelectorAll('[data-g]')].map(f => { const p = r.policy.find(x => x.group === f.dataset.g && x.type === f.dataset.t), o = { group: p.group, type: p.type, notice: p.notice, longLeave: p.longLeave, longNotice: p.longNotice, max: p.max, proof: p.proof }; f.querySelectorAll('[data-n]').forEach(i => o[i.dataset.n] = i.value); return o; }),
-    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, MaxOffPerPosition: $('#mo').value, DocumentDays: $('#dd').value, PrivateContact: $('#pc').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
+    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, LateUntil: $('#lu').value, MaxOffPerPosition: $('#mo').value, DocumentDays: $('#dd').value, PrivateContact: $('#pc').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
 }
 
 const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
@@ -604,7 +650,7 @@ function noticeForm() {
   <form class="form" id="f"><label>What changes<select id="nk">${K.map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
   <label>Reason<select id="nr">${W.map(w => `<option>${w}</option>`).join('')}</select></label><label id="nol" hidden>Write the reason<input id="no2" maxlength="60"></label>
   <div class="dates"><label>First day<input type="date" id="na" required min="${c.today}" value="${c.today}"></label><label>Last day<input type="date" id="nb" required min="${c.today}" value="${c.today}"></label></div>
-  <label id="ntl" hidden><span id="ntt"></span><input type="time" id="nt" step="900"></label>
+  <label id="ntl" hidden><span id="ntt"></span><input type="time" id="nt" step="60"></label>
   <label>Message<textarea id="nx" rows="5" maxlength="500" required></textarea><span>You can change this text.</span></label>
   <div class="card reach"><h3>Who gets it</h3><p class="dim">${r.reach.phone} of ${r.reach.total} with a phone notification, ${r.reach.email} by email. All people see it in the app.</p>${r.reach.none.length ? `<p class="dim"><strong>No phone notification and no email:</strong> ${r.reach.none.map(esc).join(', ')}. Call them or send them the text.</p>` : ''}</div>
   <button class="go" id="ns">Change the calendar and send</button></form>`, true);
