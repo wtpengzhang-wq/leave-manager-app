@@ -54,7 +54,7 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.badge{font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--fill);color:var(--dim)}.badge.g{background:var(--okbg);color:var(--ok)}.badge.r{background:var(--badbg);color:var(--bad)}.badge.a{background:var(--waitbg);color:var(--wait)}
 .badge.b{background:var(--bluebg);color:var(--blue)}.badge.y{background:var(--y);color:#14203a}.rec.top{align-items:start}.rec .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.rec .st{white-space:nowrap}
 #span{margin-top:-8px}#span.tag{font-size:14px}
-.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
+.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.chips button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}.xr{margin-top:16px}.quick.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:42px;padding:6px 14px;border-radius:21px;font-size:14px;background:var(--card);color:var(--dim)}.chips span{font-variant-numeric:tabular-nums;opacity:.75}.chips [aria-pressed=true]{background:var(--act);color:var(--actink)}
 input:disabled,select:disabled{opacity:.6}
 .empty{background:var(--card);border-radius:16px;padding:26px 18px;text-align:center;color:var(--dim);font-size:15px}
@@ -382,7 +382,7 @@ function form() {
   const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type), simple = S.home.role === 'HOURLY';
   show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules. If a rule does not agree, you get a warning, but you can send the report.'}</p></section>
   <form class="form" id="f">${ERR}
-  ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required ${f.started ? 'disabled' : ''}><option value="">Select a reason</option>${c.reasons.filter(r => !r.staff || S.role === 'ADMIN').map(r => `<option ${r.reason === f.reason ? 'selected' : ''}>${esc(r.reason)}</option>`).join('')}</select></label>` : ''}
+  ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required ${f.started ? 'disabled' : ''}><option value="">Select a reason</option>${c.reasons.map(r => `<option ${r.reason === f.reason ? 'selected' : ''}>${esc(r.reason)}</option>`).join('')}</select></label>` : ''}
   ${f.type === 'ANNUAL' ? '' : '<div id="why" role="status"></div>'}
   <div class="dates"><label>First day<input type="date" id="start" required ${f.started ? 'disabled' : ''} value="${esc(f.start || '')}"></label>
   <label>Last day<input type="date" id="end" required value="${esc(f.end || '')}"></label>
@@ -417,7 +417,7 @@ function form() {
     if (!$('#why')) return;
     const q = f.type === 'SICK' ? { reason: 'Sick leave', document: "Doctor's note", sick: 1 } : c.reasons.find(x => x.reason === $('#reason').value), days = `${c.documentDays} day${c.documentDays === 1 ? '' : 's'}`;
     const proof = +(p.proof || 0), how = `Upload it to the leave record, or give it to the company on paper, in ${days} after the leave.`;
-    const t = !q || q.staff ? '' : q.sick ? (proof ? `<h3>Doctor's note</h3><p>${proof > 1 ? `Necessary if you are absent for ${proof} work days or more in a row.` : 'Necessary.'} ${how} The note must show the dates only.</p>` : '') : q.document ? `<h3>${q.required ? 'Document necessary after the leave' : 'Document not necessary'}</h3><p>${q.required ? `${esc(q.document)}. ${how}` : `You can upload this document if you have it: ${esc(q.document.charAt(0).toLowerCase() + q.document.slice(1))}.`}</p>` : '';
+    const t = !q ? '' : q.sick ? (proof ? `<h3>Doctor's note</h3><p>${proof > 1 ? `Necessary if you are absent for ${proof} work days or more in a row.` : 'Necessary.'} ${how} The note must show the dates only.</p>` : '') : q.document ? `<h3>${q.required ? 'Document necessary after the leave' : 'Document not necessary'}</h3><p>${q.required ? `${esc(q.document)}. ${how}` : `You can upload this document if you have it: ${esc(q.document.charAt(0).toLowerCase() + q.document.slice(1))}.`}</p>` : '';
     $('#why').innerHTML = t ? `<div class="free doc2">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}<div>${t}</div></div>` : '';
   };
   on('#reason', 'change', why); why();
@@ -488,7 +488,7 @@ async function save(action, data, note) { if (await call(action, data)) await ad
 
 const dayN = n => `${num(n)} day${n === 1 ? '' : 's'}`;
 const recSeg = (r, g, n) => `<div class="seg">${[['PAID', 'Paid leave'], ['HOURLY', 'Operators, drivers']].map(([k, t]) => `<button type="button" data-rec="${k}" aria-pressed="${k === g}">${t}${n && n(k) ? ` <span class="cnt" aria-label="${n(k)} planned">${n(k)}</span>` : ''}</button>`).join('')}</div>
-  <div class="chips" role="group" aria-label="Page">${[['', 'Leave records'], ['1', 'Attendance']].map(([k, t]) => `<button type="button" data-att="${k}" aria-pressed="${k === (S.att || '')}">${t}</button>`).join('')}</div>`;
+  <div class="chips" role="group" aria-label="Page">${[['', 'Leave records'], ['1', 'Attendance']].map(([k, t]) => `<button type="button" data-att="${k}" aria-pressed="${k === (S.att || '')}">${t}</button>`).join('')}<button type="button" id="ex">${svg('M12 4v11M7.5 10.500l4.500 4.500 4.500-4.500M5 19.500h14')}Export</button></div>`;
 const NT = { ANNUAL: ['sun', 'Annual leave'], SICK: ['sick', 'Sick leave'], PERSONAL: ['pers', 'Personal leave'], BEYOND: ['bey', 'Beyond control'], LATE: ['lat', 'Late arrival'], NOREPORT: ['nor', 'Without a report'], PROTECTED: ['prot', 'Protected by law'] };
 /* All absence in one year, by nature and by reason. It gives the facts. The company makes the decision. */
 function aAttendance(r, g) {
@@ -501,7 +501,7 @@ function aAttendance(r, g) {
   const flags = a => [a.late ? `${a.late} late report${a.late === 1 ? '' : 's'}` : '', a.missing ? `${a.missing} document${a.missing === 1 ? '' : 's'} missing` : ''].filter(Boolean).map(t => `<span class="badge r">${t}</span>`).join('');
   return `<section><h1>Attendance in ${y.year}</h1><p class="dim">All absence until today. Planned leave is not in the numbers.</p>
   ${list.length > 1 ? `<div class="chips">${list.map(x => `<button type="button" data-year="${x.year}" aria-pressed="${x === y}">${x.year}</button>`).join('')}</div>` : ''}
-  <div class="card"><table class="nat">${head.replace('Nature and reason', 'All people')}<tbody>${Object.keys(NT).map(k => tr('n', name(k), sum(k))).join('')}${tr('t', 'Total', rows.reduce((o, x) => ({ days: o.days + x.a.days, times: o.times + x.a.times }), { days: 0, times: 0 }))}</tbody></table></div></section>
+  <div class="card"><table class="nat">${head.replace('Nature and reason', 'All people')}<tbody>${Object.keys(NT).filter(k => k !== 'NOREPORT' || sum(k).times).map(k => tr('n', name(k), sum(k))).join('')}${tr('t', 'Total', rows.reduce((o, x) => ({ days: o.days + x.a.days, times: o.times + x.a.times }), { days: 0, times: 0 }))}</tbody></table></div></section>
   <section><h2>Each person</h2><div>${rows.map(({ p, a }) => `<details class="att" data-p="${esc(p.id)}"><summary><span class="ava" aria-hidden="true">${esc(initials(p.name))}</span><span class="an"><strong>${esc(p.name)}</strong><small>${Object.keys(NT).filter(k => a.nature[k]).map(k => `<span><i class="dot ${NT[k][0]}"></i>${NT[k][1]} ${num(a.nature[k].days)}</span>`).join('') || 'No absence'}</small></span><span class="amt"><b>${num(a.days)}</b><small>${a.days === 1 ? 'day' : 'days'}</small></span></summary>
   ${a.times ? `${table(a)}${flags(a) ? `<div class="badges">${flags(a)}</div>` : ''}${recList(r.history.filter(x => a.records.includes(x.id)), '', 'att')}` : '<p class="dim">This person has no absence in this year.</p>'}</details>`).join('')}</div></section>
   <p class="dim">Do not use absence that is protected by law for a warning or other action. If sick or personal leave is because of a disability, pregnancy, an injury at work or religion, select "Mark as protected" on that record.</p>`;
@@ -516,7 +516,33 @@ function aRecords(r) {
   <section><h2>Next 30 days</h2>${recList(later, 'No leave is planned in the next 30 days.', true)}</section>
   <section><h2>All records</h2><div class="chips" role="group" aria-label="Status">${[['', 'All'], ...Object.keys(ST).map(k => [k, ST[k][1]])].map(([k, t]) => `<button type="button" data-st="${k}" aria-pressed="${k === f}">${t} <span>${k ? all.filter(x => x.state === k).length : all.length}</span></button>`).join('')}</div>${recList(all.filter(x => !f || x.state === f), f ? 'There are no records with this status.' : 'There are no records.', true)}${all.length >= 60 ? '<p class="dim">This list shows the last 60 records. The sheet has all records.</p>' : ''}</section>`;
 }
+/* ---------- Export for the attendance program ---------- */
+const csvCell = v => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+function exportForm() {
+  const t = S.adm.config.today, add = (i, n) => new Date(Date.parse(i + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), mon = add(t, -((new Date(t + 'T00:00:00Z').getUTCDay() + 6) % 7)), y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, day = (a, b, c) => new Date(Date.UTC(a, b, c)).toISOString().slice(0, 10);
+  const Q = [['Last week', add(mon, -7), add(mon, -1)], ['This week', mon, add(mon, 6)], ['Last month', day(y, m - 1, 1), day(y, m, 0)], ['This month', day(y, m, 1), day(y, m + 1, 0)]];
+  show(`${backBtn('Records')}${ERR}<section><h1>Export the records</h1><p class="dim">The file has one line for each person and work day. Open it in Excel, or use it in the attendance program. Cancelled records are not in the file.</p></section>
+  <form class="form" id="f"><div class="quick two2" role="group" aria-label="Period">${Q.map((q, i) => `<button type="button" data-q="${i}" aria-pressed="false">${q[0]}</button>`).join('')}</div>
+  <div class="dates"><label>First day<input type="date" id="xa" required></label><label>Last day<input type="date" id="xb" required></label></div>
+  <label>People<select id="xg"><option value="">All people</option>${['PAID', 'HOURLY'].map(g => `<option value="${g}">${GP[g]}</option>`).join('')}</select></label><button class="go">Make the file</button></form><div id="xr" role="status"></div>`, true);
+  const set = i => { $('#xa').value = Q[i][1]; $('#xb').value = Q[i][2]; mark(); }, mark = () => { $('#xr').innerHTML = ''; document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', Q[b.dataset.q][1] === $('#xa').value && Q[b.dataset.q][2] === $('#xb').value)); };
+  set(0); on('[data-q]', 'click', (e, b) => set(+b.dataset.q)); on('#xa, #xb, #xg', 'change', mark); on('#back', 'click', () => drawAdmin());
+  on('#f', 'submit', async e => {
+    e.preventDefault(); $('#err').hidden = true;
+    const x = await call('exportRecords', { from: $('#xa').value, to: $('#xb').value, group: $('#xg').value }); if (!x || !$('#xr')) return;
+    if (!x.rows.length) { $('#xr').innerHTML = empty('There are no records in this period.'); return; }
+    const all = [x.head, ...x.rows], csv = '\ufeff' + all.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n', file = new File([csv], x.name, { type: 'text/csv' }), phone = matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] });
+    $('#xr').innerHTML = `<section class="card xr"><h2>The file is ready</h2><p class="dim">${x.rows.length} line${x.rows.length === 1 ? '' : 's'}, ${x.people} ${x.people === 1 ? 'person' : 'people'}<br>${esc(x.name)}</p><div class="row"><button type="button" class="go" id="xs">${phone ? 'Save or send the file' : 'Download the file'}</button><button type="button" class="line" id="xc">Copy the table</button></div></section>`;
+    $('#xr').scrollIntoView({ block: 'nearest' });
+    on('#xs', 'click', async () => {
+      if (phone) { try { await navigator.share({ files: [file], title: x.name }); return; } catch (z) { if (z.name === 'AbortError') return; } }
+      const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = x.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    });
+    on('#xc', 'click', async (z, b) => { try { await navigator.clipboard.writeText(all.map(r => r.map(v => String(v).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n')); b.textContent = 'Copied'; } catch (w) { fail('The table was not copied. Use the file.'); } });
+  });
+}
 function wRecords() {
+  on('#ex', 'click', exportForm);
   wireNotices(); wireDocs(admin); const again = (b, data, t) => { S.openRow = b.closest('details.att')?.dataset.p || ''; save('review', { id: b.dataset.paper || b.dataset.count, ...data }, t); };
   on('[data-paper]', 'click', (e, b) => again(b, { paper: !!b.dataset.v }, 'The document status is saved.'));
   on('[data-count]', 'click', (e, b) => again(b, { safe: !!b.dataset.v }, b.dataset.v ? 'The absence is marked as protected.' : 'The protected mark is removed.'));
