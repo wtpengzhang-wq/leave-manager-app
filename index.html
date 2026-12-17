@@ -15,10 +15,10 @@
 <script src="config.js"></script>
 <title>Leave Manager</title>
 <style>
-/* Navy for actions, calendar yellow for what is selected or a holiday. System type, so the app reads as native on each phone. */
-:root{color-scheme:light;--bg:#f1f3f6;--card:#fff;--ink:#14203a;--dim:#5a657b;--line:#e0e4eb;--fill:#eef1f5;--navy:#17305f;--act:#17305f;--actink:#fff;--y:#ffc72c;--ok:#19724a;--okbg:#e3f3ea;--bad:#b8321f;--badbg:#fcebe8;--wait:#7a5200;--waitbg:#fff3d1;--btn:#e1e6ee;--field:#f8f9fb;--sunbg:#fff1cc;--sun:#8a5c00;--sickbg:#fde9e5;--bluebg:#e3ecfb;--blue:#1d4fa0;--track:#e2e6ed;--thumb:#fff;--faint:#98a2b5;--load:#2c62c4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1422;--card:#18223a;--ink:#eef2fa;--dim:#a3afc6;--line:#2a3754;--fill:#223050;--act:#ffc72c;--actink:#14203a;--ok:#74d5a4;--okbg:#143628;--bad:#ffa394;--badbg:#40201c;--wait:#ffd66b;--waitbg:#3b3113;--btn:#2a3858;--field:#101a2e;--sunbg:#43361a;--sun:#ffd66b;--sickbg:#46241f;--bluebg:#223a66;--blue:#a9c8ff;--track:#18223a;--thumb:#2d3d63;--faint:#64718c;--load:#ffc72c}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d1422;--card:#18223a;--ink:#eef2fa;--dim:#a3afc6;--line:#2a3754;--fill:#223050;--act:#ffc72c;--actink:#14203a;--ok:#74d5a4;--okbg:#143628;--bad:#ffa394;--badbg:#40201c;--wait:#ffd66b;--waitbg:#3b3113;--btn:#2a3858;--field:#101a2e;--sunbg:#43361a;--sun:#ffd66b;--sickbg:#46241f;--bluebg:#223a66;--blue:#a9c8ff;--track:#18223a;--thumb:#2d3d63;--faint:#64718c;--load:#ffc72c}
+/* Navy for actions, yellow for what is selected or an extra work day, green for a holiday, gray for a day off. System type, so the app reads as native on each phone. */
+:root{color-scheme:light;--bg:#f1f3f6;--card:#fff;--ink:#14203a;--dim:#5a657b;--line:#e0e4eb;--fill:#eef1f5;--navy:#17305f;--act:#17305f;--actink:#fff;--y:#ffc72c;--ok:#19724a;--okbg:#e3f3ea;--bad:#b8321f;--badbg:#fcebe8;--wait:#7a5200;--waitbg:#fff3d1;--btn:#e1e6ee;--field:#f8f9fb;--sunbg:#fff1cc;--sun:#8a5c00;--sickbg:#fde9e5;--bluebg:#e3ecfb;--blue:#1d4fa0;--track:#e2e6ed;--thumb:#fff;--faint:#98a2b5;--load:#2c62c4;--hol:#1f8a57;--holink:#fff;--off:#e6eaf0;--offink:#5f6a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1422;--card:#18223a;--ink:#eef2fa;--dim:#a3afc6;--line:#2a3754;--fill:#223050;--act:#ffc72c;--actink:#14203a;--ok:#74d5a4;--okbg:#143628;--bad:#ffa394;--badbg:#40201c;--wait:#ffd66b;--waitbg:#3b3113;--btn:#2a3858;--field:#101a2e;--sunbg:#43361a;--sun:#ffd66b;--sickbg:#46241f;--bluebg:#223a66;--blue:#a9c8ff;--track:#18223a;--thumb:#2d3d63;--faint:#64718c;--load:#ffc72c;--hol:#4cc38a;--holink:#0d1422;--off:#2a3754;--offink:#a3afc6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1422;--card:#18223a;--ink:#eef2fa;--dim:#a3afc6;--line:#2a3754;--fill:#223050;--act:#ffc72c;--actink:#14203a;--ok:#74d5a4;--okbg:#143628;--bad:#ffa394;--badbg:#40201c;--wait:#ffd66b;--waitbg:#3b3113;--btn:#2a3858;--field:#101a2e;--sunbg:#43361a;--sun:#ffd66b;--sickbg:#46241f;--bluebg:#223a66;--blue:#a9c8ff;--track:#18223a;--thumb:#2d3d63;--faint:#64718c;--load:#ffc72c;--hol:#4cc38a;--holink:#0d1422;--off:#2a3754;--offink:#a3afc6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.15;font-weight:700;letter-spacing:-.02em}h2{font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.01em}h3{font-size:16px;line-height:1.3;font-weight:600}
@@ -52,6 +52,10 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .day{width:48px;border-radius:12px;background:var(--fill);text-align:center;padding:6px 0 7px;font-size:12px;font-weight:600;color:var(--dim);line-height:1.2;align-self:start}.day b{display:block;font-size:20px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.rec.off .day,.rec.off h3{opacity:.55}.rec.off h3{text-decoration:line-through}
 .ava{width:42px;height:42px;border-radius:50%;background:var(--bluebg);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:15px}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.badge{font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--fill);color:var(--dim)}.badge.g{background:var(--okbg);color:var(--ok)}.badge.r{background:var(--badbg);color:var(--bad)}.badge.a{background:var(--waitbg);color:var(--wait)}
+.badge.b{background:var(--bluebg);color:var(--blue)}.badge.y{background:var(--y);color:#14203a}.rec.top{align-items:start}.rec .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.rec .st{white-space:nowrap}
+#span{margin-top:-8px}#span.tag{font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:42px;padding:6px 14px;border-radius:21px;font-size:14px;background:var(--card);color:var(--dim)}.chips span{font-variant-numeric:tabular-nums;opacity:.75}.chips [aria-pressed=true]{background:var(--act);color:var(--actink)}
+input:disabled,select:disabled{opacity:.6}
 .empty{background:var(--card);border-radius:16px;padding:26px 18px;text-align:center;color:var(--dim);font-size:15px}
 /* Result */
 .flag{border-radius:16px;padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}.flag svg{width:40px;height:40px;stroke-width:1.6}.flag p{font-size:14.5px}.flag.good{background:var(--okbg);color:var(--ok)}.flag.bad{background:var(--waitbg);color:var(--wait)}
@@ -60,11 +64,21 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 ul.fb,.plain{list-style:none;margin:0;background:var(--card);border-radius:16px;padding:0 16px}.fb li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:14px 0}.fb li+li,.plain li+li{border-top:1px solid var(--line)}.fb p{font-size:15px;color:var(--dim)}.fb svg{width:26px;height:26px}.fb .warn svg{color:var(--bad)}.fb .ok svg{color:var(--ok)}.fb .info svg{color:var(--blue)}
 .plain li{padding:12px 0;font-size:14px;color:var(--dim)}.plain strong{color:var(--ink);font-size:16px;font-weight:600}.sent{justify-items:center;text-align:center;padding-top:14px}.sent .tick{width:72px;height:72px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center}.sent .tick svg{width:38px;height:38px;stroke-width:2.4}
 details{background:var(--card);border-radius:16px;padding:0 16px}details+details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:17px;min-height:54px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .15s;margin-right:4px}details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}details ul:not(.fb){margin:0;padding:0 0 16px 18px;display:grid;gap:8px;font-size:15px}details ul:not(.fb)::marker{color:var(--dim)}details .list{padding:0;background:none}.pre{white-space:pre-wrap}
+.free{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:14px}.free p{font-size:14.5px;margin-top:4px}#free:empty{display:none}.plain .badge{margin-left:8px}details>.dim{padding-bottom:4px}details>.plain{padding:0 0 8px}
+.chk{grid-template-columns:24px minmax(0,1fr);align-items:center;gap:12px;font-weight:500}.chk input{width:24px;height:24px;min-height:0;padding:0;accent-color:var(--act)}.inl{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}.inl button{min-height:50px}
+.rec>.doc{grid-column:2/-1;display:grid;gap:6px;margin-top:-4px;justify-items:start}.doc .file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button.link{background:none;color:var(--blue);min-height:40px;padding:4px 0;display:inline-flex;gap:6px;align-items:center}button.link svg{width:20px;height:20px}.doc2{background:var(--bluebg);color:var(--blue)}.doc2 p{color:var(--ink)}#why:empty{display:none}
+.need{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;gap:12px;align-items:center;text-align:left;background:var(--waitbg);color:var(--wait);border-radius:16px;font-weight:400;font-size:14.5px}.need b{display:block;font-size:16px}.need svg{width:26px;height:26px}.shot{width:100%;border-radius:12px;background:#fff}a.btn{flex:1 1 auto;text-align:center;font-weight:600;min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;background:var(--act);color:var(--actink)}
 /* Administrator */
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--track);border-radius:12px;padding:3px}.seg button{background:none;min-height:42px;padding:6px;border-radius:10px;font-size:15px;color:var(--dim)}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 3px #0b162b26}
+.att summary{gap:12px;min-height:68px;padding:10px 0}.att .an{flex:1;display:grid}.att .an small{font-size:13.5px;font-weight:400;color:var(--dim)}.att em{font-style:normal;color:var(--bad);font-weight:600}.att .amt{text-align:center;min-width:44px}.att .amt b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.att .amt small{font-size:12px;font-weight:400;color:var(--dim)}.att .an small{display:flex;flex-wrap:wrap;gap:2px 12px}.att>.dim{padding-bottom:16px}.att>.badges{margin:10px 0 2px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.sun{background:#e0a100}.sick{background:#d2523f}.pers{background:#4a7fd6}.nor{background:#7b2d8b}.bey{background:#6b7688}.prot{background:#2b9a66}
+.nat th,.nat td{padding:9px 0;font-weight:400}.nat td{text-align:right;width:56px;font-variant-numeric:tabular-nums}.nat thead th{font-size:13px;color:var(--dim)}.nat thead th+th{text-align:right}.nat .n th,.nat .n td,.nat .t th,.nat .t td{font-weight:600}.nat .r th{padding-left:17px;color:var(--dim);font-size:14px}.nat .r td{color:var(--dim);font-size:14px}.nat .t th,.nat .t td{border-bottom:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--track);border-radius:12px;padding:3px}.seg button{white-space:nowrap;background:none;min-height:42px;padding:6px;border-radius:10px;font-size:15px;color:var(--dim)}.cnt{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--y);color:#14203a;font-size:13px;line-height:20px}.seg [aria-pressed=true]{background:var(--thumb);color:var(--ink);box-shadow:0 1px 3px #0b162b26}
 fieldset{border:0;margin:0;padding:16px}legend{float:left;width:100%;font-weight:600;font-size:17px;padding:0 0 12px}legend+*{clear:both}.days,.pol{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.days fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.days legend{grid-column:1/-1;float:none;display:contents}.days label{font-size:14px;font-weight:500}.days .nm{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:600}.days input{text-align:center;font-size:18px;font-weight:600;padding-inline:4px}.days label span{font-size:13px;text-align:center}.pol .two{gap:0;grid-template-columns:minmax(0,1fr)}.pol .two label{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;font-weight:400;padding:9px 0}.pol .two label+label{border-top:1px solid var(--line)}.pol .two input{width:76px;min-height:44px;text-align:center;font-weight:600}.pol .two input[type=time]{width:132px}.pol legend{padding-bottom:6px}.pol fieldset{padding-bottom:8px}.pol>section{margin-top:8px}
 .save{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:1}.save button{width:100%;box-shadow:0 6px 18px #0b162b33}
-.month{display:flex;align-items:center;justify-content:space-between}.month button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal b{font-size:12px;font-weight:600;color:var(--dim);padding:6px 0}.cal button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;font-weight:500;font-size:16px;background:none;max-width:54px;width:100%;justify-self:center}.cal .o{color:var(--faint);font-weight:400}.cal .h{background:var(--y);color:#14203a;font-weight:700}.cal .e{box-shadow:inset 0 0 0 2px var(--act)}.cal .sel{outline:3px solid #4c8dff;outline-offset:1px}.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.key span{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:50%;background:var(--y)}.key .e{background:none;box-shadow:inset 0 0 0 2px var(--act)}.key .o{background:var(--fill)}
+.month{display:flex;align-items:center;justify-content:space-between}.month button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal b{font-size:12px;font-weight:600;color:var(--dim);padding:6px 0}.cal button{padding:0;min-height:0;aspect-ratio:1;border-radius:50%;font-weight:500;font-size:16px;background:none;max-width:54px;width:100%;justify-self:center}.cal .o{background:var(--off);color:var(--offink);font-weight:400}.cal .h{background:var(--hol);color:var(--holink);font-weight:700}.cal .e{background:var(--y);color:#14203a;font-weight:700}.cal .sel{outline:3px solid #4c8dff;outline-offset:1px}.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.key span{display:flex;align-items:center;gap:7px}.key i{width:14px;height:14px;border-radius:50%;background:var(--hol)}.key .e{background:var(--y)}.key .o{background:var(--off)}
+.wc{background:var(--card);color:var(--ink);border-radius:14px;padding:8px 10px 12px}.wc .month h2{font-size:16px}.wc .month button{background:none;color:var(--act);min-height:44px}.wc .cal{gap:2px}.wc .cal b{padding:2px 0 4px}.wc .cal span{height:32px;width:32px;justify-self:center;display:grid;place-items:center;border-radius:50%;font-size:14.5px;font-weight:500;font-variant-numeric:tabular-nums}.cal .m{background:var(--bluebg);color:var(--blue);font-weight:700}.cal .now{outline:2px solid var(--act);outline-offset:-2px}.key .m{background:var(--bluebg);box-shadow:inset 0 0 0 1px var(--blue)}.wc .key{color:var(--dim);margin-top:8px;padding:0 6px}.wc .hn{color:var(--ink);font-size:14px;margin-top:8px;padding:8px 6px 0;border-top:1px solid var(--line);display:grid;gap:2px}.wc .hn b{color:var(--ok)}
+.cal .cl{background:var(--bad);color:var(--card);font-weight:700}.cal .hr{box-shadow:inset 0 0 0 2px var(--bad)}.key .cl{background:var(--bad)}.wc .hn b.tag{color:var(--bad)}
+.notice{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;background:var(--bad);color:#fff;border-radius:18px;padding:18px 16px}.notice>svg{width:28px;height:28px}.notice h2{font-size:20px}.notice p{margin-top:6px}.notice .dim{color:inherit;opacity:.85}.notice button.go{background:#fff;color:#14203a;margin-top:14px;width:100%}.notice.inf{background:var(--act);color:var(--actink)}.notice.off{background:var(--okbg);color:var(--ok)}.notice.off button.go{background:var(--ok);color:var(--card)}
+.pushc{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;background:var(--bluebg);color:var(--blue);border-radius:16px;padding:16px}.pushc .dim{margin-top:4px}.pushc button{margin-top:12px;width:100%}button.bell{display:flex;gap:10px;align-items:center;justify-content:center}.nt{padding-bottom:0}.nt summary{min-height:64px;padding:10px 0;gap:12px}.nt .an{display:grid;gap:5px}.nt .an small{font-weight:400;font-size:13.5px;color:var(--dim)}.nt>p{padding-bottom:10px}.nt>.row{padding-bottom:16px}.reach{background:var(--fill);display:grid;gap:6px}.nb{padding-bottom:14px}label[hidden]{display:none}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.week label{position:relative;display:grid;place-items:center;min-height:46px;border-radius:12px;background:var(--fill);font-size:13px;cursor:pointer}.week input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}.week label:has(:checked){background:var(--act);color:var(--actink)}.week label:has(:focus-visible){outline:3px solid #4c8dff;outline-offset:2px}.mail .rec{grid-template-columns:minmax(0,1fr) auto}.mail .list{padding:0}.list2{display:grid;gap:10px}.more{justify-items:stretch}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
 nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,calc(50% - 340px)) calc(6px + env(safe-area-inset-bottom));display:grid;gap:2px}nav[hidden]{display:none}
@@ -148,18 +162,58 @@ function balCard(b) {
   return `<button data-type="${b.type}"><i class="ic ${b.type}">${LI[b.type]}</i><span><strong>${esc(b.label)}</strong><small>${sub}</small>${b.set ? `<span class="bar"><i style="width:${b.total > 0 ? Math.max(0, Math.min(100, b.left / b.total * 100)) : 0}%"></i></span>` : ''}</span>
   <span class="amt">${b.set ? `<b>${num(b.left / day)}</b><small>days left</small>` : ''}</span>${CHEV}</button>`;
 }
+const ST = { PLANNED: ['b', 'Planned'], NOW: ['y', 'On leave now'], COMPLETED: ['g', 'Completed'], CANCELLED: ['', 'Cancelled'] };
+/* withName = the administrator list. It shows the status. The employee changes or cancels the leave. */
 function recHtml(r, withName) {
-  const off = r.status === 'CANCELLED', bad = (c, t) => `<span class="badge ${c}">${t}</span>`, d = r.start.split('-');
-  const badges = off ? bad('', 'Cancelled') : [r.paid ? bad('g', num(r.paid) + ' h paid') : '', r.unpaid ? bad('', num(r.unpaid) + ' h without pay') : '', r.pending ? bad('a', num(r.pending) + ' h not decided') : '', r.result === 'EXCEPTION' ? bad('r', 'Does not fully agree with the policy') : ''].join('');
-  const what = headText(r);
-  return `<div class="rec ${off ? 'off' : ''}"><span class="day">${MN[d[1] - 1]}<b>${+d[2]}</b></span><div><h3>${withName ? esc(r.name) : what}</h3>${withName ? `<p class="dim">${what}</p>` : ''}
-  <p class="dim">${esc(r.when)}</p><div class="badges">${badges}</div>${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent.</p><button class="line" data-mail="${esc(r.id)}">Send it again</button>` : ''}</div>
-  ${r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" aria-label="Cancel ${esc(r.id)}">Cancel</button>` : ''}</div>`;
+  const off = r.state === 'CANCELLED', bad = (c, t) => `<span class="badge ${c}">${t}</span>`, d = r.start.split('-'), what = headText(r), st = ST[r.state];
+  const badges = off ? '' : [r.hours ? '' : bad('g', 'Company holiday, no leave used'), r.paid ? bad('', num(r.paid) + ' h paid') : '', r.unpaid ? bad('', num(r.unpaid) + ' h without pay') : '', r.pending ? bad('a', num(r.pending) + ' h pay not decided') : '', r.result === 'EXCEPTION' ? bad('r', 'Does not fully agree with the policy') : '', r.safe ? bad('b', 'Protected by law') : withName && r.nature === 'PROTECTED' ? bad('b', 'Marked as protected') : r.nature === 'BEYOND' ? bad('', 'Beyond control') : ''].join('');
+  const act = withName ? (off ? '' : (r.doc.name && !['FILE'].includes(r.doc.state) ? `<button class="line" data-paper="${esc(r.id)}" data-v="${r.doc.state === 'PAPER' ? '' : 1}">${r.doc.state === 'PAPER' ? 'Paper not received' : 'Paper received'}</button>` : '') + (r.choice && withName === 'att' ? `<button class="line" data-count="${esc(r.id)}" data-v="${r.nature === 'PROTECTED' ? '' : 1}">${r.nature === 'PROTECTED' ? 'Remove the protected mark' : 'Mark as protected'}</button>` : '')) : (r.canChange ? `<button class="line" data-change="${esc(r.id)}" aria-label="Change ${esc(r.id)}">Change</button>` : '') + (r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" aria-label="Cancel leave ${esc(r.id)}">Cancel leave</button>` : '');
+  return `<div class="rec top ${off ? 'off' : ''}"><span class="day">${MN[d[1] - 1]}<b>${+d[2]}</b></span><div><h3>${withName ? esc(r.name) : what}</h3>${withName ? `<p class="dim">${what}</p>` : ''}
+  <p class="dim">${esc(r.when)}</p>${badges ? `<div class="badges">${badges}</div>` : ''}${off ? `<p class="dim">Cancelled by ${esc(r.cancelledBy)}${r.cancelledAt ? `, ${esc(r.cancelledAt)}` : ''}</p>` : ''}${r.changes.length ? `<p class="dim"><strong>Changed</strong>${r.changes.map(x => `<br>${esc(x)}`).join('')}</p>` : ''}${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent.</p><button class="line" data-mail="${esc(r.id)}">Send it again</button>` : ''}</div>
+  <span class="badge st ${st[0]}">${st[1]}</span>${off ? '' : docHtml(r, withName)}${act ? `<div class="act">${act}</div>` : ''}</div>`;
+}
+const DS = { WAIT: ['a', 'Document necessary'], MISSING: ['r', 'Document is missing'], PAPER: ['g', 'Paper document received'], FILE: ['g', 'Document received'] };
+/* The document line of one record: what is necessary, the files, and the upload button of the employee. */
+function docHtml(r, withName) {
+  const d = r.doc, b = DS[d.state];
+  if (!b && withName) return '';
+  return `<div class="doc">${b ? `<p><span class="badge ${b[0]}">${b[1]}</span></p>` : ''}${d.name && d.state !== 'FILE' && d.state !== 'PAPER' ? `<p class="dim">${esc(d.name)}. ${d.state === 'MISSING' ? 'It was due on' : 'Send it not later than'} ${esc(d.due)}.</p>` : ''}
+  ${r.docs.map(x => `<p class="file"><button type="button" class="link" data-open="${esc(x.id)}">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}Open the document</button><span class="dim">${esc(x.at)}</span></p>`).join('')}
+  ${withName || r.docs.length >= 5 ? '' : `<button type="button" class="line" data-up="${esc(r.id)}">${d.state === 'WAIT' || d.state === 'MISSING' ? 'Upload the document' : r.docs.length ? 'Add a document' : 'Upload a document'}</button>`}</div>`;
+}
+/* Makes a photo smaller before the upload. A PDF stays as it is. */
+async function readFile(f) {
+  const url = b => new Promise((ok, no) => { const x = new FileReader(); x.onload = () => ok(x.result); x.onerror = () => no(new Error('The file cannot be read.')); x.readAsDataURL(b); });
+  if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) { if (f.size > 5e6) throw new Error('The file is too large. The limit is 5 MB.'); return (await url(f)).split(',')[1]; }
+  const src = await url(f), im = await new Promise((ok, no) => { const x = new Image(); x.onload = () => ok(x); x.onerror = () => no(new Error('Send a photo (JPG or PNG) or a PDF.')); x.src = src; });
+  const k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .82).split(',')[1];
+}
+function wireDocs(after) {
+  on('[data-up]', 'click', (e, b) => {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,application/pdf'; i.id = 'file'; i.hidden = true; $('#file')?.remove(); document.body.append(i);
+    i.addEventListener('change', async () => {
+      const f = i.files[0]; i.remove(); if (!f) return;
+      b.disabled = true; b.textContent = 'Please wait';
+      let data; try { data = await readFile(f); } catch (x) { fail(x.message); b.disabled = false; b.textContent = 'Upload the document'; return; }
+      if (await call('upload', { id: b.dataset.up, data })) after('The document is saved. Only you and the administrator can open it.'); else if (b.isConnected) { b.disabled = false; b.textContent = 'Upload the document'; }
+    });
+    i.click();
+  });
+  on('[data-open]', 'click', async (e, b) => { const r = await call('openDocument', { id: b.dataset.open }); if (r) viewDoc(r, b.dataset.open, after); });
+}
+function viewDoc(r, id, after) {
+  const u = `data:${r.type};base64,${r.data}`, pdf = r.type === 'application/pdf';
+  show(`${backBtn('Back')}${ERR}<section><h1>Document</h1><p class="dim">${esc(r.name)}</p>${pdf ? '<p class="card">This document is a PDF. Save it to open it.</p>' : `<img class="shot" alt="Document" src="${u}">`}</section>
+  <div class="row"><a class="btn go" download="${esc(r.name)}" href="${u}">Save the file</a><button class="line" id="rmv">Remove the document</button></div>`);
+  on('#back', 'click', () => after());
+  on('#rmv', 'click', async (e, b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, remove it'; b.classList.add('red'); return; } if (await call('removeDocument', { id })) after('The document is removed.'); });
 }
 const recList = (l, t, n) => l.length ? `<div class="list">${l.map(x => recHtml(x, n)).join('')}</div>` : empty(t);
 function wireCancel(after) {
   on('[data-cancel]', 'click', async (e, b) => {
-    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Press again'; b.classList.add('red'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Cancel'; b.classList.remove('red'); } }, 4000); return; }
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, cancel it'; b.classList.add('red'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Cancel leave'; b.classList.remove('red'); } }, 4000); return; }
     if (await call('cancel', { id: b.dataset.cancel })) after();
   });
 }
@@ -174,49 +228,147 @@ function nav(tabs) {
 }
 /* Each type of person has its own screen. */
 const start = () => S.role === 'ADMIN' ? admin() : home();
-async function home() {
-  const r = await call('home', { employeeId: S.emp }); if (!r) return;
-  S.home = r; draw();
+async function home(note) {
+  const t = S.token, r = await call('home', { employeeId: S.emp }); if (!r || S.token !== t) return;
+  S.home = r; draw(typeof note === 'string' ? note : '');
 }
-function draw() {
+function draw(note) {
   const r = S.home, boss = S.role === 'ADMIN', simple = r.role === 'HOURLY'; setHead(r.config); nav(['report', 'records', 'rules']);
   $('#who').textContent = boss ? 'Administrator, for ' + r.name : r.name;
   const next = r.requests.filter(x => x.status !== 'CANCELLED' && x.end >= r.config.today).pop();
-  const hol = r.holidays[0], first = esc(r.name.split(' ')[0]);
+  const first = esc(r.name.split(' ')[0]);
   const hero = `<section class="hero"><div><h1>${boss ? esc(r.name) : 'Hello, ' + first}</h1><p>${boss ? 'Report leave for this person' : 'What do you want to report?'}</p></div>
-  ${next ? `<div class="next">${svg(NAV.calendar[1])}<span><b>Your next leave: ${esc(next.label.toLowerCase())}</b>${esc(next.when)}</span></div>` : hol ? `<div class="next">${svg(NAV.calendar[1])}<span><b>Next company holiday: ${esc(hol.name)}</b>${esc(hol.when)}</span></div>` : ''}</section>`;
+  ${next ? `<div class="next">${svg(NAV.calendar[1])}<span><b>${next.state === 'NOW' ? 'On leave now' : 'Your next leave'}: ${esc(next.label.toLowerCase())}</b>${esc(next.when)}</span></div>` : ''}<div class="wc" id="wc">${workCal(r)}</div></section>`;
   const report = hero + (simple ? `<section><div class="big"><button data-type="SICK"><i class="ic SICK">${LI.SICK}</i><span><strong>I am sick</strong><span>Report before your shift starts</span></span>${CHEV}</button>
-  <button data-type="PERSONAL"><i class="ic PERSONAL">${LI.PERSONAL}</i><span><strong>I need time off</strong><span>Personal matter, family, jury duty or other reason</span></span>${CHEV}</button></div>
+  <button data-type="PERSONAL"><i class="ic PERSONAL">${LI.PERSONAL}</i><span><strong>I need time off</strong><span>Personal matter, family, severe weather or other reason</span></span>${CHEV}</button></div>
   <p class="dim">${r.agency ? `You work for ${esc(r.agency)}. Report each absence to ${esc(r.agency)} also.` : 'This leave is not paid.'}</p></section>`
   : `<section><h2>Leave in ${esc(r.year)}</h2><div class="types">${r.balances.map(balCard).join('')}</div></section>`);
   const rules = `<section><h1>Leave rules</h1><div>${r.policy.map((p, i) => `<details ${i ? '' : 'open'}><summary>${esc(p.label)}</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
   ${r.notes ? `<section><h2>Other company rules</h2><p class="card pre">${esc(r.notes)}</p></section>` : ''}
-  ${r.holidays.length ? `<section><h2>Company holidays</h2><ul class="plain">${r.holidays.map(h => `<li><strong>${esc(h.name)}</strong><br>${esc(h.when)}</li>`).join('')}</ul></section>` : ''}`;
-  show(`${boss ? backBtn('People') : ''}${ERR}${S.tab === 'report' ? report : S.tab === 'records' ? `<section><h1>Leave records</h1>${recList(r.requests, 'You have no leave records. Select Report to send the first one.')}</section>` : rules}`, true);
+  ${holList(r) ? `<section><h2>Company holidays</h2><p class="dim">You do not need to send a request for these days.</p>${holList(r)}</section>` : ''}`;
+  const need = r.requests.filter(x => x.doc.state === 'MISSING' || (x.doc.state === 'WAIT' && x.start <= r.config.today));
+  const remind = S.tab === 'report' && need.length ? `<button type="button" class="need" id="need">${ICON.warn}<span><b>${need.length === 1 ? 'A document is necessary' : need.length + ' documents are necessary'}</b>${esc(need[0].doc.name)}, not later than ${esc(need[0].doc.due)}</span>${CHEV}</button>` : '';
+  show(`${boss ? backBtn('People') : ''}${ERR}${note ? `<p class="done" role="status">${TICK}<span>${esc(note)}</span></p>` : ''}${S.tab === 'report' ? r.notices.map(noticeHtml).join('') : ''}${remind}${S.tab === 'report' ? pushCard() : ''}${S.tab === 'report' ? report : S.tab === 'records' ? `<section><h1>Leave records</h1>${recList(r.requests, 'You have no leave records. Select Report to send the first one.')}</section>` : rules}`, true);
+  if ($('#wc')) $('#wc').addEventListener('click', e => { const b = e.target.closest('[data-wm]'); if (!b) return; const n = b.dataset.wm; S.wm = moveMonth(S.wm, +n); $('#wc').innerHTML = workCal(r); const x = $(`#wc [data-wm="${n}"]`); if (x) x.focus({ preventScroll: true }); });
   on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; form(); });
-  on('#back', 'click', () => { S.emp = ''; S.tab = 'people'; admin(); }); wireCancel(home);
+  on('#back', 'click', () => { S.emp = ''; S.tab = 'people'; admin(); }); wireCancel(home); wireDocs(home); wireNotices(); on('#need', 'click', () => { S.tab = 'records'; draw(); });
+  on('[data-change]', 'click', (e, b) => { const x = r.requests.find(q => q.id === b.dataset.change); S.form = { type: x.type, reason: x.reason, start: x.start, end: x.end, from: x.from, to: x.to, note: x.note, changeId: x.id, started: x.start < r.config.today, was: x.when }; form(); });
 }
+
+/* ---------- Notices and phone notifications ---------- */
+const BELL = svg('M6 17V11a6 6 0 0112 0v6l1.500 2h-15zM10 21h4');
+const noticeHtml = n => `<div class="notice ${n.state === 'CANCELLED' ? 'off' : n.kind === 'INFO' ? 'inf' : ''}">${BELL}<div><h2>${esc(n.title)}</h2><p class="pre">${esc(n.text)}</p>${n.read ? '<p class="dim">You confirmed this notice.</p>' : `<button type="button" class="go" data-read="${esc(n.id)}">I read this</button>`}</div></div>`;
+const home1 = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const canPush = () => !!window.API_URL && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function pushCard() {
+  if (!window.API_URL || (S.role === 'ADMIN' && S.home)) return '';
+  if (!canPush()) return /iP(hone|ad|od)/.test(navigator.userAgent) && !home1() ? `<div class="pushc">${BELL}<div><h3>Get notices on this phone</h3><p class="dim">In Safari, select Share, then Add to Home Screen. Open the app from the Home Screen and turn on notifications.</p></div></div>` : '';
+  if (Notification.permission === 'granted') return '';
+  if (Notification.permission === 'denied') return `<div class="pushc">${BELL}<div><h3>Notifications are off</h3><p class="dim">Turn them on in the settings of this phone to get notices, for example when the company closes because of bad weather.</p></div></div>`;
+  return `<div class="pushc">${BELL}<div><h3>Get notices on this phone</h3><p class="dim">${S.role === 'ADMIN' ? 'For example, when an employee reports leave.' : 'For example, when the company closes because of bad weather.'}</p><button type="button" class="go" id="push">Turn on notifications</button></div></div>`;
+}
+/* Connects this phone with the person. After the permission it runs at each sign-in and changes only what is different. */
+async function connectPush(say) {
+  try {
+    const reg = await navigator.serviceWorker.ready, pk = (S.home || S.adm).pushKey, b = atob((pk + '===').slice(0, pk.length + (4 - pk.length % 4) % 4).replace(/-/g, '+').replace(/_/g, '/')), key = Uint8Array.from(b, c => c.charCodeAt(0));
+    let sub = await reg.pushManager.getSubscription(); const old = sub && sub.options && sub.options.applicationServerKey;
+    if (old && String(new Uint8Array(old)) !== String(key)) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const r = await server({ action: 'device', token: S.token, endpoint: sub.endpoint });
+    if (!r.ok) throw new Error(r.msg);
+    if (say) (S.role === 'ADMIN' ? admin : home)('Notifications are on for this phone.');
+  } catch (e) { if (say) fail('The notifications did not start. ' + (e.message || '')); }
+}
+function wireNotices() {
+  on('[data-read]', 'click', async (e, b) => { if (await call('readNotice', { id: b.dataset.read })) home(); });
+  on('#push', 'click', async () => { const p = await Notification.requestPermission(); if (p === 'granted') connectPush(true); else S.role === 'ADMIN' ? drawAdmin() : draw(); });
+  if (!(S.role === 'ADMIN' && S.home) && canPush() && Notification.permission === 'granted' && !S.pushed) { S.pushed = true; connectPush(false); }
+}
+/* ---------- Work calendar of the employee (read only) ---------- */
+const clk = x => `${(+x.slice(0, 2) % 12) || 12}:${x.slice(3, 5)} ${+x.slice(0, 2) < 12 ? 'AM' : 'PM'}`;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const moveMonth = (k, n) => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5) - 1 + n, 1)).toISOString().slice(0, 7);
+function workCal(r) {
+  const c = r.calendar, now = r.config.today.slice(0, 7), k = S.wm || (S.wm = now), y = +k.slice(0, 4), m = +k.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const mine = r.requests.filter(x => x.state !== 'CANCELLED'), hol = []; let cells = '<i></i>'.repeat(first), own = false, extra = false, temp = false;
+  for (let d = 1; d <= n; d++) {
+    const i = iso(y, m, d), h = c.hol[i], work = !h && (!!c.extra[i] || c.workDays.includes((first + d - 1) % 7)), me = work && mine.some(x => x.start <= i && i <= x.end), shut = !!c.closed[i], hr = work && c.hours[i];
+    if (h) hol.push([d, shut ? 'Closed: ' + h : h, shut]); if (hr) hol.push([d, `Work time ${clk(hr[0])} to ${clk(hr[1])}: ${hr[2]}`, 1]); if (shut || hr) temp = true; own = own || me; extra = extra || (!h && !!c.extra[i]);
+    const t = shut ? 'closed, ' + h : h ? h : hr ? `work time ${clk(hr[0])} to ${clk(hr[1])}` : me ? 'your leave' : c.extra[i] ? 'extra work day' : work ? 'work day' : 'day off';
+    cells += `<span class="${shut ? 'cl' : h ? 'h' : me ? 'm' : c.extra[i] ? 'e' : work ? 'w' : 'o'}${hr ? ' hr' : ''}${i === r.config.today ? ' now' : ''}" role="img" aria-label="${longDay(i)}, ${esc(t)}">${d}</span>`;
+  }
+  return `<div class="month"><button type="button" data-wm="-1" aria-label="Previous month" ${k <= moveMonth(now, -12) ? 'disabled' : ''}>${BACK}</button><h2>${MONTHS[m]} ${y}</h2><button type="button" data-wm="1" aria-label="Next month" ${k >= moveMonth(now, 13) ? 'disabled' : ''}>${svg('M9 6l6 6-6 6')}</button></div>
+  <div class="cal">${DN.map(x => `<b>${x}</b>`).join('')}${cells}</div>
+  <p class="key"><span><i></i>Holiday</span><span><i class="o"></i>Day off</span>${extra ? '<span><i class="e"></i>Extra work day</span>' : ''}${own ? '<span><i class="m"></i>Your leave</span>' : ''}${temp ? '<span><i class="cl"></i>Temporary change</span>' : ''}</p>
+  ${hol.length ? `<p class="hn">${hol.map(([d, h, t]) => `<span><b ${t ? 'class="tag"' : ''}>${MN[m]} ${d}</b> ${esc(h)}</span>`).join('')}</p>` : ''}`;
+}
+/* ---------- Company holidays ---------- */
+const freeNote = (t, x) => `<div class="free">${svg(NAV.calendar[1])}<div><h3>${t}</h3>${x}</div></div>`;
+/* Tells the person immediately when the selected dates contain a company holiday. none = there is nothing to report. */
+function freeDays(a, b) {
+  const c = S.home.calendar, hol = []; let work = 0;
+  if (!a || !b || b < a || Date.parse(b) - Date.parse(a) > 200 * 864e5) return { html: '', none: false };
+  for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 864e5) {
+    const i = new Date(t).toISOString().slice(0, 10);
+    if (c.hol[i]) hol.push(i); else if (c.extra[i] || c.workDays.includes(new Date(t).getUTCDay())) work++;
+  }
+  const shut = hol.length && hol.every(i => c.closed[i]);
+  const list = hol.map(i => `<p><strong>${longDay(i)}</strong>, ${esc(c.hol[i])}</p>`).join('');
+  if (!work) return { none: true, html: hol.length ? freeNote((shut ? 'The company is closed' : 'Company holiday') + ': you do not need to send a request', list) : freeNote('You do not need to send a request', '<p>These dates are not work days.</p>') };
+  return { none: false, html: hol.length ? freeNote(shut ? 'The company is closed on ' + (hol.length === 1 ? 'this day' : 'these days') : hol.length === 1 ? 'This day is a company holiday' : 'These days are company holidays', list + '<p>You do not need to send a request for ' + (hol.length === 1 ? 'this day. It does' : 'these days. They do') + ' not use your leave.</p>') : '' };
+}
+const openText = o => o.map(x => `<li class="tbd"><strong>${x.days} possible day${x.days === 1 ? '' : 's'} in ${esc(x.year)}</strong><span class="badge a">To be decided</span><br>The company has not decided ${x.days === 1 ? 'this day' : 'these days'}. If the company adds a day, the date shows here.</li>`).join('');
+const holList = r => r.holidays.length || r.openDays.length ? `<ul class="plain">${r.holidays.map(h => `<li><strong>${esc(h.name)}</strong><br>${esc(h.when)}</li>`).join('')}${openText(r.openDays)}</ul>` : '';
+const holBox = () => holList(S.home) ? `<details><summary>Company holidays</summary><p class="dim">You do not need to send a request for these days.</p>${holList(S.home)}</details>` : '';
 
 /* ---------- Form ---------- */
 function form() {
   const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type), simple = S.home.role === 'HOURLY';
-  const opts = []; for (let h = 0.5; h < c.dayHours; h += 0.5) opts.push(h);
-  show(`${backBtn('Back')}<section><h1>${simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">You do not need approval. The app compares the dates with the rules before you send the report.</p></section>
+  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules before you send the report.'}</p></section>
   <form class="form" id="f">${ERR}
-  ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required><option value="">Select a reason</option>${c.reasons.map(r => `<option ${r === f.reason ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></label>` : ''}
-  <div class="dates"><label>First day<input type="date" id="start" required value="${esc(f.start || '')}"></label>
-  <label>Last day<input type="date" id="end" required value="${esc(f.end || '')}"></label></div>
-  <label id="hl">Time<select id="hours"><option value="">Full day (${num(c.dayHours)} hours)</option>${opts.map(h => `<option value="${h}" ${+f.hours === h ? 'selected' : ''}>${h} hour${h === 1 ? '' : 's'}</option>`).join('')}</select></label>
+  ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required ${f.started ? 'disabled' : ''}><option value="">Select a reason</option>${c.reasons.filter(r => !r.staff || S.role === 'ADMIN').map(r => `<option ${r.reason === f.reason ? 'selected' : ''}>${esc(r.reason)}</option>`).join('')}</select></label>` : ''}
+  ${f.type === 'ANNUAL' ? '' : '<div id="why" role="status"></div>'}
+  <div class="dates"><label>First day<input type="date" id="start" required ${f.started ? 'disabled' : ''} value="${esc(f.start || '')}"></label>
+  <label>Last day<input type="date" id="end" required value="${esc(f.end || '')}"></label>
+  <label>Start time<input type="time" id="from" step="900" value="${esc(f.from || c.shiftStart)}" ${f.started ? 'disabled' : ''}></label><label>End time<input type="time" id="to" step="900" value="${esc(f.to || c.shiftEnd)}"></label></div>
+  <p id="span" class="dim" role="status"></p>
+  <div id="free" role="status"></div>
   <label>Note (not necessary)<textarea id="note" rows="2" maxlength="300">${esc(f.note || '')}</textarea><span>${f.type === 'SICK' ? 'Do not write your illness or other medical data.' : 'The supervisor can read this note.'}</span></label>
-  <button class="go">Check the rules</button></form>
+  ${f.type === 'ANNUAL' ? '' : `<p class="dim">${esc(c.privateText)}</p>`}
+  <button class="go" id="chk">Check the rules</button></form>
+  ${holBox()}
   <details><summary>Rules for this leave</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`);
-  const one = () => { const same = $('#start').value && $('#start').value === $('#end').value; $('#hl').hidden = !same; $('#hl').style.display = same ? '' : 'none'; if (!same) $('#hours').value = ''; };
+  /* The length of the leave. The server calculates it again. */
+  const min = x => +x.slice(0, 2) * 60 + +x.slice(3, 5), S0 = min(c.shiftStart), S1 = min(c.shiftEnd);
+  const one = () => {
+    const a = $('#start').value, b = $('#end').value, t0 = min($('#from').value || c.shiftStart), t1 = min($('#to').value || c.shiftEnd), cal = S.home.calendar; let h = 0, bad = '';
+    if (Math.min(t0, t1) < S0 || Math.max(t0, t1) > S1) bad = `The work time is ${clk(c.shiftStart)} to ${clk(c.shiftEnd)}.`;
+    else if (a && a === b && t1 <= t0) bad = 'The end time must be after the start time.';
+    else if (a && b && b >= a && Date.parse(b) - Date.parse(a) < 200 * 864e5) for (let t = Date.parse(a + 'T00:00:00Z'); t <= Date.parse(b + 'T00:00:00Z'); t += 864e5) {
+      const i = new Date(t).toISOString().slice(0, 10);
+      if (!cal.hol[i] && (cal.extra[i] || cal.workDays.includes(new Date(t).getUTCDay()))) { const w = cal.hours[i], w0 = w ? min(w[0]) : S0, w1 = w ? min(w[1]) : S1; h += Math.max(0, (i === b ? Math.min(t1, w1) : w1) - (i === a ? Math.max(t0, w0) : w0)) / 60; }
+    }
+    const x = num(h / c.dayHours); $('#span').className = bad ? 'tag' : 'dim';
+    $('#span').textContent = bad || (h ? `Your leave: ${x} work day${x === '1' ? '' : 's'}, ${num(h)} hour${h === 1 ? '' : 's'}.` : `${clk(c.shiftStart)} to ${clk(c.shiftEnd)} is a full day. For part of a day, change the time.`);
+  };
+  on('#from, #to', 'input', one);
   on('#start', 'change', () => { if (!$('#end').value || $('#end').value < $('#start').value) $('#end').value = $('#start').value; one(); });
   on('#end', 'change', one); one();
+  const free = () => { const x = freeDays($('#start').value, $('#end').value); $('#free').innerHTML = x.html; $('#chk').hidden = x.none; $('#chk').style.display = x.none ? 'none' : ''; };
+  on('#start, #end', 'change', free); free();
+  /* Tells the person before the report which document is necessary. */
+  const why = () => {
+    if (!$('#why')) return;
+    const q = f.type === 'SICK' ? { reason: 'Sick leave', document: "Doctor's note", sick: 1 } : c.reasons.find(x => x.reason === $('#reason').value), days = `${c.documentDays} day${c.documentDays === 1 ? '' : 's'}`;
+    const proof = +(p.proof || 0), how = `Upload it to the leave record, or give it to the company on paper, in ${days} after the leave.`;
+    const t = !q || q.staff ? '' : q.sick ? (proof ? `<h3>Doctor's note</h3><p>${proof > 1 ? `Necessary if you are absent for ${proof} work days or more in a row.` : 'Necessary.'} ${how} The note must show the dates only.</p>` : '') : q.document ? `<h3>${q.required ? 'Document necessary after the leave' : 'Document not necessary'}</h3><p>${q.required ? `${esc(q.document)}. ${how}` : `You can upload this document if you have it: ${esc(q.document.charAt(0).toLowerCase() + q.document.slice(1))}.`}</p>` : '';
+    $('#why').innerHTML = t ? `<div class="free doc2">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}<div>${t}</div></div>` : '';
+  };
+  on('#reason', 'change', why); why();
   on('#back', 'click', home);
   on('#f', 'submit', async e => {
     e.preventDefault();
-    S.form = { type: f.type, reason: $('#reason') ? $('#reason').value : '', start: $('#start').value, end: $('#end').value, hours: $('#hours').value, note: $('#note').value };
+    S.form = { ...f, reason: $('#reason') ? $('#reason').value : '', start: $('#start').value, end: $('#end').value, from: $('#from').value, to: $('#to').value, note: $('#note').value };
     const r = await call('check', { ...S.form, employeeId: S.emp }); if (r) review(r.check);
   });
 }
@@ -236,14 +388,14 @@ function resultHtml(c, done) {
   <div class="strip" tabindex="0" aria-label="Days">${c.strip.map(dayBox).join('')}</div>
   <div class="card sum"><div><b>${num(c.hours)} h</b>in total</div><div><b>${num(c.paid)} h</b>paid</div><div><b>${num(c.unpaid)} h</b>without pay</div>${c.pending ? `<div><b>${num(c.pending)} h</b>pay is not decided</div>` : ''}
   ${c.balance ? `<div><b>${num(c.balance.after)} h</b>paid leave after this</div>` : ''}</div>
-  <ul class="fb">${c.items.map(i => `<li class="${i.level}">${ICON[i.level]}<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join('')}<li>${svg(NAV.calendar[1])}<div><h3>${c.part ? 'Part of a day' : 'Back at work'}</h3><p>${esc(c.back)}</p></div></li></ul>`;
+  <ul class="fb">${c.items.map(i => `<li class="${i.level}">${ICON[i.level]}<div><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p></div></li>`).join('')}<li>${svg(NAV.calendar[1])}<div><h3>Back at work</h3><p>${esc(c.back)}</p></div></li></ul>`;
 }
 const headText = c => esc(c.label) + (c.reason && c.reason !== 'Personal matter' ? ', ' + esc(c.reason.charAt(0).toLowerCase() + c.reason.slice(1)) : '');
-const dateText = c => esc(c.startText) + (c.start === c.end ? '' : ' to ' + esc(c.endText));
+const dateText = c => esc(c.when);
 function review(c, changed) {
   S.check = c;
-  show(`<section><h1>${headText(c)}</h1><p class="dim">${dateText(c)}. This report is not sent yet.</p></section>${ERR}${resultHtml(c)}
-  <div class="row"><button class="go" id="send">Send the report</button><button class="line" id="edit">Change the dates</button></div>`);
+  show(`<section><h1>${headText(c)}</h1><p class="dim">${dateText(c)}. ${c.before ? `Before: ${esc(c.before)}. The change is not sent yet.` : 'This report is not sent yet.'}</p></section>${ERR}${resultHtml(c)}
+  <div class="row"><button class="go" id="send">${c.before ? 'Send the change' : 'Send the report'}</button><button class="line" id="edit">Change the dates</button></div>`);
   if (changed) fail('The result changed after your last check. Read it again, then send the report.');
   on('#edit', 'click', form);
   on('#send', 'click', async (e, b) => {
@@ -254,9 +406,9 @@ function review(c, changed) {
   });
 }
 function done(r) {
-  show(`<section class="sent"><span class="tick">${TICK}</span><h1>Report sent</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p><p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>
-  ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
-  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>`);
+  show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>
+  ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${resultHtml(r.check, true)}
+  <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Sign out'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
   on('#fin', 'click', () => { if (S.role !== 'ADMIN') return leave(); S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
 }
 
@@ -265,7 +417,7 @@ const GN = { PAID: 'Employee with paid leave', HOURLY: 'Operator or forklift dri
 const TN = { ANNUAL: 'Annual', SICK: 'Sick', PERSONAL: 'Personal' };
 async function admin(note) {
   S.emp = ''; S.home = null;
-  const r = await call('admin'); if (!r) return;
+  const t = S.token, r = await call('admin'); if (!r || S.token !== t) return;
   S.adm = r; S.dirty = false; if (!['records', 'people', 'days', 'policy', 'calendar'].includes(S.tab)) S.tab = 'records';
   drawAdmin(note);
 }
@@ -274,16 +426,45 @@ function drawAdmin(note) {
   show(`${ERR}${note ? `<p class="done" role="status">${TICK}<span>${esc(note)}</span></p>` : ''}${{ records: aRecords, people: aPeople, days: aDays, policy: aPolicy, calendar: aCalendar }[S.tab](r)}`, true);
   ({ records: wRecords, people: wPeople, days: wDays, policy: wPolicy, calendar: wCalendar })[S.tab](r);
   on('#app input, #app select, #app textarea', 'input', () => { S.dirty = true; });
+  if (S.openRow) { const x = [...document.querySelectorAll('details.att')].find(y => y.dataset.p === S.openRow); if (x) { x.open = true; x.scrollIntoView({ block: 'center' }); } } S.openRow = '';
 }
 async function save(action, data, note) { if (await call(action, data)) await admin(note); }
 
-function aRecords(r) {
-  const today = r.upcoming.filter(x => x.start <= r.config.today), later = r.upcoming.filter(x => x.start > r.config.today);
-  return `<section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p class="dim">${esc(r.todayText)}</p>${today.length ? recList(today, '', true) : ''}</section>
-  <section><h2>Next 30 days</h2>${recList(later, 'No leave is planned in the next 30 days.', true)}</section>
-  <section><details><summary>Last 60 records</summary>${recList(r.recent, 'There are no records.', true)}</details></section>`;
+const dayN = n => `${num(n)} day${n === 1 ? '' : 's'}`;
+const recSeg = (r, g, n) => `<div class="seg">${[['PAID', 'Paid leave'], ['HOURLY', 'Operators, drivers']].map(([k, t]) => `<button type="button" data-rec="${k}" aria-pressed="${k === g}">${t}${n && n(k) ? ` <span class="cnt" aria-label="${n(k)} planned">${n(k)}</span>` : ''}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Page">${[['', 'Leave records'], ['1', 'Attendance']].map(([k, t]) => `<button type="button" data-att="${k}" aria-pressed="${k === (S.att || '')}">${t}</button>`).join('')}</div>`;
+const NT = { ANNUAL: ['sun', 'Annual leave'], SICK: ['sick', 'Sick leave'], PERSONAL: ['pers', 'Personal leave'], BEYOND: ['bey', 'Beyond control'], NOREPORT: ['nor', 'Without a report'], PROTECTED: ['prot', 'Protected by law'] };
+/* All absence in one year, by nature and by reason. It gives the facts. The company makes the decision. */
+function aAttendance(r, g) {
+  const list = r.attendance, y = list.find(x => x.year === S.attY) || list[list.length - 1], zero = { days: 0, times: 0, late: 0, missing: 0, nature: {}, records: [] };
+  const rows = r.people.filter(p => p.group === g && (p.active || y.people[p.id])).map(p => ({ p, a: y.people[p.id] || zero })).sort((a, b) => b.a.days - a.a.days || a.p.name.localeCompare(b.p.name));
+  const sum = k => rows.reduce((o, x) => { const n = x.a.nature[k]; return n ? { days: o.days + n.days, times: o.times + n.times } : o; }, { days: 0, times: 0 });
+  const tr = (c, t, n) => `<tr class="${c}"><th scope="row">${t}</th><td>${num(n.days)}</td><td>${n.times}</td></tr>`, head = '<thead><tr><th scope="col">Nature and reason</th><th scope="col">Days</th><th scope="col">Times</th></tr></thead>';
+  const name = k => `<i class="dot ${NT[k][0]}"></i>${NT[k][1]}`;
+  const table = a => `<table class="nat">${head}<tbody>${Object.keys(NT).filter(k => a.nature[k]).map(k => tr('n', name(k), a.nature[k]) + Object.entries(a.nature[k].reasons).map(([t, n]) => tr('r', esc(t), n)).join('')).join('')}${tr('t', 'Total', a)}</tbody></table>`;
+  const flags = a => [a.late ? `${a.late} late report${a.late === 1 ? '' : 's'}` : '', a.missing ? `${a.missing} document${a.missing === 1 ? '' : 's'} missing` : ''].filter(Boolean).map(t => `<span class="badge r">${t}</span>`).join('');
+  return `<section><h1>Attendance in ${y.year}</h1><p class="dim">All absence until today. Planned leave is not in the numbers.</p>
+  ${list.length > 1 ? `<div class="chips">${list.map(x => `<button type="button" data-year="${x.year}" aria-pressed="${x === y}">${x.year}</button>`).join('')}</div>` : ''}
+  <div class="card"><table class="nat">${head.replace('Nature and reason', 'All people')}<tbody>${Object.keys(NT).map(k => tr('n', name(k), sum(k))).join('')}${tr('t', 'Total', rows.reduce((o, x) => ({ days: o.days + x.a.days, times: o.times + x.a.times }), { days: 0, times: 0 }))}</tbody></table></div></section>
+  <section><h2>Each person</h2><div>${rows.map(({ p, a }) => `<details class="att" data-p="${esc(p.id)}"><summary><span class="ava" aria-hidden="true">${esc(initials(p.name))}</span><span class="an"><strong>${esc(p.name)}</strong><small>${Object.keys(NT).filter(k => a.nature[k]).map(k => `<span><i class="dot ${NT[k][0]}"></i>${NT[k][1]} ${num(a.nature[k].days)}</span>`).join('') || 'No absence'}</small></span><span class="amt"><b>${num(a.days)}</b><small>${a.days === 1 ? 'day' : 'days'}</small></span></summary>
+  ${a.times ? `${table(a)}${flags(a) ? `<div class="badges">${flags(a)}</div>` : ''}${recList(r.history.filter(x => a.records.includes(x.id)), '', 'att')}` : '<p class="dim">This person has no absence in this year.</p>'}</details>`).join('')}</div></section>
+  <p class="dim">Do not use absence that is protected by law for a warning or other action. If sick or personal leave is because of a disability, pregnancy, an injury at work or religion, select "Mark as protected" on that record.</p>`;
 }
-function wRecords() { on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) admin('The email was sent.'); }); wireCancel(() => admin('The record is cancelled.')); }
+function aRecords(r) {
+  if (S.att) return recSeg(r, S.rec || 'PAID') + aAttendance(r, S.rec || 'PAID');
+  const g = S.rec || 'PAID', f = S.st || '', all = r.recent.filter(x => x.group === g), mine = r.upcoming.filter(x => x.group === g), n = k => r.upcoming.filter(x => x.group === k).length;
+  const today = mine.filter(x => x.start <= r.config.today), later = mine.filter(x => x.start > r.config.today);
+  return `${pushCard()}${recSeg(r, g, n)}
+  <section><h1>${today.length ? `${new Set(today.map(x => x.employeeId)).size} off today` : 'No leave today'}</h1><p class="dim">${esc(r.todayText)}</p>${today.length ? recList(today, '', true) : ''}</section>
+  <section><h2>Next 30 days</h2>${recList(later, 'No leave is planned in the next 30 days.', true)}</section>
+  <section><h2>All records</h2><div class="chips" role="group" aria-label="Status">${[['', 'All'], ...Object.keys(ST).map(k => [k, ST[k][1]])].map(([k, t]) => `<button type="button" data-st="${k}" aria-pressed="${k === f}">${t} <span>${k ? all.filter(x => x.state === k).length : all.length}</span></button>`).join('')}</div>${recList(all.filter(x => !f || x.state === f), f ? 'There are no records with this status.' : 'There are no records.', true)}${all.length >= 60 ? '<p class="dim">This list shows the last 60 records. The sheet has all records.</p>' : ''}</section>`;
+}
+function wRecords() {
+  wireNotices(); wireDocs(admin); const again = (b, data, t) => { S.openRow = b.closest('details.att')?.dataset.p || ''; save('review', { id: b.dataset.paper || b.dataset.count, ...data }, t); };
+  on('[data-paper]', 'click', (e, b) => again(b, { paper: !!b.dataset.v }, 'The document status is saved.'));
+  on('[data-count]', 'click', (e, b) => again(b, { safe: !!b.dataset.v }, b.dataset.v ? 'The absence is marked as protected.' : 'The protected mark is removed.'));
+  on('[data-att]', 'click', (e, b) => { S.att = b.dataset.att; drawAdmin(); }); on('[data-year]', 'click', (e, b) => { S.attY = b.dataset.year; drawAdmin(); });
+  on('[data-st]', 'click', (e, b) => { S.st = b.dataset.st; const y = scrollY; drawAdmin(); scrollTo(0, y); }); on('[data-rec]', 'click', (e, b) => { S.rec = b.dataset.rec; drawAdmin(); }); on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) admin('The email was sent.'); }); }
 
 const personRow = p => `<div class="rec"><span class="ava" aria-hidden="true">${esc(initials(p.name))}</span><div><h3>${esc(p.name)}</h3><p class="dim">${esc([p.position, p.agency].filter(Boolean).join(', ') || GN[p.group] || p.group)}${p.hasPin ? '' : '. <span class="tag">PIN is missing</span>'}</p></div><button class="line" data-edit="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">Edit</button></div>`;
 const GP = { PAID: 'Employees with paid leave', HOURLY: 'Operators and forklift drivers', ADMIN: 'Administrators' };
@@ -333,8 +514,9 @@ function wDays() {
 
 const polTabs = () => `<div class="seg">${[['rules', 'Rules'], ['emails', 'Emails']].map(([k, t]) => `<button type="button" data-pol="${k}" aria-pressed="${(S.pol || 'rules') === k}">${t}</button>`).join('')}</div>`;
 function aEmails(r) {
-  return `<section><h1>Emails</h1>${polTabs()}<p class="dim">The app sends an email for each leave report and each cancellation.</p></section>
+  return `<section><h1>Emails and phone</h1>${polTabs()}<p class="dim">The app sends an email and a phone notification for each leave report, change and cancellation.</p></section>
   ${r.emails.map(m => `<form class="form mail" data-mg="${m.group}"><h2>${GN[m.group]}</h2><div class="two"><label>Supervisor<input data-m="name" maxlength="60" required value="${esc(m.name)}"></label><label>Supervisor email<input data-m="email" type="email" maxlength="80" required value="${esc(m.email)}"></label></div>
+  <label>Phone notification to<select data-m="phone"><option value="">No one</option>${r.people.filter(p => p.active).map(p => `<option value="${esc(p.id)}" ${p.id === m.phone ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><span>${!m.phone ? 'The phone gets the name, the type of leave and the time.' : m.phoneOn ? 'The notifications are on for this person.' : 'This person must open the app on the phone and select "Turn on notifications".'}</span></label>
   <div><h3>People who get a copy</h3><div class="list" data-list></div></div>
   <label>Add a person to the copy list<input data-m="add" type="email" maxlength="80" list="addr" placeholder="name@company.com"></label>
   <div class="row"><button type="button" class="line" data-addcc>Add</button><button class="go">Save</button></div>
@@ -358,7 +540,7 @@ function wEmails(r) {
     };
     list();
     $f('[data-addcc]').addEventListener('click', add);
-    f.addEventListener('submit', e => { e.preventDefault(); if (add()) save('saveEmails', { group: m.group, name: $f('[data-m=name]').value, email: $f('[data-m=email]').value, copies: cc.map(c => c.email) }, 'The email list is saved.'); });
+    f.addEventListener('submit', e => { e.preventDefault(); if (add()) save('saveEmails', { group: m.group, name: $f('[data-m=name]').value, email: $f('[data-m=email]').value, phone: $f('[data-m=phone]').value, copies: cc.map(c => c.email) }, 'The email list is saved.'); });
   });
 }
 function aPolicy(r) {
@@ -369,6 +551,8 @@ function aPolicy(r) {
   ${p.type === 'SICK' ? n('proof', "Doctor's note after this number of work days", p.proof) : n('notice', 'Days of notice', p.notice) + n('longLeave', 'Long leave starts at this number of work days', p.longLeave) + n('longNotice', 'Days of notice for long leave', p.longNotice) + n('max', 'Limit of work days in a row', p.max)}</div></fieldset>`).join('')}</section>`).join('')}
   <section><h2>All people</h2><div class="form"><div class="two"><label>Start of the shift<input id="ss" type="time" required value="${esc(s.ShiftStart)}"></label>${`<label>Report sick leave this number of minutes before the shift<input id="cm" inputmode="numeric" maxlength="3" required value="${esc(s.CallInMinutes)}"></label>
   <label>Give a message when this number of persons with the same position are off<input id="mo" inputmode="numeric" maxlength="3" required value="${esc(s.MaxOffPerPosition)}"></label>`}</div>
+  <div class="two"><label>Days to send a document after the leave<input id="dd" inputmode="numeric" maxlength="3" required value="${esc(s.DocumentDays)}"></label></div>
+  <label>Person for private subjects<input id="pc" maxlength="60" value="${esc(s.PrivateContact)}"><span>Employees speak with this person about pregnancy, a disability, an injury at work or religion. Empty: the administrator.</span></label>
   <label>Other company rules<textarea id="no" rows="5" maxlength="3000">${esc(s.PolicyNotes)}</textarea><span>All people can read this text on the Rules page.</span></label></div></section>
   <div class="save"><button class="go">Save the policy</button></div></form>`;
 }
@@ -377,7 +561,7 @@ function wPolicy(r) {
   if (S.pol === 'emails') return wEmails(r);
   on('#final', 'click', () => leaveTab(() => save('savePolicy', { settings: { status: 'FINAL' } }, 'The policy is accepted.')));
   on('#f', 'submit', e => { e.preventDefault(); save('savePolicy', { policy: [...document.querySelectorAll('[data-g]')].map(f => { const p = r.policy.find(x => x.group === f.dataset.g && x.type === f.dataset.t), o = { group: p.group, type: p.type, notice: p.notice, longLeave: p.longLeave, longNotice: p.longNotice, max: p.max, proof: p.proof }; f.querySelectorAll('[data-n]').forEach(i => o[i.dataset.n] = i.value); return o; }),
-    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, MaxOffPerPosition: $('#mo').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
+    settings: { ShiftStart: $('#ss').value, CallInMinutes: $('#cm').value, MaxOffPerPosition: $('#mo').value, DocumentDays: $('#dd').value, PrivateContact: $('#pc').value, PolicyNotes: $('#no').value } }, 'The policy is saved.'); });
 }
 
 const iso = (y, m, d) => new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10);
@@ -388,23 +572,70 @@ function aCalendar(r) {
   const y = +S.month.slice(0, 4), m = +S.month.slice(5) - 1, first = new Date(Date.UTC(y, m, 1)).getUTCDay(), n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   let cells = '<i></i>'.repeat(first);
   for (let d = 1; d <= n; d++) {
-    const i = iso(y, m, d), k = kind(r, i), work = k === 'WORKDAY' || (!k && r.workDays.includes((first + d - 1) % 7));
-    cells += `<button type="button" data-d="${i}" class="${k === 'HOLIDAY' ? 'h' : work ? 'w' : 'o'}${k === 'WORKDAY' ? ' e' : ''}${i === S.day ? ' sel' : ''}" ${i < r.config.today ? 'disabled' : ''} aria-label="${longDay(i)}, ${k === 'HOLIDAY' ? esc(r.holidays[i]) : work ? 'work day' : 'day off'}">${d}</button>`;
+    const i = iso(y, m, d), k = kind(r, i), work = k === 'WORKDAY' || (!k && r.workDays.includes((first + d - 1) % 7)), shut = r.closed[i], hr = r.hours[i];
+    cells += `<button type="button" data-d="${i}" class="${shut ? 'cl' : k === 'HOLIDAY' ? 'h' : work ? 'w' : 'o'}${k === 'WORKDAY' ? ' e' : ''}${hr ? ' hr' : ''}${i === S.day ? ' sel' : ''}" ${i < r.config.today ? 'disabled' : ''} aria-label="${longDay(i)}, ${k === 'HOLIDAY' ? esc(r.holidays[i]) : work ? 'work day' : 'day off'}">${d}</button>`;
   }
-  const D = S.day, dk = D ? kind(r, D) : '', list = Object.keys(r.holidays).filter(i => i.slice(0, 4) === String(y)).sort();
-  return `<section><h1>Work calendar</h1><p class="dim">Select a day to change it.</p><div class="card"><div class="month"><button type="button" class="line" id="prev" aria-label="Previous month">${BACK}</button><h2>${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m]} ${y}</h2><button type="button" class="line" id="next" aria-label="Next month">${svg('M9 6l6 6-6 6')}</button></div>
-  <div class="cal">${DN.map(x => `<b>${x}</b>`).join('')}${cells}</div><p class="key"><span><i></i>Holiday</span><span><i class="o"></i>Day off</span><span><i class="e"></i>Extra work day</span></p></div></section>
-  ${D ? `<form id="f" class="form panel"><h2>${longDay(D)}</h2><label>Type of day<select id="dt"><option value="">Normal day</option><option value="HOLIDAY" ${dk === 'HOLIDAY' ? 'selected' : ''}>Company holiday</option><option value="WORKDAY" ${dk === 'WORKDAY' ? 'selected' : ''}>Extra work day</option></select></label>
-  <label id="nl">Name of the holiday<input id="dn" maxlength="60" value="${esc(r.holidays[D] || '')}"></label><button class="go">Save this day</button></form>` : ''}
-  <section><h2>Holidays in ${y}</h2>${list.length ? `<ul class="plain">${list.map(i => `<li><strong>${esc(r.holidays[i])}</strong><br>${longDay(i)}</li>`).join('')}</ul>` : empty('There are no holidays in this year. Select a day to add one.')}</section>
+  const open = r.open[y] || 0, left = r.config.today.slice(0, 4) <= String(y);
+  const D = S.day, dk = D ? kind(r, D) : '', list = Object.keys(r.holidays).filter(i => i.slice(0, 4) === String(y) && !r.closed[i]).sort();
+  return `<section><h1>Work calendar</h1><button type="button" class="go bell" id="nn">${BELL}Change the work time and send a notice</button><p class="dim">For a company holiday, select a day.</p><div class="card"><div class="month"><button type="button" class="line" id="prev" aria-label="Previous month">${BACK}</button><h2>${MONTHS[m]} ${y}</h2><button type="button" class="line" id="next" aria-label="Next month">${svg('M9 6l6 6-6 6')}</button></div>
+  <div class="cal">${DN.map(x => `<b>${x}</b>`).join('')}${cells}</div><p class="key"><span><i></i>Holiday</span><span><i class="o"></i>Day off</span><span><i class="e"></i>Extra work day</span><span><i class="cl"></i>Temporary change</span></p></div></section>
+  ${D && r.byNotice[D] ? `<section class="card" id="f"><h2>${longDay(D)}</h2><p>${r.closed[D] ? 'The company is closed' : r.hours[D] ? `Work time ${clk(r.hours[D][0])} to ${clk(r.hours[D][1])}` : 'Extra work day'}. A notice changed this day. To change it, cancel the notice below.</p></section>` : D ? `<form id="f" class="form panel"><h2>${longDay(D)}</h2><label>Type of day<select id="dt"><option value="">Normal day</option><option value="HOLIDAY" ${dk === 'HOLIDAY' ? 'selected' : ''}>Company holiday</option><option value="WORKDAY" ${dk === 'WORKDAY' ? 'selected' : ''}>Extra work day</option></select></label>
+  <label id="nl">Name of the holiday<input id="dn" maxlength="60" value="${esc(r.holidays[D] || '')}"></label>${open && !r.holidays[D] ? `<label id="ol" class="chk"><input type="checkbox" id="op" checked>This is one of the ${open} day${open === 1 ? '' : 's'} to be decided</label>` : ''}<button class="go">Save this day</button></form>` : ''}
+  ${r.notices.length ? `<section><h2>Notices</h2><div>${r.notices.map(n => `<details class="nt"><summary><span class="an"><strong>${esc(n.title)}</strong><small>${n.state === 'ACTIVE' ? '<span class="badge y">Active</span>' : n.state === 'CANCELLED' ? '<span class="badge">Cancelled</span>' : '<span class="badge">Past</span>'} ${n.total - n.unread.length} of ${n.total} read it</small></span></summary><p class="pre">${esc(n.text)}</p><p class="dim">Sent ${esc(n.sent)} by ${esc(n.by)}. Phones: ${n.phone}. Emails: ${n.email}.</p>
+  ${n.unread.length ? `<p class="dim"><strong>Not read yet:</strong> ${n.unread.map(esc).join(', ')}</p>` : ''}${n.state !== 'PAST' && n.end >= r.config.today ? `<div class="row"><button type="button" class="line" data-again="${esc(n.id)}">Send it again</button>${n.state === 'ACTIVE' ? `<button type="button" class="line" data-nocancel="${esc(n.id)}">Cancel this notice</button>` : ''}</div>` : ''}</details>`).join('')}</div></section>` : ''}
+  <section><h2>Holidays in ${y}</h2>${list.length || open ? `<p class="dim">${list.length} day${list.length === 1 ? ' has' : 's have'} a date.${open ? ` ${open} ${open === 1 ? 'is' : 'are'} to be decided.` : ''}</p>` : ''}${list.length || open ? `<ul class="plain">${list.map(i => `<li><strong>${esc(r.holidays[i])}</strong><br>${longDay(i)}</li>`).join('')}${Array.from({ length: open }, () => `<li class="tbd"><strong>Company holiday</strong><span class="badge a">To be decided</span><br>The date is not set.</li>`).join('')}</ul>` : empty('There are no holidays in this year. Select a day to add one.')}
+  ${open ? `<form id="od" class="form panel"><h2>Set a date</h2><label>Date<input type="date" id="odd" required min="${r.config.today > y + '-01-01' ? r.config.today : y + '-01-01'}" max="${y}-12-31"></label><label>Name of the holiday<input id="odn" maxlength="60" required></label><button class="go">Save the date</button></form>` : ''}
+  ${left ? `<form id="oc" class="form inl"><label>Days to be decided in ${y}<input id="ocn" type="number" inputmode="numeric" min="0" max="10" required value="${open}"></label><button class="line">Save</button></form>` : ''}</section>
   <form id="g" class="form"><h2>Work days in each week</h2><div class="week">${DN.map((x, i) => `<label><input type="checkbox" value="${i}" ${r.workDays.includes(i) ? 'checked' : ''}>${x}</label>`).join('')}</div><button class="line">Save the work days</button></form>`;
 }
+/* Form for a temporary change: bad weather, power problem, customer schedule. */
+function noticeForm() {
+  const r = S.adm, c = r.config, K = [['CLOSED', 'The company is closed'], ['LATE', 'Work starts later'], ['EARLY', 'Work ends earlier'], ['EXTRA', 'Extra work day'], ['INFO', 'Message only, no change']], W = ['Bad weather', 'Power or building problem', 'Safety', 'Customer schedule', 'Other'];
+  show(`${backBtn('Calendar')}${ERR}<section><h1>Send a notice</h1><p class="dim">The calendar changes immediately, and all employees get the notice.</p></section>
+  <form class="form" id="f"><label>What changes<select id="nk">${K.map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+  <label>Reason<select id="nr">${W.map(w => `<option>${w}</option>`).join('')}</select></label><label id="nol" hidden>Write the reason<input id="no2" maxlength="60"></label>
+  <div class="dates"><label>First day<input type="date" id="na" required min="${c.today}" value="${c.today}"></label><label>Last day<input type="date" id="nb" required min="${c.today}" value="${c.today}"></label></div>
+  <label id="ntl" hidden><span id="ntt"></span><input type="time" id="nt" step="900"></label>
+  <label>Message<textarea id="nx" rows="5" maxlength="500" required></textarea><span>You can change this text.</span></label>
+  <div class="card reach"><h3>Who gets it</h3><p class="dim">${r.reach.phone} of ${r.reach.total} with a phone notification, ${r.reach.email} by email. All people see it in the app.</p>${r.reach.none.length ? `<p class="dim"><strong>No phone notification and no email:</strong> ${r.reach.none.map(esc).join(', ')}. Call them or send them the text.</p>` : ''}</div>
+  <button class="go" id="ns">Change the calendar and send</button></form>`, true);
+  let mine = false; const v = q => $(q).value, low = t => t.charAt(0).toLowerCase() + t.slice(1), why = () => v('#nr') === 'Other' ? v('#no2').trim() : v('#nr');
+  const text = () => {
+    const k = v('#nk'), w = !v('#na') ? '' : v('#na') === v('#nb') || !v('#nb') ? 'on ' + longDay(v('#na')) : `from ${longDay(v('#na'))} to ${longDay(v('#nb'))}`, b = why() ? `Because of ${v('#nr') === 'Other' ? why() : low(why()).replace(/^power or/, 'a power or').replace(/^safety/, 'a safety problem').replace(/^customer schedule/, 'the customer schedule')}, ` : '', cap = t => t.charAt(0).toUpperCase() + t.slice(1), t = v('#nt') ? clk(v('#nt')) : '...';
+    $('#nol').hidden = v('#nr') !== 'Other'; $('#nol').style.display = $('#nol').hidden ? 'none' : ''; $('#no2').required = !$('#nol').hidden;
+    const h = k === 'LATE' || k === 'EARLY'; $('#ntl').hidden = !h; $('#ntl').style.display = h ? '' : 'none'; $('#nt').required = h; $('#ntt').textContent = k === 'LATE' ? 'New start time' : 'New end time';
+    $('#ns').textContent = k === 'INFO' ? 'Send the message' : 'Change the calendar and send'; delete $('#ns').dataset.sure; $('#ns').classList.remove('red');
+    if (!mine) $('#nx').value = cap({ CLOSED: `${b}the company is closed ${w}. Do not come to work. You do not need to send a leave request.`, LATE: `${b}work starts at ${t} ${w}.`, EARLY: `${b}work ends at ${t} ${w}.`, EXTRA: `${b}there is extra work ${w}. The work time is ${clk(c.shiftStart)} to ${clk(c.shiftEnd)}.`, INFO: '' }[k]);
+  };
+  on('#nx', 'input', () => { mine = !!v('#nx').trim(); }); on('#na', 'change', () => { if (v('#nb') < v('#na')) $('#nb').value = v('#na'); }); on('#f select, #f input', 'input', text); on('#f select, #f input', 'change', text); text();
+  on('#back', 'click', () => drawAdmin());
+  on('#f', 'submit', async e => {
+    e.preventDefault(); const b = $('#ns');
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Yes, send it to ${r.reach.total} people now`; b.classList.add('red'); return; }
+    const x = await call('saveNotice', { kind: v('#nk'), start: v('#na'), end: v('#nb'), time: v('#nt'), reason: why(), text: v('#nx') });
+    if (x) sendNow(x.id); else text();
+  });
+}
+async function sendNow(id) {
+  show(`${ERR}<section><h1>The notice goes out now</h1><p class="dim">Please wait. This can take one minute.</p></section>`, false);
+  const x = await call('sendNotice', { id });
+  if (!x) { $('#app').insertAdjacentHTML('beforeend', '<section><p>The calendar is changed and the notice is in the app, but the messages did not go out.</p><button class="go" id="re">Try again</button><button class="line" id="cal">Back to the calendar</button></section>'); on('#re', 'click', () => sendNow(id)); on('#cal', 'click', () => admin()); return; }
+  const li = (t, l) => `<details ${l.length && t.startsWith('No') ? 'open' : ''}><summary>${t}: ${l.length}</summary><p class="dim nb">${l.map(esc).join(', ') || 'No one'}</p></details>`, msg = x.title + '\n' + x.text;
+  show(`${ERR}<section class="sent"><span class="tick">${TICK}</span><h1>Notice sent</h1><p><strong>${esc(x.title)}</strong></p></section><section><div>${li('Phone notification', x.phone)}${li('Email', x.email)}${li('No phone notification and no email', x.none)}</div></section>
+  <section><h2>Text for WeChat or a text message</h2><textarea id="cp" rows="5" readonly>${esc(msg)}</textarea><div class="row"><button class="line" id="copy">Copy the text</button><button class="go" id="cal">Back to the calendar</button></div></section>`, false);
+  on('#copy', 'click', async (e, b) => { try { await navigator.clipboard.writeText(msg); } catch (y) { $('#cp').select(); document.execCommand('copy'); } b.textContent = 'Copied'; });
+  on('#cal', 'click', () => admin());
+}
 function wCalendar(r) {
+  on('#nn', 'click', () => leaveTab(noticeForm)); on('[data-again]', 'click', (e, b) => sendNow(b.dataset.again));
+  on('[data-nocancel]', 'click', async (e, b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, cancel it and tell all'; b.classList.add('red'); return; } if (await call('cancelNotice', { id: b.dataset.nocancel })) sendNow(b.dataset.nocancel); });
   const go = n => leaveTab(() => { const t = new Date(Date.UTC(+S.month.slice(0, 4), +S.month.slice(5) - 1 + n, 1)); S.month = t.toISOString().slice(0, 7); S.day = ''; drawAdmin(); });
   on('#prev', 'click', () => go(-1)); on('#next', 'click', () => go(1));
   on('[data-d]', 'click', (e, b) => leaveTab(() => { S.day = b.dataset.d; const y = scrollY; drawAdmin(); scrollTo(0, y); $('#f').scrollIntoView({ block: 'nearest' }); }));
-  const nm = () => { if ($('#dt')) $('#nl').style.display = $('#dt').value === 'HOLIDAY' ? '' : 'none'; }; nm(); on('#dt', 'change', nm);
-  on('#f', 'submit', e => { e.preventDefault(); const d = S.day; save('saveDay', { date: d, type: $('#dt').value, name: $('#dn').value }, longDay(d) + ' is saved.'); });
+  const nm = () => { if ($('#dt')) $('#nl').style.display = $('#dt').value === 'HOLIDAY' ? '' : 'none'; if ($('#ol')) $('#ol').style.display = $('#nl').style.display; }; nm(); on('#dt', 'change', nm);
+  on('#f', 'submit', e => { e.preventDefault(); const d = S.day; save('saveDay', { date: d, type: $('#dt').value, name: $('#dn').value, open: $('#dt').value === 'HOLIDAY' && !!$('#op') && $('#op').checked }, longDay(d) + ' is saved.'); });
+  on('#od', 'submit', e => { e.preventDefault(); const d = $('#odd').value; save('saveDay', { date: d, type: 'HOLIDAY', name: $('#odn').value, open: true }, longDay(d) + ' is now a company holiday.'); });
+  on('#oc', 'submit', e => { e.preventDefault(); save('saveOpen', { year: S.month.slice(0, 4), days: $('#ocn').value }, 'The number of days to be decided is saved.'); });
   on('#g', 'submit', e => { e.preventDefault(); save('saveWeek', { workDays: [...document.querySelectorAll('#g input:checked')].map(i => i.value) }, 'The work days are saved.'); });
 }
 /* Unsaved changes: the first press gives a message, the second press continues. */
