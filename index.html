@@ -588,7 +588,8 @@ function aCalendar(r) {
   return `<section><h1>Work calendar</h1><button type="button" class="go bell" id="nn">${BELL}Change the work time and send a notice</button><p class="dim">For a company holiday, select a day.</p><div class="card"><div class="month"><button type="button" class="line" id="prev" aria-label="Previous month">${BACK}</button><h2>${MONTHS[m]} ${y}</h2><button type="button" class="line" id="next" aria-label="Next month">${svg('M9 6l6 6-6 6')}</button></div>
   <div class="cal">${DN.map(x => `<b>${x}</b>`).join('')}${cells}</div><p class="key"><span><i></i>Holiday</span><span><i class="o"></i>Day off</span><span><i class="e"></i>Extra work day</span><span><i class="cl"></i>Temporary change</span></p></div></section>
   ${D && r.byNotice[D] ? `<section class="card" id="f"><h2>${longDay(D)}</h2><p>${r.closed[D] ? 'The company is closed' : r.hours[D] ? `Work time ${clk(r.hours[D][0])} to ${clk(r.hours[D][1])}` : 'Extra work day'}. A notice changed this day. To change it, cancel the notice below.</p></section>` : D ? `<form id="f" class="form panel"><h2>${longDay(D)}</h2><label>Type of day<select id="dt"><option value="">Normal day</option><option value="HOLIDAY" ${dk === 'HOLIDAY' ? 'selected' : ''}>Company holiday</option><option value="WORKDAY" ${dk === 'WORKDAY' ? 'selected' : ''}>Extra work day</option></select></label>
-  <label id="nl">Name of the holiday<input id="dn" maxlength="60" value="${esc(r.holidays[D] || '')}"></label>${open && !r.holidays[D] ? `<label id="ol" class="chk"><input type="checkbox" id="op" checked>This is one of the ${open} day${open === 1 ? '' : 's'} to be decided</label>` : ''}<button class="go">Save this day</button></form>` : ''}
+  <label id="nl">Name of the holiday<input id="dn" maxlength="60" value="${esc(r.holidays[D] || '')}"></label>${open && !r.holidays[D] ? `<label id="ol" class="chk"><input type="checkbox" id="op" checked>This is one of the ${open} day${open === 1 ? '' : 's'} to be decided</label>` : ''}<label class="chk"><input type="checkbox" id="dm" ${Date.parse(D) - Date.parse(r.config.today) <= 30 * 864e5 ? 'checked' : ''}>Send a notice to all employees</label>
+  <label id="dxl">Message<textarea id="dx" rows="3" maxlength="500"></textarea><span>Employees get it as a phone notification, by email and in the app.</span></label><button class="go" id="ds">Save this day</button></form>` : ''}
   ${r.notices.length ? `<section><h2>Notices</h2><div>${r.notices.map(n => `<details class="nt"><summary><span class="an"><strong>${esc(n.title)}</strong><small>${n.state === 'ACTIVE' ? '<span class="badge y">Active</span>' : n.state === 'CANCELLED' ? '<span class="badge">Cancelled</span>' : '<span class="badge">Past</span>'} ${n.total - n.unread.length} of ${n.total} read it</small></span></summary><p class="pre">${esc(n.text)}</p><p class="dim">Sent ${esc(n.sent)} by ${esc(n.by)}. Phones: ${n.phone}. Emails: ${n.email}.</p>
   ${n.unread.length ? `<p class="dim"><strong>Not read yet:</strong> ${n.unread.map(esc).join(', ')}</p>` : ''}${n.state !== 'PAST' && n.end >= r.config.today ? `<div class="row"><button type="button" class="line" data-again="${esc(n.id)}">Send it again</button>${n.state === 'ACTIVE' ? `<button type="button" class="line" data-nocancel="${esc(n.id)}">Cancel this notice</button>` : ''}</div>` : ''}</details>`).join('')}</div></section>` : ''}
   <section><h2>Holidays in ${y}</h2>${list.length || open ? `<p class="dim">${list.length} day${list.length === 1 ? ' has' : 's have'} a date.${open ? ` ${open} ${open === 1 ? 'is' : 'are'} to be decided.` : ''}</p>` : ''}${list.length || open ? `<ul class="plain">${list.map(i => `<li><strong>${esc(r.holidays[i])}</strong><br>${longDay(i)}</li>`).join('')}${Array.from({ length: open }, () => `<li class="tbd"><strong>Company holiday</strong><span class="badge a">To be decided</span><br>The date is not set.</li>`).join('')}</ul>` : empty('There are no holidays in this year. Select a day to add one.')}
@@ -640,8 +641,26 @@ function wCalendar(r) {
   const go = n => leaveTab(() => { const t = new Date(Date.UTC(+S.month.slice(0, 4), +S.month.slice(5) - 1 + n, 1)); S.month = t.toISOString().slice(0, 7); S.day = ''; drawAdmin(); });
   on('#prev', 'click', () => go(-1)); on('#next', 'click', () => go(1));
   on('[data-d]', 'click', (e, b) => leaveTab(() => { S.day = b.dataset.d; const y = scrollY; drawAdmin(); scrollTo(0, y); $('#f').scrollIntoView({ block: 'nearest' }); }));
-  const nm = () => { if ($('#dt')) $('#nl').style.display = $('#dt').value === 'HOLIDAY' ? '' : 'none'; if ($('#ol')) $('#ol').style.display = $('#nl').style.display; }; nm(); on('#dt', 'change', nm);
-  on('#f', 'submit', e => { e.preventDefault(); const d = S.day; save('saveDay', { date: d, type: $('#dt').value, name: $('#dn').value, open: $('#dt').value === 'HOLIDAY' && !!$('#op') && $('#op').checked }, longDay(d) + ' is saved.'); });
+  /* The text of the notice follows the type of day until the administrator changes it. */
+  let mine = false;
+  const word = () => ({ HOLIDAY: 'Company holiday', WORKDAY: 'Extra work day' }[$('#dt').value] || (r.workDays.includes(new Date(S.day + 'T00:00:00Z').getUTCDay()) ? 'Normal work day' : 'Day off'));
+  const nm = () => {
+    if (!$('#dt')) return;
+    const k = $('#dt').value, w = longDay(S.day), c = r.config, send = $('#dm').checked, b = $('#ds');
+    $('#nl').style.display = k === 'HOLIDAY' ? '' : 'none'; if ($('#ol')) $('#ol').style.display = $('#nl').style.display;
+    $('#dxl').style.display = send ? '' : 'none'; $('#dx').required = send; delete b.dataset.sure; b.classList.remove('red'); b.textContent = send ? 'Save this day and send the notice' : 'Save this day';
+    if (!mine) $('#dx').value = { HOLIDAY: `${w} is a company holiday${$('#dn').value.trim() ? ` (${$('#dn').value.trim()})` : ''}. You do not need to send a leave request.`, WORKDAY: `${w} is an extra work day. The work time is ${clk(c.shiftStart)} to ${clk(c.shiftEnd)}.` }[k] || `The calendar changed. ${w} is a ${word().toLowerCase()}.`;
+  };
+  nm(); on('#dx', 'input', () => { mine = !!$('#dx').value.trim(); }); on('#dt, #dm', 'change', nm); on('#dn', 'input', nm);
+  on('#f', 'submit', async e => {
+    e.preventDefault(); const d = S.day, b = $('#ds'), send = $('#dm').checked, text = $('#dx').value, why = `${word()}, ${longDay(d)}`;
+    if (send && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Yes, save and tell ${r.reach.total} people`; b.classList.add('red'); return; }
+    const day = { date: d, type: $('#dt').value, name: $('#dn').value, open: $('#dt').value === 'HOLIDAY' && !!$('#op') && $('#op').checked };
+    if (!send) { save('saveDay', day, longDay(d) + ' is saved.'); return; }
+    if (!await call('saveDay', day)) return;
+    const x = await call('saveNotice', { kind: 'INFO', start: d, end: d, reason: why, text });
+    if (x) sendNow(x.id); else { const m = $('#err').textContent; await admin(longDay(d) + ' is saved, but the notice did not go out.'); fail(m); }
+  });
   on('#od', 'submit', e => { e.preventDefault(); const d = $('#odd').value; save('saveDay', { date: d, type: 'HOLIDAY', name: $('#odn').value, open: true }, longDay(d) + ' is now a company holiday.'); });
   on('#oc', 'submit', e => { e.preventDefault(); save('saveOpen', { year: S.month.slice(0, 4), days: $('#ocn').value }, 'The number of days to be decided is saved.'); });
   on('#g', 'submit', e => { e.preventDefault(); save('saveWeek', { workDays: [...document.querySelectorAll('#g input:checked')].map(i => i.value) }, 'The work days are saved.'); });
