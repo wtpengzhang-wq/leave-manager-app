@@ -54,7 +54,7 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}.badge{font-size:12.5px;font-weight:600;border-radius:7px;padding:3px 8px;background:var(--fill);color:var(--dim)}.badge.g{background:var(--okbg);color:var(--ok)}.badge.r{background:var(--badbg);color:var(--bad)}.badge.a{background:var(--waitbg);color:var(--wait)}
 .badge.b{background:var(--bluebg);color:var(--blue)}.badge.y{background:var(--y);color:#14203a}.rec.top{align-items:start}.rec .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.rec .st{white-space:nowrap}
 #span{margin-top:-8px}#span.tag{font-size:14px}
-.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.chips button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}.xr{margin-top:16px}.quick.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
+.ic.LATE{background:var(--waitbg);color:var(--wait)}.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick button{min-height:48px;padding:0 2px;border-radius:12px;font-size:14px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;background:var(--waitbg);color:var(--wait)}.quick button[aria-pressed=true]{background:var(--wait);color:var(--waitbg)}.chips button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}.xr{margin-top:16px}.quick.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.pick button{width:auto;margin:0;min-height:48px;padding:0 16px}.pick svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}.warnbox{background:var(--waitbg);color:var(--wait);border-radius:12px;padding:12px 14px;margin:0 0 10px}input.bigt{font-size:26px;font-weight:700;min-height:64px;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:42px;padding:6px 14px;border-radius:21px;font-size:14px;background:var(--card);color:var(--dim)}.chips span{font-variant-numeric:tabular-nums;opacity:.75}.chips [aria-pressed=true]{background:var(--act);color:var(--actink)}
 input:disabled,select:disabled{opacity:.6}
 .empty{background:var(--card);border-radius:16px;padding:26px 18px;text-align:center;color:var(--dim);font-size:15px}
@@ -170,7 +170,7 @@ const ST = { PLANNED: ['b', 'Planned'], NOW: ['y', 'On leave now'], COMPLETED: [
 function recHtml(r, withName) {
   const off = r.state === 'CANCELLED', bad = (c, t) => `<span class="badge ${c}">${t}</span>`, d = r.start.split('-'), what = headText(r), late = r.type === 'LATE', st = late && r.state === 'NOW' ? ['y', 'Today'] : ST[r.state], no = late ? 'Cancel report' : 'Cancel leave';
   const badges = off ? '' : [r.hours ? '' : bad('g', 'Company holiday, no leave used'), r.paid ? bad('', num(r.paid) + ' h paid') : '', r.unpaid ? bad('', num(r.unpaid) + ' h without pay') : '', r.pending ? bad('a', num(r.pending) + ' h pay not decided') : '', r.result === 'EXCEPTION' ? bad('r', 'Does not fully agree with the policy') : '', r.safe ? bad('b', 'Protected by law') : withName && r.nature === 'PROTECTED' ? bad('b', 'Marked as protected') : r.nature === 'BEYOND' ? bad('', 'Beyond control') : ''].join('');
-  const act = withName ? (off ? '' : (r.doc.name && !['FILE'].includes(r.doc.state) ? `<button class="line" data-paper="${esc(r.id)}" data-v="${r.doc.state === 'PAPER' ? '' : 1}">${r.doc.state === 'PAPER' ? 'Paper not received' : 'Paper received'}</button>` : '') + (r.choice && withName === 'att' ? `<button class="line" data-count="${esc(r.id)}" data-v="${r.nature === 'PROTECTED' ? '' : 1}">${r.nature === 'PROTECTED' ? 'Remove the protected mark' : 'Mark as protected'}</button>` : '')) : (r.canChange ? `<button class="line" data-change="${esc(r.id)}" aria-label="Change ${esc(r.id)}">Change</button>` : '') + (r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" data-t="${no}" aria-label="${no} ${esc(r.id)}">${no}</button>` : '');
+  const act = withName ? (off ? '' : (late || r.type === 'ANNUAL' || r.docs.length >= 5 ? '' : `<button class="line" data-up="${esc(r.id)}">${r.docs.length ? 'Add a document' : 'Upload a document'}</button>`) + (r.choice && withName === 'att' ? `<button class="line" data-count="${esc(r.id)}" data-v="${r.nature === 'PROTECTED' ? '' : 1}">${r.nature === 'PROTECTED' ? 'Remove the protected mark' : 'Mark as protected'}</button>` : '')) : (r.canChange ? `<button class="line" data-change="${esc(r.id)}" aria-label="Change ${esc(r.id)}">Change</button>` : '') + (r.canCancel ? `<button class="line" data-cancel="${esc(r.id)}" data-t="${no}" aria-label="${no} ${esc(r.id)}">${no}</button>` : '');
   return `<div class="rec top ${off ? 'off' : ''}"><span class="day">${MN[d[1] - 1]}<b>${+d[2]}</b></span><div><h3>${withName ? esc(r.name) : what}</h3>${withName ? `<p class="dim">${what}</p>` : ''}
   <p class="dim">${esc(r.when)}</p>${badges ? `<div class="badges">${badges}</div>` : ''}${off ? `<p class="dim">Cancelled by ${esc(r.cancelledBy)}${r.cancelledAt ? `, ${esc(r.cancelledAt)}` : ''}</p>` : ''}${r.changes.length ? `<p class="dim"><strong>Changed</strong>${r.changes.map(x => `<br>${esc(x)}`).join('')}</p>` : ''}${withName && r.note ? `<p class="dim">Note: ${esc(r.note)}</p>` : ''}${withName && r.email && r.email !== 'SENT' ? `<p class="tag">The email was not sent.</p><button class="line" data-mail="${esc(r.id)}">Send it again</button>` : ''}</div>
   <span class="badge st ${st[0]}">${st[1]}</span>${off ? '' : docHtml(r, withName)}${act ? `<div class="act">${act}</div>` : ''}</div>`;
@@ -181,7 +181,7 @@ function docHtml(r, withName) {
   const d = r.doc, b = DS[d.state];
   if (!b && (withName || r.type === 'LATE')) return '';
   return `<div class="doc">${b ? `<p><span class="badge ${b[0]}">${b[1]}</span></p>` : ''}${d.name && d.state !== 'FILE' && d.state !== 'PAPER' ? `<p class="dim">${esc(d.name)}. ${d.state === 'MISSING' ? 'It was due on' : 'Send it not later than'} ${esc(d.due)}.</p>` : ''}
-  ${r.docs.map(x => `<p class="file"><button type="button" class="link" data-open="${esc(x.id)}">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}Open the document</button><span class="dim">${esc(x.at)}</span></p>`).join('')}
+  ${r.docs.map(x => `<p class="file"><button type="button" class="link" data-open="${esc(x.id)}">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}Open the document</button><span class="dim">${esc(x.at)}${x.by ? `, from the ${esc(x.by)}` : ''}</span></p>`).join('')}
   ${withName || r.docs.length >= 5 ? '' : `<button type="button" class="line" data-up="${esc(r.id)}">${d.state === 'WAIT' || d.state === 'MISSING' ? 'Upload the document' : r.docs.length ? 'Add a document' : 'Upload a document'}</button>`}</div>`;
 }
 /* Makes a photo smaller before the upload. A PDF stays as it is. */
@@ -194,22 +194,33 @@ async function readFile(f) {
   return c.toDataURL('image/jpeg', .82).split(',')[1];
 }
 function wireDocs(after) {
-  on('[data-up]', 'click', (e, b) => {
-    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,application/pdf'; i.id = 'file'; i.hidden = true; $('#file')?.remove(); document.body.append(i);
+  /* A phone offers the camera or a file. A computer opens the file window. */
+  const pick = (b, camera) => {
+    const i = document.createElement('input'); i.type = 'file'; i.id = 'file'; i.hidden = true; $('#file')?.remove();
+    if (camera) { i.accept = 'image/*'; i.setAttribute('capture', 'environment'); } else i.accept = 'image/jpeg,image/png,application/pdf';
+    document.body.append(i);
+    const label = b.innerHTML, person = b.closest('details.att')?.dataset.p || '', two = b.closest('.pick'), off = x => (two ? two.querySelectorAll('button') : [b]).forEach(z => { z.disabled = x; });
     i.addEventListener('change', async () => {
       const f = i.files[0]; i.remove(); if (!f) return;
-      b.disabled = true; b.textContent = 'Please wait';
-      let data; try { data = await readFile(f); } catch (x) { fail(x.message); b.disabled = false; b.textContent = 'Upload the document'; return; }
-      if (await call('upload', { id: b.dataset.up, data })) after('The document is saved. Only you and the administrator can open it.'); else if (b.isConnected) { b.disabled = false; b.textContent = 'Upload the document'; }
+      off(true); b.textContent = 'Please wait';
+      const back = () => { if (b.isConnected) { off(false); b.innerHTML = label; } };
+      let data; try { data = await readFile(f); } catch (x) { fail(x.message); back(); return; }
+      if (await call('upload', { id: b.dataset.id || b.dataset.up, data })) { S.openRow = person; after(S.role === 'ADMIN' ? 'The document is saved in the leave record.' : 'The document is saved. Only you and the administrator can open it.'); } else back();
     });
     i.click();
+  };
+  on('[data-up]', 'click', (e, b) => {
+    if (!matchMedia('(pointer: coarse)').matches) { pick(b); return; }
+    const id = esc(b.dataset.up), d = document.createElement('div'); d.className = 'pick';
+    d.innerHTML = `<button type="button" class="go" data-id="${id}">${svg('M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 100-7 3.500 3.500 0 000 7z')}Take a photo</button><button type="button" class="line" data-id="${id}">Choose a file</button>`;
+    b.replaceWith(d); const [cam, file] = d.querySelectorAll('button'); cam.addEventListener('click', () => pick(cam, true)); file.addEventListener('click', () => pick(file)); cam.focus();
   });
   on('[data-open]', 'click', async (e, b) => { const r = await call('openDocument', { id: b.dataset.open }); if (r) viewDoc(r, b.dataset.open, after); });
 }
 function viewDoc(r, id, after) {
   const u = `data:${r.type};base64,${r.data}`, pdf = r.type === 'application/pdf';
   show(`${backBtn('Back')}${ERR}<section><h1>Document</h1><p class="dim">${esc(r.name)}</p>${pdf ? '<p class="card">This document is a PDF. Save it to open it.</p>' : `<img class="shot" alt="Document" src="${u}">`}</section>
-  <div class="row"><a class="btn go" download="${esc(r.name)}" href="${u}">Save the file</a><button class="line" id="rmv">Remove the document</button></div>`);
+  <div class="row"><a class="btn go" download="${esc(r.name)}" href="${u}">Save the file</a>${r.canRemove ? '<button class="line" id="rmv">Remove the document</button>' : ''}</div>`);
   on('#back', 'click', () => after());
   on('#rmv', 'click', async (e, b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, remove it'; b.classList.add('red'); return; } if (await call('removeDocument', { id })) after('The document is removed.'); });
 }
@@ -416,7 +427,7 @@ function form() {
   const why = () => {
     if (!$('#why')) return;
     const q = f.type === 'SICK' ? { reason: 'Sick leave', document: "Doctor's note", sick: 1 } : c.reasons.find(x => x.reason === $('#reason').value), days = `${c.documentDays} day${c.documentDays === 1 ? '' : 's'}`;
-    const proof = +(p.proof || 0), how = `Upload it to the leave record, or give it to the company on paper, in ${days} after the leave.`;
+    const proof = +(p.proof || 0), how = `Upload it to the leave record in ${days} after the leave. If you give the paper to the company, the administrator uploads it.`;
     const t = !q ? '' : q.sick ? (proof ? `<h3>Doctor's note</h3><p>${proof > 1 ? `Necessary if you are absent for ${proof} work days or more in a row.` : 'Necessary.'} ${how} The note must show the dates only.</p>` : '') : q.document ? `<h3>${q.required ? 'Document necessary after the leave' : 'Document not necessary'}</h3><p>${q.required ? `${esc(q.document)}. ${how}` : `You can upload this document if you have it: ${esc(q.document.charAt(0).toLowerCase() + q.document.slice(1))}.`}</p>` : '';
     $('#why').innerHTML = t ? `<div class="free doc2">${svg('M7 3h7l4 4v14H7zM14 3v4h4')}<div>${t}</div></div>` : '';
   };
@@ -543,8 +554,7 @@ function exportForm() {
 }
 function wRecords() {
   on('#ex', 'click', exportForm);
-  wireNotices(); wireDocs(admin); const again = (b, data, t) => { S.openRow = b.closest('details.att')?.dataset.p || ''; save('review', { id: b.dataset.paper || b.dataset.count, ...data }, t); };
-  on('[data-paper]', 'click', (e, b) => again(b, { paper: !!b.dataset.v }, 'The document status is saved.'));
+  wireNotices(); wireDocs(admin); const again = (b, data, t) => { S.openRow = b.closest('details.att')?.dataset.p || ''; save('review', { id: b.dataset.count, ...data }, t); };
   on('[data-count]', 'click', (e, b) => again(b, { safe: !!b.dataset.v }, b.dataset.v ? 'The absence is marked as protected.' : 'The protected mark is removed.'));
   on('[data-att]', 'click', (e, b) => { S.att = b.dataset.att; drawAdmin(); }); on('[data-year]', 'click', (e, b) => { S.attY = b.dataset.year; drawAdmin(); });
   on('[data-st]', 'click', (e, b) => { S.st = b.dataset.st; const y = scrollY; drawAdmin(); scrollTo(0, y); }); on('[data-rec]', 'click', (e, b) => { S.rec = b.dataset.rec; drawAdmin(); }); on('[data-mail]', 'click', async (e, b) => { if (await call('resend', { id: b.dataset.mail })) admin('The email was sent.'); }); }
