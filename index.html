@@ -646,18 +646,18 @@ function wEmails(r) {
 }
 function aPolicy(r) {
   if (S.pol === 'emails') return aEmails(r);
-  const s = r.settings, V = k => s[k], rules = (g, p) => p.type === 'SICK' ? [['proof', "Doctor's note after this number of work days", 'days', 'no note']]
-    : [['notice', 'Days of notice', 'days', 'no notice'], ['longLeave', 'Long leave starts at this number of work days', 'days', 'no rule for long leave'], ['longNotice', 'Days of notice for long leave', 'days', 'no notice'], ['max', 'Limit of work days in a row', 'days', 'no limit']];
+  const V = k => r.settings[k], P = t => r.policy.find(p => p.type === t) || {}, rule = (t, k, label, z) => ruleRow(`ALL|${t}|${k}`, label, 'days', z, P(t)[k]);
   return `<section><h1>Company policy</h1>${polTabs()}<p class="dim">Enter a new value and select Save. Each rule is saved separately and is effective immediately.</p></section>
-  <div class="pol">${['PAID', 'HOURLY'].map(g => `<section><h2>${GN[g]}</h2>${r.policy.filter(p => p.group === g).map(p => `<div class="card rules"><h3>${esc(p.label)}</h3>${rules(g, p).map(([k, label, u, z]) => ruleRow(`${g}|${p.type}|${k}`, label, u, z, p[k])).join('')}</div>`).join('')}</section>`).join('')}
-  <section><h2>All people</h2><div class="card rules">
+  <div class="pol"><div class="card rules"><h3>Annual leave</h3><p class="dim">For employees with paid leave.</p>${rule('ANNUAL', 'notice', 'Days of notice', 'no notice')}${rule('ANNUAL', 'max', 'Limit of work days for one leave', 'no limit')}</div>
+  <div class="card rules"><h3>Sick leave</h3><p class="dim">For all employees.</p>${rule('SICK', 'proof', "Doctor's note from this number of work days", 'no note')}
+  ${ruleRow('CallInMinutes', 'Report sick leave this number of minutes before the shift', 'minutes', 'at the start of the shift', V('CallInMinutes'))}</div>
+  <div class="card rules"><h3>Personal leave</h3><p class="dim">For all employees. These two rules are for a personal matter only. An emergency, a death in the family, bad weather and leave that the law protects have their own rules.</p>${rule('PERSONAL', 'notice', 'Days of notice', 'no notice')}${rule('PERSONAL', 'max', 'Limit of work days for one leave', 'no limit')}</div>
+  <div class="card rules"><h3>Work time and documents</h3>
   ${ruleRow('ShiftStart', 'Start of the shift', 'time', '', V('ShiftStart'))}
-  ${ruleRow('CallInMinutes', 'Report sick leave this number of minutes before the shift', 'minutes', 'at the start of the shift', V('CallInMinutes'))}
   ${ruleRow('LateUntil', 'Operators and forklift drivers: latest arrival for a late report', 'time', '', V('LateUntil'))}
-  ${ruleRow('MaxOffPerPosition', 'Give a message when this number of persons with the same position are off', 'persons', 'no message', V('MaxOffPerPosition'))}
   ${ruleRow('DocumentDays', 'Days to send a document after the leave', 'days', '', V('DocumentDays'))}
   ${ruleRow('PrivateContact', 'Person for private subjects', 'text', 'Employees speak with this person about pregnancy, a disability, an injury at work or religion. Empty: the administrator.', V('PrivateContact'))}
-  ${ruleRow('PolicyNotes', 'Other company rules', 'long', 'All people can read this text on the Rules page.', V('PolicyNotes'))}</div></section></div>`;
+  ${ruleRow('PolicyNotes', 'Other company rules', 'long', 'All people can read this text on the Rules page.', V('PolicyNotes'))}</div></div>`;
 }
 /* One rule: the value now, the field for the new value and its own Save button. */
 const isText = u => u === 'text' || u === 'long';
@@ -674,14 +674,15 @@ function wPolicy(r) {
     f.addEventListener('input', () => { f.querySelector('.ok2').textContent = ''; setTimeout(look); });
     f.addEventListener('submit', async e => {
       e.preventDefault(); if (!changed(f)) return;
-      const x = f.querySelector('input,textarea'), { rule, u, z, v: old } = f.dataset, [g, t, k] = rule.split('|'), num = u !== 'time' && !isText(u), v = x.value.trim();
+      const x = f.querySelector('input,textarea'), { rule, u, z, v: old } = f.dataset, [, t, k] = rule.split('|'), num = u !== 'time' && !isText(u), v = x.value.trim();
       if (num && !/^\d{1,3}$/.test(v)) return fail('Enter a full number from 0 to 999.');
       $('#err').hidden = true; f.querySelector('button').disabled = true;
-      const ok = await call('savePolicy', k ? { policy: [{ group: g, type: t, [k]: v }] } : { settings: { [rule]: v } });
+      while (busy) await new Promise(y => setTimeout(y, 100)); // Two rules saved quickly: the second one waits.
+      const ok = await call('savePolicy', k ? { policy: [{ type: t, [k]: v }] } : { settings: { [rule]: v } });
       if (S.adm !== r || !f.isConnected) return;
       if (ok) {
         const now = num ? String(+v) : v;
-        if (k) r.policy.find(p => p.group === g && p.type === t)[k] = +now; else r.settings[rule] = now;
+        if (k) r.policy.filter(p => p.type === t).forEach(p => { p[k] = +now; }); else r.settings[rule] = now;
         f.dataset.v = now; f.querySelector('.now b').textContent = ruleNow(u, z, now); if (num) x.value = '';
         f.querySelector('.ok2').textContent = isText(u) ? 'Saved.' : `Saved. Before: ${ruleNow(u, z, old)}.`;
       }
