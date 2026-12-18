@@ -1,12 +1,12 @@
 // Keeps the page files for a fast start. It never keeps leave data.
-const CACHE = 'leave-b29bb457';
+const CACHE = 'leave-7b9af447';
 try { self.window = self; importScripts('config.js'); } catch (e) { /* Without the address, the notification has a general text. */ }
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('leave-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(x => x.put(e.request, c))); } return r; }).catch(() => caches.match(e.request).then(m => m || Response.error())));
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(x => x.put(e.request, c))); } return r; }).catch(() => caches.match(e.request).then(m => m || Response.error())));
 });
 // A notice: the message has no text, so the phone asks the server for it. A notification must always show.
 self.addEventListener('push', e => e.waitUntil((async () => {

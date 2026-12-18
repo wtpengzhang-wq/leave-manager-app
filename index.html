@@ -101,6 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const APPV = '5.2';
 const num = v => String(Math.round(v * 100) / 100);
 const svg = (d, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICON = { ok: svg('M12 3a9 9 0 100 18 9 9 0 000-18zM8 12.500l2.7 2.700L16 9.5'), info: svg('M12 3a9 9 0 100 18 9 9 0 000-18zM12 11.500v5M12 7.800v.1'), warn: svg('M12 4L2.8 20h18.400zM12 10v4.500M12 17.300v.1') };
@@ -872,7 +873,8 @@ async function resume(h) {
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const old = hold(); old ? resume(old) : signIn();
-server({ action: 'hello' }).then(r => { if (r.ok) { $('#co').textContent = r.company; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
+// A new version on the server: the page loads the new files one time.
+server({ action: 'hello' }).then(r => { if (r.ok && r.version && r.version !== APPV && sessionStorage.getItem('reloadFor') !== r.version) { sessionStorage.setItem('reloadFor', r.version); location.reload(); return; } if (r.ok) { $('#co').textContent = r.company; } else fail(r.msg); }).catch(() => fail('The connection failed. Open the page again.'));
 }
 </script>
 </body>
