@@ -403,8 +403,9 @@ function form() {
   <p id="span" class="dim" role="status"></p>
   <div id="free" role="status"></div>
   <label>Note (not necessary)<textarea id="note" rows="2" maxlength="300">${esc(f.note || '')}</textarea><span>${f.type === 'SICK' ? 'Do not write your illness or other medical data.' : 'The supervisor can read this note.'}</span></label>
-  ${f.type === 'ANNUAL' ? '' : `<div class="pvt" role="note"><b>Private subjects</b><p>If the absence is because of pregnancy, a disability, an injury at work or your religion, speak with <strong>${esc(c.privateName)}</strong>${c.privatePhone ? ` at <a href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">${esc(c.privatePhone)}</a>` : ''}. The law can protect it. Do not write details here.</p>${c.privatePhone ? `<a class="btn" href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">Call ${esc(c.privateName)}</a>` : ''}</div>`}
-  <button class="go" id="chk">Check the rules</button></form>
+  <div class="row" id="btns"><button class="go" id="chk">Check the rules</button><button type="button" class="line" id="now">Send now</button></div>
+  <p class="dim">Check the rules: you see the result first, then you send. Send now: the report is saved at once, and you see the result after.</p>
+  ${f.type === 'ANNUAL' ? '' : `<div class="pvt" role="note"><b>Private subjects</b><p>If the absence is because of pregnancy, a disability, an injury at work or your religion, speak with <strong>${esc(c.privateName)}</strong>${c.privatePhone ? ` at <a href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">${esc(c.privatePhone)}</a>` : ''}. The law can protect it. Do not write details here.</p>${c.privatePhone ? `<a class="btn" href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">Call ${esc(c.privateName)}</a>` : ''}</div>`}</form>
   ${holBox()}
   <details><summary>Rules for this leave</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`);
   /* The length of the leave. The server calculates it again. */
@@ -423,7 +424,7 @@ function form() {
   on('#from, #to', 'input', one);
   on('#start', 'change', () => { if (!$('#end').value || $('#end').value < $('#start').value) $('#end').value = $('#start').value; one(); });
   on('#end', 'change', one); one();
-  const free = () => { const x = freeDays($('#start').value, $('#end').value); $('#free').innerHTML = x.html; $('#chk').hidden = x.none; $('#chk').style.display = x.none ? 'none' : ''; };
+  const free = () => { const x = freeDays($('#start').value, $('#end').value); $('#free').innerHTML = x.html; $('#btns').hidden = x.none; $('#btns').style.display = x.none ? 'none' : ''; };
   on('#start, #end', 'change', free); free();
   /* Tells the person before the report which document is necessary. */
   const why = () => {
@@ -439,6 +440,15 @@ function form() {
     e.preventDefault();
     S.form = { ...f, reason: $('#reason') ? $('#reason').value : '', start: $('#start').value, end: $('#end').value, from: $('#from').value, to: $('#to').value, note: $('#note').value };
     const r = await call('check', { ...S.form, employeeId: S.emp }); if (r) review(r.check);
+  });
+  // Send now: the same check and the same record, in one step. The result shows after the report is saved.
+  on('#now', 'click', async (e, b) => {
+    const fm = $('#f'); if (!fm.reportValidity()) return;
+    S.form = { ...f, reason: $('#reason') ? $('#reason').value : '', start: $('#start').value, end: $('#end').value, from: $('#from').value, to: $('#to').value, note: $('#note').value };
+    b.disabled = true;
+    const k = await call('check', { ...S.form, employeeId: S.emp }); if (!k) { if (b.isConnected) b.disabled = false; return; }
+    const x = await call('submit', { ...S.form, employeeId: S.emp, sig: k.check.sig }); if (!x) { if (b.isConnected) b.disabled = false; return; }
+    if (x.changed) review(x.check, true); else done(x, true);
   });
 }
 
@@ -474,8 +484,8 @@ function review(c, changed) {
     if (r.changed) review(r.check, true); else done(r);
   });
 }
-function done(r) {
-  show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>
+function done(r, full) {
+  show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>${full && r.check.type !== 'LATE' ? resultHtml(r.check, true) : ''}
   ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${r.check.type === 'LATE' ? `<p class="${r.check.result === 'EXCEPTION' ? 'warnbox' : 'dim'}">${r.check.items.map(x => esc(x.text)).join(' ')}</p><p class="dim">If the time changes, open Records and change it.</p>` : resultHtml(r.check, true)}
   <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Back to the start page'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
   on('#fin', 'click', () => { if (S.role !== 'ADMIN') { S.tab = 'report'; return home(); } S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
