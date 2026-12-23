@@ -101,7 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const APPV = '5.11';
+const APPV = '5.12';
 /* The name of the person who signed in, beside Sign out. */
 const setMe = t => { $('#me span').textContent = t; $('#me').title = t; $('#me').hidden = false; $('#who').hidden = true; };
 const num = v => String(Math.round(v * 100) / 100);
