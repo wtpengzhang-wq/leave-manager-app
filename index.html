@@ -101,7 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const APPV = '5.8';
+const APPV = '5.10';
 /* The name of the person who signed in, beside Sign out. */
 const setMe = t => { $('#me span').textContent = t; $('#me').title = t; $('#me').hidden = false; $('#who').hidden = true; };
 const num = v => String(Math.round(v * 100) / 100);
@@ -160,6 +160,11 @@ function signIn(msg) {
 
 /* ---------- Employee start page ---------- */
 function setHead(c) { $('#co').textContent = c.company; $('#out').hidden = false; }
+function ruleList(p, reason) {
+  const li = l => l.map(x => `<li>${esc(x)}</li>`).join('');
+  if (!p.byReason) return li(p.lines);
+  return reason && p.byReason[reason] ? li(p.byReason[reason].concat(p.common)) : '<li>Select a reason to see its rules.</li>' + li(p.common);
+}
 function cardRule(r, t) {
   const p = (r.policy || []).find(x => x.type === t) || {}, n = (k, w) => k + ' ' + w + (k === 1 ? '' : 's');
   if (t === 'SICK') return `Report by ${clk(p.callAt || r.config.shiftStart)}.${p.proof ? ` From ${n(p.proof, 'work day')}, a doctor's note is necessary.` : ''}`;
@@ -274,7 +279,7 @@ function draw(note) {
   ${holList(r) ? `<section><h2>Company holidays</h2><p class="dim">You do not need to send a request for these days.</p>${holList(r)}</section>` : ''}`;
   const need = r.requests.filter(x => x.doc.state === 'MISSING' || (x.doc.state === 'WAIT' && x.start <= r.config.today));
   const remind = S.tab === 'report' && need.length ? `<button type="button" class="need" id="need">${ICON.warn}<span><b>${need.length === 1 ? 'A document is necessary' : need.length + ' documents are necessary'}</b>${esc(need[0].doc.name)}, not later than ${esc(need[0].doc.due)}</span>${CHEV}</button>` : '';
-  show(`${boss ? backBtn('People') : ''}${ERR}${note ? `<p class="done" role="status">${TICK}<span>${esc(note)}</span></p>` : ''}${S.tab === 'report' ? r.notices.map(noticeHtml).join('') : ''}${remind}${S.tab === 'report' ? pushCard() : ''}${S.tab === 'report' ? report : S.tab === 'records' ? `<section><h1>Leave records</h1>${recList(r.requests, 'You have no leave records. Select Report to send the first one.')}</section>` : rules}`, true);
+  show(`${boss ? backBtn('People') : ''}${ERR}${note ? `<p class="done" role="status">${TICK}<span>${esc(note)}</span></p>` : ''}${S.tab === 'report' && r.notices.some(n => !n.read) ? '<p class="dim">Outside work time, you only need to read the notices. You can confirm them when you are at work.</p>' : ''}${S.tab === 'report' ? r.notices.map(noticeHtml).join('') : ''}${remind}${S.tab === 'report' ? pushCard() : ''}${S.tab === 'report' ? report : S.tab === 'records' ? `<section><h1>Leave records</h1>${recList(r.requests, 'You have no leave records. Select Report to send the first one.')}</section>` : rules}`, true);
   if ($('#wc')) $('#wc').addEventListener('click', e => { const b = e.target.closest('[data-wm]'); if (!b) return; const n = b.dataset.wm; S.wm = moveMonth(S.wm, +n); $('#wc').innerHTML = workCal(r); const x = $(`#wc [data-wm="${n}"]`); if (x) x.focus({ preventScroll: true }); });
   on('[data-type]', 'click', (e, b) => { S.form = { type: b.dataset.type }; b.dataset.type === 'LATE' ? lateForm() : form(); });
   on('#back', 'click', () => { S.emp = ''; S.tab = 'people'; admin(); }); wireCancel(home); wireDocs(home); wireNotices(); on('#need', 'click', () => { S.tab = 'records'; draw(); });
@@ -414,7 +419,8 @@ function form() {
   <p class="dim">Check the rules: you see the result first, then you send. Send now: the report is saved at once, and you see the result after.</p>
   ${f.type === 'ANNUAL' ? '' : `<div class="pvt" role="note"><b>Private subjects</b><p>If the absence is because of pregnancy, a disability, an injury at work or your religion, speak with <strong>${esc(c.privateName)}</strong>${c.privatePhone ? ` at <a href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">${esc(c.privatePhone)}</a>` : ''}. The law can protect it. Do not write details here.</p>${c.privatePhone ? `<a class="btn" href="tel:${esc(c.privatePhone.replace(/[^\d+]/g, ''))}">Call ${esc(c.privateName)}</a>` : ''}</div>`}</form>
   ${holBox()}
-  <details><summary>Rules for this leave</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`);
+  <details><summary>Rules for this leave</summary><ul id="rl">${ruleList(p, f.reason)}</ul></details>`);
+  on('#reason', 'change', () => { $('#rl').innerHTML = ruleList(p, $('#reason').value); });
   /* The length of the leave. The server calculates it again. */
   const min = x => +x.slice(0, 2) * 60 + +x.slice(3, 5), S0 = min(c.shiftStart), S1 = min(c.shiftEnd);
   const one = () => {
@@ -836,7 +842,7 @@ async function sendNow(id) {
   const x = await call('sendNotice', { id });
   if (!x) { $('#app').insertAdjacentHTML('beforeend', '<section><p>The calendar is changed and the notice is in the app, but the messages did not go out.</p><button class="go" id="re">Try again</button><button class="line" id="cal">Back to the calendar</button></section>'); on('#re', 'click', () => sendNow(id)); on('#cal', 'click', () => admin()); return; }
   const li = (t, l) => `<details ${l.length && t.startsWith('No') ? 'open' : ''}><summary>${t}: ${l.length}</summary><p class="dim nb">${l.map(esc).join(', ') || 'No one'}</p></details>`, msg = x.title + '\n' + x.text;
-  show(`${ERR}<section class="sent"><span class="tick">${TICK}</span><h1>Notice sent</h1><p><strong>${esc(x.title)}</strong></p></section><section><div>${li('Phone notification', x.phone)}${li('Email', x.email)}${li('No phone notification and no email', x.none)}</div></section>
+  show(`${ERR}<section class="sent"><span class="tick">${TICK}</span><h1>Notice sent</h1><p><strong>${esc(x.title)}</strong></p></section>${x.quiet ? `<p class="warnbox">It is quiet time (${esc(x.quiet)}). The phones got no notification. Employees see the notice in the app, and the emails went out. If necessary, select "Send it again" after the quiet time.</p>` : ''}<section><div>${li('Phone notification', x.phone)}${li('Email', x.email)}${li('No phone notification and no email', x.none)}</div></section>
   <section><h2>Text for WeChat or a text message</h2><textarea id="cp" rows="5" readonly>${esc(msg)}</textarea><div class="row"><button class="line" id="copy">Copy the text</button><button class="go" id="cal">Back to the calendar</button></div></section>`, false);
   on('#copy', 'click', async (e, b) => { try { await navigator.clipboard.writeText(msg); } catch (y) { $('#cp').select(); document.execCommand('copy'); } b.textContent = 'Copied'; });
   on('#cal', 'click', () => admin());
