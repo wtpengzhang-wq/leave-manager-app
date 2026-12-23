@@ -101,7 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const APPV = '5.12';
+const APPV = '5.13';
 /* The name of the person who signed in, beside Sign out. */
 const setMe = t => { $('#me span').textContent = t; $('#me').title = t; $('#me').hidden = false; $('#who').hidden = true; };
 const num = v => String(Math.round(v * 100) / 100);
@@ -732,7 +732,7 @@ function aPolicy(r) {
   const V = k => r.settings[k], P = t => r.policy.find(p => p.type === t) || {}, rule = (t, k, label, z) => ruleRow(`ALL|${t}|${k}`, label, 'days', z, P(t)[k]);
   return `<section><h1>Company policy</h1>${polTabs()}<p class="dim">Enter a new value and select Save. Each rule is saved separately and is effective immediately.</p></section>
   <div class="pol"><div class="card rules"><h3>Annual leave</h3><p class="dim">For employees with paid leave.</p>${rule('ANNUAL', 'notice', 'Days of notice', 'no notice')}${rule('ANNUAL', 'max', 'Limit of work days for one leave', 'no limit')}</div>
-  <div class="card rules"><h3>Sick leave</h3><p class="dim">For all employees.</p>${rule('SICK', 'proof', "Doctor's note from this number of work days", 'no note')}
+  <div class="card rules"><h3>Sick leave</h3><p class="dim">For all employees.</p>${rule('SICK', 'proof', "Sick leave days that need a doctor's note", 'no note')}<p class="dim">Example: 2 = sick leave of 2 work days or more in a row needs a doctor's note. 1 day needs no note. The employee sends the note in ${esc(r.settings.DocumentDays || 5)} days after the last day of the leave.</p>
   ${ruleRow('CallInMinutes', 'Report sick leave this number of minutes before the shift', 'minutes', 'at the start of the shift', V('CallInMinutes'))}</div>
   <div class="card rules"><h3>Personal leave</h3><p class="dim">For all employees. These two rules are for a personal matter only. An emergency, a death in the family, bad weather and leave that the law protects have their own rules.</p>${rule('PERSONAL', 'notice', 'Days of notice', 'no notice')}${rule('PERSONAL', 'max', 'Limit of work days for one leave', 'no limit')}</div>
   <div class="card rules"><h3>Work time and documents</h3>

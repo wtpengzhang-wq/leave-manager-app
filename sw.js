@@ -1,5 +1,5 @@
 // Keeps the page files for a fast start. It never keeps leave data.
-const CACHE = 'leave-a9f3b064';
+const CACHE = 'leave-2510e5dd';
 try { self.window = self; importScripts('config.js'); } catch (e) { /* Without the address, the notification has a general text. */ }
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
