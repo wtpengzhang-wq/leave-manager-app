@@ -101,7 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const APPV = '5.10';
+const APPV = '5.11';
 /* The name of the person who signed in, beside Sign out. */
 const setMe = t => { $('#me span').textContent = t; $('#me').title = t; $('#me').hidden = false; $('#who').hidden = true; };
 const num = v => String(Math.round(v * 100) / 100);
@@ -536,14 +536,14 @@ function aAttendance(r, g) {
   const sum = k => rows.reduce((o, x) => { const n = x.a.nature[k]; return n ? { days: o.days + n.days, times: o.times + n.times } : o; }, { days: 0, times: 0 });
   const tr = (c, t, n) => `<tr class="${c}"><th scope="row">${t}</th><td>${num(n.days)}</td><td>${n.times}</td></tr>`, head = '<thead><tr><th scope="col">Nature and reason</th><th scope="col">Days</th><th scope="col">Times</th></tr></thead>';
   const name = k => `<i class="dot ${NT[k][0]}"></i>${NT[k][1]}`;
-  const table = a => `<table class="nat">${head}<tbody>${Object.keys(NT).filter(k => a.nature[k]).map(k => tr('n', name(k), a.nature[k]) + Object.entries(a.nature[k].reasons).map(([t, n]) => tr('r', esc(t), n)).join('')).join('')}${tr('t', 'Total', a)}</tbody></table>`;
+  const table = a => `<table class="nat">${head}<tbody>${Object.keys(NT).filter(k => a.nature[k]).map(k => tr('n', name(k), a.nature[k]) + Object.entries(a.nature[k].reasons).map(([t, n]) => tr('r', esc(t), n)).join('')).join('')}${tr('t', a.nature.PROTECTED ? 'Total, without protected' : 'Total', a)}</tbody></table>`;
   const flags = a => [a.late ? `${a.late} late report${a.late === 1 ? '' : 's'}` : '', a.missing ? `${a.missing} document${a.missing === 1 ? '' : 's'} missing` : ''].filter(Boolean).map(t => `<span class="badge r">${t}</span>`).join('');
   return `<section><h1>Attendance in ${y.year}</h1><p class="dim">All absence until today. Planned leave is not in the numbers.</p>
   ${list.length > 1 ? `<div class="chips">${list.map(x => `<button type="button" data-year="${x.year}" aria-pressed="${x === y}">${x.year}</button>`).join('')}</div>` : ''}
-  <div class="card"><table class="nat">${head.replace('Nature and reason', 'All people')}<tbody>${Object.keys(NT).filter(k => k !== 'NOREPORT' || sum(k).times).map(k => tr('n', name(k), sum(k))).join('')}${tr('t', 'Total', rows.reduce((o, x) => ({ days: o.days + x.a.days, times: o.times + x.a.times }), { days: 0, times: 0 }))}</tbody></table></div></section>
+  <div class="card"><table class="nat">${head.replace('Nature and reason', 'All people')}<tbody>${Object.keys(NT).filter(k => k !== 'NOREPORT' || sum(k).times).map(k => tr('n', name(k), sum(k))).join('')}${tr('t', sum('PROTECTED').times ? 'Total, without protected' : 'Total', rows.reduce((o, x) => ({ days: o.days + x.a.days, times: o.times + x.a.times }), { days: 0, times: 0 }))}</tbody></table></div></section>
   <section><h2>Each person</h2><div>${rows.map(({ p, a }) => `<details class="att" data-p="${esc(p.id)}"><summary><span class="ava" aria-hidden="true">${esc(initials(p.name))}</span><span class="an"><strong>${esc(p.name)}</strong><small>${Object.keys(NT).filter(k => a.nature[k]).map(k => `<span><i class="dot ${NT[k][0]}"></i>${NT[k][1]} ${num(a.nature[k].days)}</span>`).join('') || 'No absence'}</small></span><span class="amt"><b>${num(a.days)}</b><small>${a.days === 1 ? 'day' : 'days'}</small></span></summary>
-  ${a.times ? `${table(a)}${flags(a) ? `<div class="badges">${flags(a)}</div>` : ''}${recList(r.history.filter(x => a.records.includes(x.id)), '', 'att')}` : '<p class="dim">This person has no absence in this year.</p>'}</details>`).join('')}</div></section>
-  <p class="dim">Do not use absence that is protected by law for a warning or other action. If sick or personal leave is because of a disability, pregnancy, an injury at work or religion, select "Mark as protected" on that record.</p>`;
+  ${a.records.length ? `${table(a)}${flags(a) ? `<div class="badges">${flags(a)}</div>` : ''}${recList(r.history.filter(x => a.records.includes(x.id)), '', 'att')}` : '<p class="dim">This person has no absence in this year.</p>'}</details>`).join('')}</div></section>
+  <p class="dim">Absence that is protected by law is shown, but it is not in the totals. Do not use it for a warning or other action. If sick or personal leave is because of a disability, pregnancy, an injury at work or religion, select "Mark as protected" on that record.</p>`;
 }
 function aRecords(r) {
   if (S.att) return recSeg(r, S.rec || 'PAID') + aAttendance(r, S.rec || 'PAID');
