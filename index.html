@@ -43,7 +43,7 @@ section,.list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.card,.f
 .hero{background:var(--navy);color:#fff;border-radius:20px;padding:20px 18px;gap:14px}.hero p{color:#c9d6ee}.hero .next{display:flex;gap:12px;align-items:center;background:#ffffff17;border-radius:14px;padding:12px;font-size:14px;line-height:1.35;color:#fff}.hero .next b{display:block;font-size:15px}.hero .next svg{color:var(--y)}
 .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}.ANNUAL{background:var(--sunbg);color:var(--sun)}.SICK{background:var(--sickbg);color:var(--bad)}.PERSONAL{background:var(--bluebg);color:var(--blue)}
 .types{background:var(--card);border-radius:16px;overflow:hidden}.types button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto 20px;gap:14px;align-items:center;text-align:left;background:none;border-radius:0;padding:16px 12px 16px 16px;font-weight:400;position:relative}.types button:active{transform:none;background:var(--fill)}.types button+button::before{content:"";position:absolute;inset:0 0 auto 74px;height:1px;background:var(--line)}
-.types strong{font-size:17px;font-weight:600;display:block}.types small{display:block;font-size:14px;color:var(--dim)}.types .amt{text-align:right}.types .amt b{display:block;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.chev{color:var(--dim);width:20px!important;height:20px!important}
+.types strong{font-size:17px;font-weight:600;display:block}.types small{display:block;font-size:14px;color:var(--dim)}.types small.rule{font-size:13px;margin:2px 0}.types .amt{text-align:right}.types .amt b{display:block;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.chev{color:var(--dim);width:20px!important;height:20px!important}
 .bar{display:block;height:5px;background:var(--fill);border-radius:3px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--act);border-radius:3px}
 .big{display:grid;gap:12px}.big button{min-height:124px;display:grid;grid-template-columns:56px minmax(0,1fr) 22px;gap:16px;align-items:center;text-align:left;padding:20px 18px;border-radius:20px;font-weight:400;font-size:15px;line-height:1.35;background:var(--card)}.big strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:4px}.big .ic{width:56px;height:56px;border-radius:16px}.big .ic svg{width:30px;height:30px}.big span span{color:var(--dim)}
 /* Records and people */
@@ -101,7 +101,7 @@ nav button{background:none;font-size:12px;font-weight:500;color:var(--dim);white
 /* All text from the server goes through esc() before it becomes HTML. */
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const APPV = '5.7';
+const APPV = '5.8';
 /* The name of the person who signed in, beside Sign out. */
 const setMe = t => { $('#me span').textContent = t; $('#me').title = t; $('#me').hidden = false; $('#who').hidden = true; };
 const num = v => String(Math.round(v * 100) / 100);
@@ -160,10 +160,17 @@ function signIn(msg) {
 
 /* ---------- Employee start page ---------- */
 function setHead(c) { $('#co').textContent = c.company; $('#out').hidden = false; }
+function cardRule(r, t) {
+  const p = (r.policy || []).find(x => x.type === t) || {}, n = (k, w) => k + ' ' + w + (k === 1 ? '' : 's');
+  if (t === 'SICK') return `Report by ${clk(p.callAt || r.config.shiftStart)}.${p.proof ? ` From ${n(p.proof, 'work day')}, a doctor's note is necessary.` : ''}`;
+  if (t === 'ANNUAL') return `Report ${n(p.notice || 0, 'day')} before.${p.max ? ` ${n(p.max, 'work day')} at most.` : ''}`;
+  if (t === 'PERSONAL') return r.role === 'HOURLY' ? `Report ${n(p.notice || 0, 'day')} before. Time off is without pay. In an emergency, report as soon as possible.` : `Report ${n(p.notice || 0, 'day')} before.${p.max ? ` ${n(p.max, 'work day')} at most for a personal matter.` : ''}`;
+  return '';
+}
 function balCard(b) {
   const day = S.home.config.dayHours;
   const sub = !b.set ? `Days for ${esc(b.year)} are not set yet${b.planned ? `. ${num(b.planned)} hours recorded` : ''}` : `${num(b.used)} of ${num(b.total)} hours used`;
-  return `<button data-type="${b.type}"><i class="ic ${b.type}">${LI[b.type]}</i><span><strong>${esc(b.label)}</strong><small>${sub}</small>${b.set ? `<span class="bar"><i style="width:${b.total > 0 ? Math.max(0, Math.min(100, b.left / b.total * 100)) : 0}%"></i></span>` : ''}</span>
+  return `<button data-type="${b.type}"><i class="ic ${b.type}">${LI[b.type]}</i><span><strong>${esc(b.label)}</strong><small class="rule">${cardRule(S.home, b.type)}</small><small>${sub}</small>${b.set ? `<span class="bar"><i style="width:${b.total > 0 ? Math.max(0, Math.min(100, b.left / b.total * 100)) : 0}%"></i></span>` : ''}</span>
   <span class="amt">${b.set ? `<b>${num(b.left / day)}</b><small>days left</small>` : ''}</span>${CHEV}</button>`;
 }
 const ST = { PLANNED: ['b', 'Planned'], NOW: ['y', 'On leave now'], COMPLETED: ['g', 'Completed'], CANCELLED: ['', 'Cancelled'] };
@@ -257,11 +264,11 @@ function draw(note) {
   const first = esc(r.name.split(' ')[0]);
   const hero = `<section class="hero"><div><h1>${boss ? esc(r.name) : 'Hello, ' + first}</h1><p>${boss ? 'Report leave for this person' : 'What do you want to report?'}</p></div>
   ${next ? `<div class="next">${svg(NAV.calendar[1])}<span><b>${next.type === 'LATE' ? 'You reported a late arrival' : `${next.state === 'NOW' ? 'On leave now' : 'Your next leave'}: ${esc(next.label.toLowerCase())}`}</b>${esc(next.when)}</span></div>` : ''}<div class="wc" id="wc">${workCal(r)}</div></section>`;
-  const report = hero + (simple ? `<section><div class="big"><button data-type="SICK"><i class="ic SICK">${LI.SICK}</i><span><strong>I am sick</strong><span>Report before your shift starts</span></span>${CHEV}</button>
-  <button data-type="LATE"><i class="ic LATE">${LI.LATE}</i><span><strong>I will be late</strong><span>Report before ${clk(lateTimes(r)[0])}. Latest arrival: ${clk(lateTimes(r)[1])}</span></span>${CHEV}</button>
-  <button data-type="PERSONAL"><i class="ic PERSONAL">${LI.PERSONAL}</i><span><strong>I need time off</strong><span>Personal matter, family, severe weather or other reason</span></span>${CHEV}</button></div>
+  const report = hero + (simple ? `<p class="dim">A report is a notice to the company. It is recorded and counts in the attendance review.</p><section><div class="big"><button data-type="SICK"><i class="ic SICK">${LI.SICK}</i><span><strong>Report sick leave</strong><span>${cardRule(r, 'SICK')}</span></span>${CHEV}</button>
+  <button data-type="LATE"><i class="ic LATE">${LI.LATE}</i><span><strong>Report a late arrival</strong><span>Work starts at ${clk(r.config.shiftStart)}. Report as soon as you know.</span></span>${CHEV}</button>
+  <button data-type="PERSONAL"><i class="ic PERSONAL">${LI.PERSONAL}</i><span><strong>Report time off</strong><span>${cardRule(r, 'PERSONAL')}</span></span>${CHEV}</button></div>
   <p class="dim">${r.agency ? `You work for ${esc(r.agency)}. Report each absence to ${esc(r.agency)} also.` : 'This leave is not paid.'}</p></section>`
-  : `<section><h2>Leave in ${esc(r.year)}</h2><div class="types">${r.balances.map(balCard).join('')}</div></section>`);
+  : `<section><h2>Leave in ${esc(r.year)}</h2><p class="dim">A report is a notice to the company. It is recorded and counts in the attendance review.</p><div class="types">${r.balances.map(balCard).join('')}</div></section>`);
   const rules = `<section><h1>Leave rules</h1><div>${r.policy.map((p, i) => `<details ${i ? '' : 'open'}><summary>${esc(p.label)}</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}</div></section>
   ${r.notes ? `<section><h2>Other company rules</h2><p class="card pre">${esc(r.notes)}</p></section>` : ''}
   ${holList(r) ? `<section><h2>Company holidays</h2><p class="dim">You do not need to send a request for these days.</p>${holList(r)}</section>` : ''}`;
@@ -360,21 +367,21 @@ function lateToLeave(to) {
 function lateForm() {
   const f = S.form, c = S.home.config, [b0, max] = lateTimes(S.home), now = new Date(), at = now.getHours() * 60 + now.getMinutes();
   if (!f.changeId && S.role !== 'ADMIN' && at > toMin(max)) {
-    show(`${backBtn('Back')}<section><h1>I will be late</h1><p>The latest arrival for a late report is ${clk(max)}. It is later now. Report time off and enter the time when you arrive.</p></section><button class="go" id="off">I need time off</button>`);
+    show(`${backBtn('Back')}<section><h1>Report a late arrival</h1><p>The latest arrival for a late report is ${clk(max)}. It is later now. Report time off and enter the time when you arrive.</p></section><button class="go" id="off">Report time off</button>`);
     on('#back', 'click', home); on('#off', 'click', () => lateToLeave('')); return;
   }
   const list = [15, 30, 60, toMin(max) - toMin(b0)].map(x => toMin(b0) + x).filter((x, k, l) => x > at && x <= toMin(max) && l.indexOf(x) === k);
-  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change the time' : 'I will be late'}</h1><p class="dim">Today, ${longDay(c.today)}. The work starts at ${clk(b0)}. The latest arrival is ${clk(max)}. A reason is not necessary.</p></section>
+  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change the time' : 'Report a late arrival'}</h1><p class="dim">Today, ${longDay(c.today)}. The work starts at ${clk(b0)}. A reason is not necessary.</p><p class="warnbox">This report is a notice, not a permission. Each late arrival is recorded and counts in the attendance review. If you cannot arrive by ${clk(max)}, report time off.</p></section>
   ${!f.changeId && at >= toMin(b0) ? `<div class="warnbox" role="status"><strong>You did not report before ${clk(b0)}.</strong><br>This affects the work plan of the company. You can send the report now, but the record gets a mark. Next time, report before ${clk(b0)}.</div>` : ''}
   <form class="form" id="f">${ERR}<label>I arrive at<input type="time" id="to" class="bigt" required value="${esc(f.to || '')}"></label><div id="over" role="status"></div>
   ${list.length ? `<div class="quick" role="group" aria-label="Time">${list.map(x => `<button type="button" data-at="${toTime(x)}" aria-pressed="false">${clk(toTime(x))}</button>`).join('')}</div>` : ''}
   <button class="go" id="lgo">${f.changeId ? 'Send the new time' : 'Send'}</button></form>
-  <p class="dim">If you do not come today, go back and select "I am sick" or "I need time off".${S.home.agency ? ` Tell ${esc(S.home.agency)} also.` : ''}</p>`);
+  <p class="dim">If you do not come today, go back and select "Report sick leave" or "Report time off".${S.home.agency ? ` Tell ${esc(S.home.agency)} also.` : ''}</p>`);
   const mark = () => document.querySelectorAll('[data-at]').forEach(b => b.setAttribute('aria-pressed', b.dataset.at === $('#to').value));
   /* An arrival after the limit is leave, not a late arrival. */
   const look = () => {
     mark(); const v = $('#to').value, over = v > max; $('#lgo').style.display = over ? 'none' : ''; if ($('.quick')) $('.quick').style.display = over ? 'none' : ''; $('#over').hidden = !over;
-    $('#over').innerHTML = !over ? '' : `<p class="warnbox">The latest arrival for a late report is ${clk(max)}. ${f.changeId ? 'For a later arrival, cancel this report on the Records page. Then report time off.' : 'For a later arrival, report time off.'}</p>${f.changeId ? '' : '<button type="button" class="go" id="off">I need time off</button>'}`;
+    $('#over').innerHTML = !over ? '' : `<p class="warnbox">The latest arrival for a late report is ${clk(max)}. ${f.changeId ? 'For a later arrival, cancel this report on the Records page. Then report time off.' : 'For a later arrival, report time off.'}</p>${f.changeId ? '' : '<button type="button" class="go" id="off">Report time off</button>'}`;
     on('#off', 'click', () => lateToLeave($('#to').value));
   }; look();
   on('[data-at]', 'click', (e, b) => { $('#to').value = b.dataset.at; look(); }); on('#to', 'input', look); on('#back', 'click', home);
@@ -393,7 +400,7 @@ function lateForm() {
 /* ---------- Form ---------- */
 function form() {
   const f = S.form, c = S.home.config, p = S.home.policy.find(x => x.type === f.type), simple = S.home.role === 'HOURLY';
-  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'I am sick' : 'I need time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules. If a rule does not agree, you get a warning, but you can send the report.'}</p></section>
+  show(`${backBtn('Back')}<section><h1>${f.changeId ? 'Change ' + esc(p.label.toLowerCase()) : simple ? (f.type === 'SICK' ? 'Report sick leave' : 'Report time off') : esc(p.label)}</h1><p class="dim">${f.changeId ? `Now: ${esc(f.was)}. ${f.started ? 'This leave already started. You can change the last day and the end time.' : 'Enter the new dates.'} Your supervisor gets an email.` : 'You do not need approval. The app compares the dates with the rules. If a rule does not agree, you get a warning, but you can send the report.'}</p></section>
   <form class="form" id="f">${ERR}
   ${f.type === 'PERSONAL' ? `<label>Reason<select id="reason" required ${f.started ? 'disabled' : ''}><option value="">Select a reason</option>${c.reasons.map(r => `<option ${r.reason === f.reason ? 'selected' : ''}>${esc(r.reason)}</option>`).join('')}</select></label>` : ''}
   ${f.type === 'ANNUAL' ? '' : '<div id="why" role="status"></div>'}
@@ -488,7 +495,7 @@ function review(c, changed) {
   });
 }
 function done(r, full) {
-  show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>${full && r.check.type !== 'LATE' ? resultHtml(r.check, true) : ''}
+  show(`<section class="sent"><span class="tick">${TICK}</span><h1>${r.change ? 'Change sent' : 'Report sent'}</h1><p><strong>${headText(r.check)}</strong><br>${dateText(r.check)}</p>${r.change ? `<p class="dim">Before: ${esc(r.check.before)}</p>` : ''}${r.check.type === 'LATE' ? '<p class="dim"><strong>This late arrival is recorded. It counts in the attendance review.</strong></p>' : ''}<p class="dim">Record ${esc(r.id)}, ${esc(r.at)}</p></section>${full && r.check.type !== 'LATE' ? resultHtml(r.check, true) : ''}
   ${r.mail === 'SENT' ? `<p class="done">${svg('M4 6h16v12H4zM4 7l8 6 8-6')}<span>An email was sent to ${esc(r.supervisor)}.${r.copies.length ? ` Copy: ${r.copies.map(esc).join(', ')}.` : ''}${r.phone ? ` ${esc(r.phone)} also got a phone notification.` : ''}</span></p>` : `<p class="err">The record is saved, but the email was not sent. Tell ${esc(r.supervisor)}.</p>`}${r.check.type === 'LATE' ? `<p class="${r.check.result === 'EXCEPTION' ? 'warnbox' : 'dim'}">${r.check.items.map(x => esc(x.text)).join(' ')}</p><p class="dim">If the time changes, open Records and change it.</p>` : resultHtml(r.check, true)}
   <div class="row"><button class="go" id="fin">${S.role === 'ADMIN' ? 'Back to the records' : 'Back to the start page'}</button><button class="line" id="more">See all records</button></div>${r.check.document ? `<p class="dim">You can upload the document on the Records page after the leave.</p>` : ''}`);
   on('#fin', 'click', () => { if (S.role !== 'ADMIN') { S.tab = 'report'; return home(); } S.tab = 'records'; admin(); }); on('#more', 'click', () => { S.tab = 'records'; home(); });
